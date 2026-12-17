@@ -5,16 +5,16 @@ const imageUrl = (photoId, width = 900) => `https://images.unsplash.com/${photoI
 
 window.TRAVEL_DATA = {
   heroDestinations: [
-    { name: "Kashmir", image: imageUrl("photo-1501785888041-af3ef285b470", 1900), thumb: imageUrl("photo-1501785888041-af3ef285b470", 220), description: "From mountain mornings to quiet lakeside evenings, begin with the places you dream about." },
-    { name: "Goa", image: imageUrl("photo-1519046904884-53103b34b206", 1900), thumb: imageUrl("photo-1519046904884-53103b34b206", 220), description: "Slow down by the coast, find a favorite beach and let the days take their time." },
-    { name: "Kerala", image: imageUrl("photo-1507525428034-b723cf961d3e", 1900), thumb: imageUrl("photo-1507525428034-b723cf961d3e", 220), description: "A little greenery, a little sea air and a journey planned at your own pace." },
-    { name: "Leh-Ladakh", image: imageUrl("photo-1464822759023-fed622ff2c3b", 1900), thumb: imageUrl("photo-1464822759023-fed622ff2c3b", 220), description: "Make room for wide open mountain views and a road trip worth remembering." },
-    { name: "Rajasthan", image: imageUrl("photo-1477587458883-47145ed94245", 1900), thumb: imageUrl("photo-1477587458883-47145ed94245", 220), description: "Discover desert color, storied architecture and the rhythm of Rajasthan." },
-    { name: "Meghalaya", image: imageUrl("photo-1473116763249-2faaef81ccda", 1900), thumb: imageUrl("photo-1473116763249-2faaef81ccda", 220), description: "Follow green landscapes and winding roads into a quieter kind of escape." },
-    { name: "Dubai", image: imageUrl("photo-1512453979798-5ea266f8880c", 1900), thumb: imageUrl("photo-1512453979798-5ea266f8880c", 220), description: "Pair striking city views with a holiday shaped around your interests." },
-    { name: "Singapore", image: imageUrl("photo-1525625293386-3f8f99389edd", 1900), thumb: imageUrl("photo-1525625293386-3f8f99389edd", 220), description: "Find a city break full of neighborhoods, gardens and new things to try." },
-    { name: "Maldives", image: imageUrl("photo-1514282401047-d79a71a590e8", 1900), thumb: imageUrl("photo-1514282401047-d79a71a590e8", 220), description: "Trade the everyday for ocean horizons and a slower island rhythm." },
-    { name: "Switzerland", image: imageUrl("photo-1531366936337-7c912a4589a7", 1900), thumb: imageUrl("photo-1531366936337-7c912a4589a7", 220), description: "Picture crisp alpine air, lakeside towns and a memorable change of scene." }
+    { name: "Kashmir", image: imageUrl("photo-1501785888041-af3ef285b470", 1900), thumb: imageUrl("photo-1501785888041-af3ef285b470", 220), imagePosition: "center 54%", description: "From mountain mornings to quiet lakeside evenings, begin with the places you dream about." },
+    { name: "Goa", image: imageUrl("photo-1519046904884-53103b34b206", 1900), thumb: imageUrl("photo-1519046904884-53103b34b206", 220), imagePosition: "center 58%", description: "Slow down by the coast, find a favorite beach and let the days take their time." },
+    { name: "Kerala", image: imageUrl("photo-1507525428034-b723cf961d3e", 1900), thumb: imageUrl("photo-1507525428034-b723cf961d3e", 220), imagePosition: "center 54%", description: "A little greenery, a little sea air and a journey planned at your own pace." },
+    { name: "Leh-Ladakh", image: imageUrl("photo-1464822759023-fed622ff2c3b", 1900), thumb: imageUrl("photo-1464822759023-fed622ff2c3b", 220), imagePosition: "center 48%", description: "Make room for wide open mountain views and a road trip worth remembering." },
+    { name: "Rajasthan", image: imageUrl("photo-1477587458883-47145ed94245", 1900), thumb: imageUrl("photo-1477587458883-47145ed94245", 220), imagePosition: "center 50%", description: "Discover desert color, storied architecture and the rhythm of Rajasthan." },
+    { name: "Meghalaya", image: imageUrl("photo-1473116763249-2faaef81ccda", 1900), thumb: imageUrl("photo-1473116763249-2faaef81ccda", 220), imagePosition: "center 54%", description: "Follow green landscapes and winding roads into a quieter kind of escape." },
+    { name: "Dubai", image: imageUrl("photo-1512453979798-5ea266f8880c", 1900), thumb: imageUrl("photo-1512453979798-5ea266f8880c", 220), imagePosition: "center 58%", description: "Pair striking city views with a holiday shaped around your interests." },
+    { name: "Singapore", image: imageUrl("photo-1525625293386-3f8f99389edd", 1900), thumb: imageUrl("photo-1525625293386-3f8f99389edd", 220), imagePosition: "center 56%", description: "Find a city break full of neighborhoods, gardens and new things to try." },
+    { name: "Maldives", image: imageUrl("photo-1514282401047-d79a71a590e8", 1900), thumb: imageUrl("photo-1514282401047-d79a71a590e8", 220), imagePosition: "center 52%", description: "Trade the everyday for ocean horizons and a slower island rhythm." },
+    { name: "Switzerland", image: imageUrl("photo-1531366936337-7c912a4589a7", 1900), thumb: imageUrl("photo-1531366936337-7c912a4589a7", 220), imagePosition: "center 50%", description: "Picture crisp alpine air, lakeside towns and a memorable change of scene." }
   ],
   homeDestinationGroups: [
     { title: "Domestic destinations", href: "holidays.html#domestic", items: [

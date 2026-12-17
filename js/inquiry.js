@@ -10,6 +10,12 @@
 
   if (!config) return;
 
+  const destinationFromQuery = new URLSearchParams(window.location.search).get("destination");
+  const destinationField = form?.elements.namedItem("destination");
+  if (destinationFromQuery && destinationField instanceof HTMLInputElement && !destinationField.value) {
+    destinationField.value = destinationFromQuery;
+  }
+
   const showStatus = (message, isError = false) => {
     if (!status) return;
     window.clearTimeout(statusTimer);

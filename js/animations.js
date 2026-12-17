@@ -4,8 +4,16 @@
 (() => {
   const revealItems = document.querySelectorAll(".reveal");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero = document.querySelector(".hero");
   const footer = document.querySelector(".site-footer");
   const floatingWhatsApp = document.querySelector(".floating-whatsapp");
+
+  if (hero && floatingWhatsApp && "IntersectionObserver" in window) {
+    const heroObserver = new IntersectionObserver(([entry]) => {
+      floatingWhatsApp.classList.toggle("is-hero-visible", entry.isIntersecting);
+    }, { threshold: 0.05 });
+    heroObserver.observe(hero);
+  }
 
   if (footer && floatingWhatsApp && "IntersectionObserver" in window) {
     const footerObserver = new IntersectionObserver(([entry]) => {

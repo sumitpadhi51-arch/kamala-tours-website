@@ -44,6 +44,8 @@
   .choose-grid { grid-template-columns: .9fr 1fr; gap: 45px; }
   .contact-grid { grid-template-columns: .8fr 1.2fr; gap: 35px; }
   .footer-main { grid-template-columns: 1fr 1fr; gap: 42px 35px; }
+  .hero-artwork { right: -19%; width: min(76vw, 690px); opacity: .36; }
+  .hero-title { font-size: clamp(4.25rem, 11vw, 7.4rem); }
 }
 
 @media (max-width: 650px) {
@@ -63,15 +65,17 @@
   .section-heading .text-link { margin-top: 20px; }
   .section-lede { margin-top: 14px; }
   .hero { min-height: 680px; min-height: min(760px, calc(100svh - 106px)); align-items: stretch; }
-  .hero-backdrop { background-position: center, center, 57% center; }
+  .hero-artwork { display: none; }
   .hero-content { min-height: 680px; min-height: min(760px, calc(100svh - 106px)); padding-top: 70px; padding-bottom: 26px; }
-  .hero h1 { margin-bottom: 14px; font-size: clamp(3rem, 13vw, 5rem); }
+  .hero-kicker { gap: 10px; margin-bottom: 19px; }
+  .hero-kicker-caption { display: none; }
+  .hero-title { margin-bottom: 18px; font-size: clamp(2.6rem, 11.5vw, 4.6rem); }
   .hero-copy { max-width: 350px; margin-bottom: 23px; font-size: .95rem; }
   .hero-actions { align-items: stretch; }
   .hero-actions .button { min-height: 48px; padding-inline: 14px; gap: 10px; font-size: .75rem; }
-  .hero-bottom { display: grid; gap: 14px; padding-top: 30px; padding-right: 0; }
-  .hero-thumbnails { max-width: calc(100% - 142px); gap: 7px; }
-  .hero-thumb { flex-basis: 78px; width: 78px; height: 54px; }
+  .hero-bottom { display: grid; gap: 13px; padding-top: 29px; }
+  .hero-thumbnails { width: 100%; max-width: 100%; gap: 8px; margin-left: 0; }
+  .hero-thumb { flex-basis: 78px; width: 78px; height: 58px; }
   .hero-note { display: none; }
   .intro-grid, .about-story-grid, .choose-grid, .contact-grid, .approach-grid { grid-template-columns: 1fr; gap: 38px; }
   .intro-photo, .intro-photo img { min-height: 285px; height: 285px; }
@@ -126,7 +130,7 @@
   .primary-navigation { right: -14px; left: -14px; }
   .topbar-contact { gap: 8px; font-size: .63rem; }
   .topbar-contact a:first-child { max-width: 51vw; }
-  .hero h1 { font-size: 2.75rem; }
+  .hero-title { font-size: clamp(2.4rem, 12vw, 3rem); }
   .hero-actions { flex-direction: column; align-items: flex-start; }
   .hero-actions .button { min-width: 190px; }
   .footer-main { column-gap: 13px; }

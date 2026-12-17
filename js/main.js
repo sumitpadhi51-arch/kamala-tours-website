@@ -62,36 +62,68 @@
   // 02. HERO DESTINATION SLIDER
   // ========================================
   const hero = document.querySelector(".hero");
-  const backdrop = document.querySelector("#hero-backdrop");
+  const backdropLayers = [document.querySelector("#hero-backdrop-a"), document.querySelector("#hero-backdrop-b")];
   const title = document.querySelector("#hero-destination");
+  const outlineTitle = document.querySelector("#hero-destination-outline");
   const description = document.querySelector("#hero-description");
   const counter = document.querySelector("#hero-counter-current");
+  const planTrip = document.querySelector("#hero-plan-trip");
   const thumbnailRail = document.querySelector("#hero-thumbnails");
-  if (!hero || !backdrop || !title || !thumbnailRail) return;
+  if (!hero || backdropLayers.some((layer) => !layer) || !title || !thumbnailRail) return;
 
   let activeIndex = 0;
+  let activeBackdropIndex = -1;
   let rotationTimer;
   const destinations = data.heroDestinations;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!Array.isArray(destinations) || destinations.length === 0) return;
 
-  const setDestination = (index) => {
-    activeIndex = (index + destinations.length) % destinations.length;
-    const destination = destinations[activeIndex];
-    title.classList.remove("is-changing");
-    backdrop.classList.remove("is-changing");
-    void title.offsetWidth;
-    title.textContent = destination.name;
-    title.classList.add("is-changing");
-    backdrop.style.backgroundImage = `linear-gradient(90deg, rgba(4, 17, 34, .83) 0%, rgba(7, 23, 43, .57) 52%, rgba(6, 21, 40, .16) 100%), linear-gradient(0deg, rgba(5, 18, 34, .53), transparent 50%), url("${destination.image}")`;
-    backdrop.classList.add("is-changing");
-    if (description) description.textContent = destination.description;
-    if (counter) counter.textContent = String(activeIndex + 1).padStart(2, "0");
-    thumbnailRail.querySelectorAll(".hero-thumb").forEach((button, buttonIndex) => {
-      button.setAttribute("aria-pressed", String(buttonIndex === activeIndex));
+  const showBackdrop = (destination) => {
+    const nextBackdropIndex = activeBackdropIndex < 0 ? 0 : 1 - activeBackdropIndex;
+    const nextBackdrop = backdropLayers[nextBackdropIndex];
+    nextBackdrop.style.backgroundImage = `url("${destination.image}")`;
+    nextBackdrop.style.backgroundPosition = destination.imagePosition || "center center";
+
+    if (activeBackdropIndex < 0) {
+      nextBackdrop.classList.add("is-visible");
+      activeBackdropIndex = nextBackdropIndex;
+      return;
+    }
+
+    const previousBackdrop = backdropLayers[activeBackdropIndex];
+    window.requestAnimationFrame(() => {
+      nextBackdrop.classList.add("is-visible");
+      previousBackdrop.classList.remove("is-visible");
+      activeBackdropIndex = nextBackdropIndex;
     });
   };
 
+  const setDestination = (index) => {
+    activeIndex = ((index % destinations.length) + destinations.length) % destinations.length;
+    const destination = destinations[activeIndex];
+    title.classList.remove("is-changing");
+    if (outlineTitle) outlineTitle.classList.remove("is-changing");
+    void title.offsetWidth;
+    title.textContent = destination.name;
+    if (outlineTitle) outlineTitle.textContent = destination.name;
+    title.classList.add("is-changing");
+    if (outlineTitle) outlineTitle.classList.add("is-changing");
+    showBackdrop(destination);
+    if (description) description.textContent = destination.description;
+    if (counter) counter.textContent = String(activeIndex + 1).padStart(2, "0");
+    if (planTrip) planTrip.href = `contact.html?destination=${encodeURIComponent(destination.name)}#inquiry`;
+    const activeThumb = thumbnailRail.querySelector(`[data-hero-index="${activeIndex}"]`);
+    thumbnailRail.querySelectorAll(".hero-thumb").forEach((button, buttonIndex) => {
+      const isActive = buttonIndex === activeIndex;
+      button.setAttribute("aria-pressed", String(isActive));
+      if (isActive) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
+    if (activeThumb) activeThumb.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: "nearest", inline: "center" });
+  };
+
   thumbnailRail.innerHTML = destinations.map((destination, index) => `
-    <button class="hero-thumb" type="button" aria-label="Show ${escapeHtml(destination.name)}" aria-pressed="${index === 0}" data-hero-index="${index}"><img src="${escapeHtml(destination.thumb)}" alt="" loading="lazy"><span>${escapeHtml(destination.name)}</span></button>`).join("");
+    <button class="hero-thumb" type="button" aria-label="Show ${escapeHtml(destination.name)}, destination ${index + 1} of ${destinations.length}" aria-pressed="${index === 0}"${index === 0 ? ' aria-current="true"' : ""} data-hero-index="${index}"><img src="${escapeHtml(destination.thumb)}" alt="" loading="lazy"><span>${escapeHtml(destination.name)}</span></button>`).join("");
   thumbnailRail.addEventListener("click", (event) => {
     const button = event.target.closest("[data-hero-index]");
     if (!button) return;
@@ -101,7 +133,6 @@
 
   const startRotation = () => {
     window.clearInterval(rotationTimer);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     rotationTimer = window.setInterval(() => setDestination(activeIndex + 1), 6800);
   };
   setDestination(0);

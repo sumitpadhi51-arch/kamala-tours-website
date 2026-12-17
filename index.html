@@ -52,13 +52,26 @@
 
   <main id="main-content">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-backdrop-stack" aria-hidden="true">
+        <div class="hero-backdrop-layer is-visible" id="hero-backdrop-a"></div>
+        <div class="hero-backdrop-layer" id="hero-backdrop-b"></div>
+      </div>
+      <div class="hero-artwork" aria-hidden="true">
+        <span class="hero-orbit hero-orbit-outer"></span>
+        <span class="hero-orbit hero-orbit-middle"></span>
+        <span class="hero-orbit hero-orbit-inner"></span>
+        <span class="hero-orbit-glow"></span>
+        <svg class="hero-flight-mark" viewBox="0 0 24 24" focusable="false"><path d="m21 3-7 18-3-8-8-3 18-7Zm-10 10 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>
+      </div>
       <div class="container hero-content">
-        <p class="eyebrow eyebrow-light"><span class="eyebrow-mark"></span> A journey made around you</p>
-        <h1 id="hero-title">The world is waiting.<br><span class="hero-destination" id="hero-destination" aria-live="polite">Kashmir</span></h1>
+        <p class="eyebrow eyebrow-light hero-kicker"><span class="eyebrow-mark"></span><span class="hero-kicker-word">Explore</span><span class="hero-kicker-rule" aria-hidden="true"></span><span class="hero-kicker-caption">A journey made around you</span></p>
+        <h1 class="hero-title" id="hero-title"><span class="hero-destination" id="hero-destination" aria-live="polite">Kashmir</span><span class="hero-destination-outline" id="hero-destination-outline" aria-hidden="true">Kashmir</span></h1>
         <p class="hero-copy" id="hero-description">From mountain mornings to quiet lakeside evenings, begin with the places you dream about.</p>
-        <div class="hero-actions"><a class="button button-accent" href="#destinations">Explore destinations <span aria-hidden="true">↘</span></a><a class="button button-glass" href="contact.html#inquiry">Plan your trip <span aria-hidden="true">↗</span></a></div>
-        <div class="hero-bottom"><div class="hero-counter"><span class="hero-counter-current" id="hero-counter-current">01</span><span class="hero-counter-line"></span><span>10 places to begin</span></div><div class="hero-thumbnails" id="hero-thumbnails" aria-label="Choose a featured destination"></div></div>
+        <div class="hero-actions"><a class="button button-accent" href="#destinations">Explore destinations <span aria-hidden="true">↘</span></a><a class="button button-glass" id="hero-plan-trip" href="contact.html?destination=Kashmir#inquiry">Plan your trip <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-bottom">
+          <div class="hero-counter"><span class="hero-counter-current" id="hero-counter-current">01</span><span class="hero-counter-line" aria-hidden="true"></span><span class="hero-counter-caption">of 10 destinations</span></div>
+          <div class="hero-thumbnails" id="hero-thumbnails" role="group" aria-label="Select a destination"></div>
+        </div>
       </div>
       <div class="hero-note"><span>Ideas for your next journey</span><span class="hero-note-dot"></span><span>India &amp; beyond</span></div>
     </section>
