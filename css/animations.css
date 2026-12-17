@@ -1,0 +1,13 @@
+/* =========================================
+   MOTION AND INTERACTION DETAILS
+========================================= */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.65,.25,1); }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.hero-destination.is-changing { animation: destination-in .48s ease both; }
+.hero-backdrop.is-changing { animation: backdrop-in .75s ease both; }
+@keyframes destination-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes backdrop-in { from { opacity: .55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}

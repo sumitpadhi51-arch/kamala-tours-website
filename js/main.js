@@ -1,0 +1,113 @@
+// ========================================
+// 01. PAGE CONTENT RENDERING
+// ========================================
+(() => {
+  const data = window.TRAVEL_DATA;
+  if (!data) return;
+
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+
+  const renderDestinationCard = (destination) => `
+    <article class="destination-card">
+      <img class="destination-card-image" src="${escapeHtml(destination.image)}" alt="${escapeHtml(destination.name)} destination" loading="lazy">
+      <div class="destination-card-content"><span>${escapeHtml(destination.category)}</span><h4>${escapeHtml(destination.name)}</h4><p>${escapeHtml(destination.description)}</p><button class="text-link" type="button" data-inquiry="${escapeHtml(destination.inquiry)}">Ask about this place <span aria-hidden="true">→</span></button></div>
+    </article>`;
+
+  const renderTourCard = (tour) => `
+    <article class="tour-card"><img class="tour-card-image" src="${escapeHtml(tour.image)}" alt="${escapeHtml(tour.name)}" loading="lazy">
+      <div class="tour-card-body"><span class="tour-region">Travel idea</span><h3>${escapeHtml(tour.name)}</h3><p>${escapeHtml(tour.description)}</p><button class="text-link" type="button" data-inquiry="${escapeHtml(tour.inquiry)}">Ask for details <span aria-hidden="true">→</span></button></div>
+    </article>`;
+
+  const renderPackageCard = (item) => `
+    <article class="package-card"><img class="package-card-image" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy">
+      <div class="package-card-body"><span class="package-duration">${escapeHtml(item.duration)}${item.destination ? ` · ${escapeHtml(item.destination)}` : ""}</span><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.description)}</p><button class="text-link" type="button" data-inquiry="${escapeHtml(item.inquiry)}">Inquire about this package <span aria-hidden="true">→</span></button></div>
+    </article>`;
+
+  const serviceIconMarkup = {
+    compass: '<circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8 4.8-2.2Z"></path>',
+    passport: '<rect x="5" y="3" width="14" height="18" rx="2"></rect><circle cx="12" cy="11" r="3.5"></circle><path d="M8.7 11h6.6M12 7.5c1.1 1 1.1 6 0 7M8 17h8"></path>',
+    hotel: '<path d="M4 20V5h16v15M4 14h16M8 9h2m4 0h2M8 12h2m4 0h2M2 20h20"></path>',
+    globe: '<circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path>',
+    map: '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"></path><path d="M9 3v15m6-12v15"></path>',
+    group: '<circle cx="9" cy="8" r="3"></circle><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"></path>',
+    study: '<path d="m2 9 10-5 10 5-10 5L2 9Z"></path><path d="M6 11v5c3 3 9 3 12 0v-5m4-2v7"></path>',
+    briefcase: '<rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V4h8v3M3 12h18m-11 0v2h4v-2"></path>',
+    ship: '<path d="M3 14h18l-2 5H5l-2-5Zm4 0V5h10v9M7 8h10M12 5V2"></path><path d="M3 21c2 1 3 1 5 0s3-1 5 0 3 1 5 0 2-1 3-1"></path>',
+    car: '<path d="m4 11 2-5h12l2 5M3 11h18v7H3zM6 18v2m12-2v2M6 14h2m8 0h2"></path>',
+    plane: '<path d="m21 3-7 18-3-8-8-3 18-7ZM11 13l5-5"></path>',
+    document: '<path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h7"></path>'
+  };
+
+  const renderServiceCard = (service) => `
+    <article class="service-card"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${serviceIconMarkup[service.icon] || serviceIconMarkup.compass}</svg></span><h3>${escapeHtml(service.name)}</h3><p>${escapeHtml(service.description)}</p><button class="text-link" type="button" data-inquiry="${escapeHtml(service.name)}">Ask about this service <span aria-hidden="true">→</span></button></article>`;
+
+  const populate = (selector, html) => {
+    const element = document.querySelector(selector);
+    if (element) element.innerHTML = html;
+  };
+
+  populate("#home-destination-groups", data.homeDestinationGroups.map((group) => `
+    <section class="destination-group" aria-label="${escapeHtml(group.title)}"><div class="destination-group-head"><h3>${escapeHtml(group.title)}</h3><a href="${escapeHtml(group.href)}">View all →</a></div><div class="destination-grid">${group.items.map(renderDestinationCard).join("")}</div></section>`).join(""));
+  populate("#home-packages", data.featuredPackages.map(renderPackageCard).join(""));
+  populate("#odisha-packages", data.odishaPackages.map(renderPackageCard).join(""));
+  populate("#domestic-tours", data.domesticTours.map(renderTourCard).join(""));
+  populate("#international-tours", data.internationalTours.map(renderTourCard).join(""));
+  populate("#home-services", data.services.map(renderServiceCard).join(""));
+  populate("#about-services", data.services.map(renderServiceCard).join(""));
+  populate("#all-services", data.services.map(renderServiceCard).join(""));
+
+  // ========================================
+  // 02. HERO DESTINATION SLIDER
+  // ========================================
+  const hero = document.querySelector(".hero");
+  const backdrop = document.querySelector("#hero-backdrop");
+  const title = document.querySelector("#hero-destination");
+  const description = document.querySelector("#hero-description");
+  const counter = document.querySelector("#hero-counter-current");
+  const thumbnailRail = document.querySelector("#hero-thumbnails");
+  if (!hero || !backdrop || !title || !thumbnailRail) return;
+
+  let activeIndex = 0;
+  let rotationTimer;
+  const destinations = data.heroDestinations;
+
+  const setDestination = (index) => {
+    activeIndex = (index + destinations.length) % destinations.length;
+    const destination = destinations[activeIndex];
+    title.classList.remove("is-changing");
+    backdrop.classList.remove("is-changing");
+    void title.offsetWidth;
+    title.textContent = destination.name;
+    title.classList.add("is-changing");
+    backdrop.style.backgroundImage = `linear-gradient(90deg, rgba(4, 17, 34, .83) 0%, rgba(7, 23, 43, .57) 52%, rgba(6, 21, 40, .16) 100%), linear-gradient(0deg, rgba(5, 18, 34, .53), transparent 50%), url("${destination.image}")`;
+    backdrop.classList.add("is-changing");
+    if (description) description.textContent = destination.description;
+    if (counter) counter.textContent = String(activeIndex + 1).padStart(2, "0");
+    thumbnailRail.querySelectorAll(".hero-thumb").forEach((button, buttonIndex) => {
+      button.setAttribute("aria-pressed", String(buttonIndex === activeIndex));
+    });
+  };
+
+  thumbnailRail.innerHTML = destinations.map((destination, index) => `
+    <button class="hero-thumb" type="button" aria-label="Show ${escapeHtml(destination.name)}" aria-pressed="${index === 0}" data-hero-index="${index}"><img src="${escapeHtml(destination.thumb)}" alt="" loading="lazy"><span>${escapeHtml(destination.name)}</span></button>`).join("");
+  thumbnailRail.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-hero-index]");
+    if (!button) return;
+    setDestination(Number(button.dataset.heroIndex));
+    startRotation();
+  });
+
+  const startRotation = () => {
+    window.clearInterval(rotationTimer);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    rotationTimer = window.setInterval(() => setDestination(activeIndex + 1), 6800);
+  };
+  setDestination(0);
+  startRotation();
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) window.clearInterval(rotationTimer);
+    else startRotation();
+  });
+})();

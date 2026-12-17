@@ -1,0 +1,87 @@
+// ========================================
+// 04. WHATSAPP INQUIRY AND FORM VALIDATION
+// ========================================
+(() => {
+  const config = window.SITE_CONFIG;
+  const status = document.querySelector("#inquiry-status");
+  const form = document.querySelector("#booking-inquiry-form");
+  const formMessage = document.querySelector("#form-message");
+  let statusTimer;
+
+  if (!config) return;
+
+  const showStatus = (message, isError = false) => {
+    if (!status) return;
+    window.clearTimeout(statusTimer);
+    status.innerHTML = message;
+    status.classList.add("is-visible");
+    status.dataset.state = isError ? "error" : "success";
+    statusTimer = window.setTimeout(() => status.classList.remove("is-visible"), 9500);
+  };
+
+  const whatsappUrl = (message) => `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  const openWhatsApp = (message) => {
+    const url = whatsappUrl(message);
+    const popup = window.open(url, "_blank");
+    if (popup) {
+      popup.opener = null;
+      showStatus("WhatsApp opened in a new tab. Review and send your message there.");
+      return true;
+    }
+    showStatus(`Your browser blocked the WhatsApp tab. <a href="${url}" target="_blank" rel="noopener">Open WhatsApp</a>`, true);
+    return false;
+  };
+
+  const inquiryMessage = (topic) => {
+    const subject = topic && topic !== "general" ? `your ${topic}` : "travel plans";
+    return `Hello ${config.companyName},\n\nI am interested in ${subject}.\n\nPlease share the itinerary, availability and package details.\n\nThank you.`;
+  };
+
+  // ========================================
+  // 05. REUSABLE WHATSAPP INQUIRY
+  // ========================================
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-inquiry]");
+    if (!trigger || trigger.closest("form")) return;
+    openWhatsApp(inquiryMessage(trigger.dataset.inquiry));
+  });
+
+  // ========================================
+  // 06. CONTACT FORM VALIDATION
+  // ========================================
+  const dateInput = form?.querySelector('[name="travelDate"]');
+  if (dateInput) {
+    const localToday = new Date();
+    const offset = localToday.getTimezoneOffset();
+    dateInput.min = new Date(localToday.getTime() - offset * 60000).toISOString().slice(0, 10);
+  }
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    formMessage?.classList.remove("is-error");
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      if (formMessage) {
+        formMessage.textContent = "Please complete the required fields with valid details before continuing.";
+        formMessage.classList.add("is-error");
+      }
+      return;
+    }
+
+    const values = new FormData(form);
+    const details = [
+      `Name: ${String(values.get("fullName")).trim()}`,
+      `Mobile: ${String(values.get("mobile")).trim()}`,
+      `Email: ${String(values.get("email")).trim()}`,
+      `Destination: ${String(values.get("destination")).trim()}`,
+      `Travel start date: ${String(values.get("travelDate"))}`,
+      `Travellers: ${String(values.get("travellers"))}`,
+      `Travel category: ${String(values.get("category"))}`
+    ];
+    const requirements = String(values.get("requirements") || "").trim();
+    if (requirements) details.push(`Additional requirements: ${requirements}`);
+    const message = `Hello ${config.companyName},\n\nI would like to make a travel inquiry.\n\n${details.join("\n")}\n\nPlease share the relevant itinerary, availability and package details. I understand this is an inquiry and not a confirmed booking.\n\nThank you.`;
+    if (formMessage) formMessage.textContent = "Opening WhatsApp with your inquiry. Review the message there before sending; this does not confirm a booking.";
+    openWhatsApp(message);
+  });
+})();
