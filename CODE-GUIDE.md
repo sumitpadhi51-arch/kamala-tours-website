@@ -34,11 +34,11 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 
 | Section name | What it does | HTML id/class | CSS file | JS file |
 |---|---|---|---|---|
-| Page banner | Top banner and heading | `.page-hero-about` | `style.css`, `responsive.css` | `animations.js` |
-| Company introduction | Photo and text | `.section-pad` | `style.css` | `animations.js` |
-| Travel approach | How a trip is planned | `.section-tint` | `style.css` | `animations.js` |
-| Services | Service cards | `#about-services` | `style.css` | `main.js` |
-| Destination coverage | Where trips are arranged | `.coverage-section` | `style.css` | `animations.js` |
+| Page banner | Heading, Konark photo, flying plane | `.about-hero` | `about.css` | `about.js` |
+| Who we are | Circle photos, text, two cards, four figures | `#who-we-are` | `about.css` | `about.js`, `about-data.js` |
+| How it works | Three steps | `#how-it-works` | `about.css` | `animations.js` |
+| Explore Odisha | Expanding gallery on wide screens, swipe slider on small and touch screens; a card opens WhatsApp | `#explore-odisha` | `about.css` | `about.js`, `destinations.js`, `inquiry.js` |
+| Meet us | Team photo placeholder, three office cards | `#meet-us` | `about.css` | `about.js`, `config.js` |
 | Closing call to action | Invitation to inquire | `.closing-cta` | `style.css` | `inquiry.js` |
 
 ## Holidays (`holidays.html`)
@@ -94,9 +94,9 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 | Email | Same places as phone numbers. Change both the visible address and the `mailto:` link. |
 | WhatsApp number (where messages go) | `js/config.js`, `whatsappNumber` (country code, no `+` or spaces). Also update the number shown in the footers and on `contact.html`. |
 | Social links | `js/config.js` (`facebook`, `instagram`). Also the `href` of the social icons in the Header section of all 7 HTML files. |
-| Office addresses | The Footer section of all 7 HTML files and the Offices section of `contact.html` (including the map links). |
+| Office addresses | `offices` in `js/config.js` (used by the About page), the Footer section of all 7 HTML files, and the Offices section of `contact.html` (including the map links). |
 
-`js/config.js` also lists the email, phone numbers and offices, but the website does not read those values. Editing them there changes nothing you can see.
+`js/config.js` also lists the email and phone numbers, but the website does not read those values. Editing them there changes nothing you can see.
 
 | To change | Go to |
 |---|---|
@@ -104,12 +104,15 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 | Holiday cards (Home) | `js/home-sections.js`, the `experiences` list. Their photos come from `packageCategories` and `ecoRetreatTours` in `js/destinations.js`. |
 | Packages | `js/destinations.js` (`featuredPackages` for Home, `odishaPackages` for Holidays). |
 | Eco Retreats | `js/destinations.js` (`ecoRetreatTours`). |
+| About page figures | `js/about-data.js`. The first three are demo numbers: replace them before setting `isDemo` to `false` (which only removes the "Demo data" tag). |
+| Team photo | Put the photo in `assets/images/` (8:3, about 1600x600), then change the image in the Meet us section of `about.html`. |
+| Odisha places (About gallery) | `odishaTourDestinations` in `js/destinations.js`. |
 | Services | `js/destinations.js` (`services`). The service names also appear in the Header dropdown and Footer of all 7 HTML files. |
 | Hero images (Home) | `js/destinations.js` (`heroDestinations`). The first one is also preloaded at the top of `index.html` and set in `css/style.css` (Home hero). |
-| Banner images (other pages) | `css/style.css`, Inner page banners (`.page-hero-about` and so on). |
+| Banner images (other pages) | `css/style.css`, Inner page banners (`.page-hero-holidays` and so on). The About banner is in `css/about.css`. |
 | Discover photos | The Discover section of `index.html`. |
 | Local photos | `assets/images/places/`, listed in `PHOTOS` in `js/destinations.js`. Add the licence to `photo-credits.html`. |
-| Colours | `css/style.css` (Global styles, inner pages), `css/home-premium.css` (Homepage colours), `css/chrome.css` (header and footer). Some colours are typed directly into individual rules. |
+| Colours | `css/style.css` (Global styles holds the logo palette for every page). Some colours are typed directly into individual rules. |
 | Fonts | The Google Fonts link at the top of every HTML file, and `--font-...` in `css/style.css` (Global styles). |
 | Slide speed (holiday cards, and destinations on phones) | `SLIDE_MS` in `js/home-sections.js` (4000 = 4 seconds). |
 | Slide speed (hero) | `ROTATION_MS` in `js/main.js`. |
