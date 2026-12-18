@@ -1,0 +1,102 @@
+/* Homepage only: premium cinematic direction layered over the shared design system. */
+body[data-page="home"] {
+  --navy: #102a46;
+  --sand: #e9b94f;
+  --cream: #f5f2ea;
+  --forest: #263b35;
+}
+
+body[data-page="home"] .topbar {
+  position: absolute;
+  z-index: 102;
+  inset: 0 0 auto;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(5, 18, 32, .6), transparent);
+}
+body[data-page="home"] .topbar a { color: #fff; }
+body[data-page="home"] .site-header {
+  position: absolute;
+  z-index: 101;
+  inset: 34px 0 auto;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body[data-page="home"] .nav-shell { min-height: 92px; }
+body[data-page="home"] .brand { width: 142px; flex-basis: 142px; padding: 0; background: transparent; }
+body[data-page="home"] .brand img { height: 82px; filter: drop-shadow(0 4px 12px rgba(0,0,0,.22)); }
+body[data-page="home"] .hero { min-height: max(760px, 100svh); padding-top: 152px; }
+body[data-page="home"] .hero-backdrop-layer { background-position: center 48%; }
+body[data-page="home"] .hero-backdrop-layer::after {
+  background: linear-gradient(180deg, rgba(5,16,29,.55), rgba(5,16,29,.08) 27%, rgba(5,16,29,.08) 52%, rgba(5,16,29,.82)),
+    linear-gradient(90deg, rgba(5,16,29,.48), rgba(5,16,29,.1) 62%, transparent);
+}
+body[data-page="home"] .hero-content { grid-template-columns: minmax(0,1fr) minmax(270px,.48fr); align-items: end; column-gap: clamp(24px,5vw,84px); }
+body[data-page="home"] .hero-kicker { grid-column: 1 / -1; margin-bottom: 18px; }
+body[data-page="home"] .hero-title { max-width: 100%; margin-bottom: 0; font-size: clamp(6rem, 12vw, 12.8rem); letter-spacing: -.045em; }
+body[data-page="home"] .hero-destination { text-shadow: 0 7px 35px rgba(2,12,22,.22); }
+body[data-page="home"] .hero-lead { align-self: end; margin: 0 0 12px; padding: 22px 0 0 24px; border-left: 1px solid rgba(233,185,79,.7); }
+body[data-page="home"] .hero-copy { max-width: 390px; color: rgba(255,255,255,.88); font-size: clamp(1rem,1.15vw,1.13rem); }
+body[data-page="home"] .hero-actions .button { min-height: 52px; }
+body[data-page="home"] .hero-artwork { opacity: .38; }
+body[data-page="home"] .hero-bottom { padding-right: 50px; }
+body[data-page="home"] .hero-thumbnails { max-width: 900px; gap: 11px; }
+body[data-page="home"] .hero-thumb { flex-basis: 88px; width: 88px; height: 66px; border-radius: 4px; }
+body[data-page="home"] .section-pad { padding-block: clamp(86px, 10vw, 142px); }
+body[data-page="home"] .intro { background: var(--cream); }
+body[data-page="home"] .intro-grid { grid-template-columns: 1.08fr .92fr; gap: clamp(64px, 10vw, 150px); }
+body[data-page="home"] .intro-photo { max-width: 620px; }
+body[data-page="home"] .intro-photo .media-frame { aspect-ratio: 1 / 1.12; border-radius: 2px; }
+body[data-page="home"] .intro-copy { max-width: 600px; }
+body[data-page="home"] .intro-copy h2, body[data-page="home"] .section-heading h2 { font-size: clamp(2.8rem,5.2vw,5.1rem); letter-spacing: -.04em; }
+body[data-page="home"] .destinations-section { background: #ebe9e1; }
+body[data-page="home"] .destination-groups { gap: 72px; }
+body[data-page="home"] .destination-grid { gap: 18px; }
+body[data-page="home"] .destination-card { aspect-ratio: 4 / 5.2; border-radius: 2px; }
+body[data-page="home"] .destination-card:nth-child(4n + 1) { transform: translateY(26px); }
+body[data-page="home"] .destination-card h4 { font-family: var(--font-serif); font-size: clamp(1.6rem,2.2vw,2.5rem); }
+body[data-page="home"] .packages-section { background: var(--cream); }
+body[data-page="home"] .package-category { border-radius: 2px; }
+body[data-page="home"] .package-card { border-radius: 2px; }
+body[data-page="home"] .services-preview { background: var(--forest); }
+body[data-page="home"] .service-card { border-color: rgba(255,255,255,.12); border-radius: 2px; background: rgba(255,255,255,.045); }
+body[data-page="home"] .choose-section { background: #fff; }
+body[data-page="home"] .choose-head { grid-template-columns: 1.1fr .9fr; gap: 10vw; }
+body[data-page="home"] .experience-section { min-height: min(780px, 85svh); }
+body[data-page="home"] .experience-image { transition: transform 1.3s cubic-bezier(.2,.7,.2,1); }
+body[data-page="home"] .experience-section:hover .experience-image { transform: scale(1.065); }
+body[data-page="home"] .closing-cta { background-image: linear-gradient(90deg,rgba(7,23,39,.72),rgba(7,23,39,.45)),url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=85"); background-position: center; background-size: cover; }
+body[data-page="home"] .footer-logo { padding: 0; background: transparent; }
+
+@media (max-width: 980px) {
+  body[data-page="home"] .hero-content { display: grid; grid-template-columns: 1fr; align-items: end; }
+  body[data-page="home"] .hero-title { font-size: clamp(5rem,13vw,9rem); }
+  body[data-page="home"] .hero-lead { max-width: 480px; justify-self: end; }
+  body[data-page="home"] .choose-head { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 900px) {
+  body[data-page="home"] .site-header { inset-block-start: 34px; }
+  body[data-page="home"] .site-header.is-menu-open { background: rgba(255,253,249,.98); }
+  body[data-page="home"] .brand { background: transparent; }
+  body[data-page="home"] .hero { padding-top: 124px; }
+}
+@media (max-width: 650px) {
+  body[data-page="home"] .topbar { position: relative; color: var(--ink); background: var(--paper); }
+  body[data-page="home"] .topbar a { color: inherit; }
+  body[data-page="home"] .site-header { position: sticky; inset: auto; background: rgba(255,253,249,.96); backdrop-filter: blur(16px); }
+  body[data-page="home"] .brand img { filter: none; }
+  body[data-page="home"] .hero { min-height: max(720px,100svh); padding-top: 40px; }
+  body[data-page="home"] .hero-content { display: flex; }
+  body[data-page="home"] .hero-title { font-size: clamp(3.5rem,16vw,5.6rem); }
+  body[data-page="home"] .hero-lead { padding: 0; border: 0; }
+  body[data-page="home"] .hero-bottom { padding-right: 0; }
+  body[data-page="home"] .hero-thumb { flex-basis: 74px; width: 74px; height: 56px; }
+  body[data-page="home"] .section-pad { padding-block: 64px; }
+  body[data-page="home"] .destination-card:nth-child(4n + 1) { transform: none; }
+  body[data-page="home"] .experience-section { min-height: 590px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] *, body[data-page="home"] *::before, body[data-page="home"] *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
