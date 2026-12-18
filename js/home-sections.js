@@ -9,6 +9,91 @@
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
 
+  // ---- Automatic slides ----
+  // Time each card stays open, in milliseconds.
+  const SLIDE_MS = 4000;
+  const swipeQuery = window.matchMedia("(max-width: 760px)");
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Opens the cards of a row in turn and adds a dot for each one.
+  // swipes: the row scrolls sideways now. plays: it may move by itself now.
+  const autoSlide = ({ row, names, watch, swipes, plays }) => {
+    const cards = [...row.children];
+    const controls = document.createElement("div");
+    controls.className = "slide-controls";
+    controls.innerHTML = names.map((name) => `<button type="button" class="slide-dot" aria-label="Show ${escapeHtml(name)}"></button>`).join("");
+    row.after(controls);
+    const dots = [...controls.children];
+
+    let active = 0;
+    let timer;
+    let hovering = false;
+    let touching = false;
+    let onScreen = false;
+    let ownScrollUntil = 0;
+
+    const open = (index) => {
+      active = index;
+      cards.forEach((card, i) => card.classList.toggle("is-open", i === index));
+      dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === index)));
+    };
+
+    // Opens a card. On a swipe row only the row scrolls, never the page.
+    const show = (index) => {
+      open(index);
+      if (!swipes()) return;
+      ownScrollUntil = Date.now() + 900;
+      row.scrollTo({ left: cards[index].offsetLeft - cards[0].offsetLeft, behavior: motionQuery.matches ? "auto" : "smooth" });
+    };
+
+    // The card nearest the left edge of a swipe row.
+    const nearest = () => {
+      const distance = cards.map((card) => Math.abs(card.offsetLeft - cards[0].offsetLeft - row.scrollLeft));
+      return distance.indexOf(Math.min(...distance));
+    };
+
+    const canPlay = () => onScreen && !document.hidden && !hovering && !touching
+      && plays() && !motionQuery.matches && !row.querySelector(":focus-visible");
+
+    // One timer per row: every change of state restarts the four-second wait.
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (canPlay()) timer = window.setTimeout(() => { show((active + 1) % cards.length); schedule(); }, SLIDE_MS);
+    };
+
+    cards.forEach((card, index) => {
+      ["pointerenter", "focusin"].forEach((type) => card.addEventListener(type, () => open(index)));
+    });
+    dots.forEach((dot, index) => dot.addEventListener("click", () => { show(index); schedule(); }));
+
+    row.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") { hovering = true; schedule(); } });
+    row.addEventListener("pointerleave", () => { hovering = false; schedule(); });
+    row.addEventListener("focusin", schedule);
+    row.addEventListener("focusout", () => window.setTimeout(schedule, 0));
+    row.addEventListener("touchstart", () => { touching = true; ownScrollUntil = 0; schedule(); }, { passive: true });
+    ["touchend", "touchcancel"].forEach((type) => row.addEventListener(type, () => { touching = false; schedule(); }, { passive: true }));
+    // A visitor's own swipe or wheel scroll picks the current card.
+    row.addEventListener("scroll", () => {
+      if (!swipes() || Date.now() < ownScrollUntil) return;
+      open(nearest());
+      schedule();
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", schedule);
+    [swipeQuery, motionQuery].forEach((query) => query.addEventListener("change", schedule));
+    window.addEventListener("resize", schedule, { passive: true });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        onScreen = entry.isIntersecting;
+        if (onScreen && swipes()) open(nearest());
+        schedule();
+      }).observe(watch);
+    }
+
+    open(0);
+    schedule();
+  };
+
   // ---- Destinations mosaic ----
   const domesticNames = ["Leh-Ladakh", "Gangtok / Darjeeling", "Shimla / Manali", "Lakshadweep", "Andaman", "Odisha", "Sikkim", "Ooty / Mysore", "Goa", "Visakhapatnam", "Sundarban"];
   const internationalNames = ["Singapore", "Phuket", "Vietnam", "Bali", "Dubai", "Maldives / Mini-Maldives", "Thailand", "Bangkok / Pattaya", "Japan", "Europe"];
@@ -44,6 +129,17 @@
   }
 
   // Shows the International or Domestic group.
+  // The destination rows slide by themselves on phones only.
+  document.querySelectorAll("[data-destination-group]").forEach((row) => {
+    autoSlide({
+      row,
+      names: destinationGroups.find((group) => group.key === row.dataset.destinationGroup).items.map((item) => item.name),
+      watch: row,
+      swipes: () => swipeQuery.matches,
+      plays: () => swipeQuery.matches
+    });
+  });
+
   const showGroup = (selected) => {
     document.querySelectorAll("[data-destination-filter]").forEach((filter) => {
       const active = filter.dataset.destinationFilter === selected;
@@ -81,77 +177,14 @@
       </article>`).join("");
 
     // Automatic slides: a row on desktop, a swipe row on phones, none for the 2x2 grid.
-    // Time each holiday card stays open, in milliseconds.
-    const SLIDE_MS = 4000;
-    const panels = [...experienceHost.children];
-    const swipeQuery = window.matchMedia("(max-width: 760px)");
     const gridQuery = window.matchMedia("(min-width: 761px) and (max-width: 980px)");
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const controls = document.createElement("div");
-    controls.className = "slide-controls";
-    controls.innerHTML = experiences.map((experience) => `<button type="button" class="slide-dot" aria-label="Show ${escapeHtml(experience.name)}"></button>`).join("");
-    experienceHost.after(controls);
-    const dots = [...controls.querySelectorAll(".slide-dot")];
-
-    let active = 0;
-    let timer;
-    let hovering = false;
-    let touching = false;
-    let onScreen = false;
-    let ownScrollUntil = 0;
-
-    const open = (index) => {
-      active = index;
-      panels.forEach((panel, i) => panel.classList.toggle("is-open", i === index));
-      dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === index)));
-    };
-
-    // Opens a card. On the swipe row only the row scrolls, never the page.
-    const show = (index) => {
-      open(index);
-      if (!swipeQuery.matches) return;
-      ownScrollUntil = Date.now() + 900;
-      experienceHost.scrollTo({ left: panels[index].offsetLeft - panels[0].offsetLeft, behavior: motionQuery.matches ? "auto" : "smooth" });
-    };
-
-    const canPlay = () => onScreen && !document.hidden && !hovering && !touching
-      && !gridQuery.matches && !motionQuery.matches && !experienceHost.querySelector(":focus-visible");
-
-    // The only timer: every change of state restarts the four-second wait.
-    const schedule = () => {
-      window.clearTimeout(timer);
-      if (canPlay()) timer = window.setTimeout(() => { show((active + 1) % panels.length); schedule(); }, SLIDE_MS);
-    };
-
-    panels.forEach((panel, index) => {
-      ["pointerenter", "focusin"].forEach((type) => panel.addEventListener(type, () => open(index)));
+    autoSlide({
+      row: experienceHost,
+      names: experiences.map((experience) => experience.name),
+      watch: experienceHost.closest("section"),
+      swipes: () => swipeQuery.matches,
+      plays: () => !gridQuery.matches
     });
-    dots.forEach((dot, index) => dot.addEventListener("click", () => { show(index); schedule(); }));
-
-    experienceHost.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") { hovering = true; schedule(); } });
-    experienceHost.addEventListener("pointerleave", () => { hovering = false; schedule(); });
-    experienceHost.addEventListener("focusin", schedule);
-    experienceHost.addEventListener("focusout", () => window.setTimeout(schedule, 0));
-    experienceHost.addEventListener("touchstart", () => { touching = true; ownScrollUntil = 0; schedule(); }, { passive: true });
-    ["touchend", "touchcancel"].forEach((type) => experienceHost.addEventListener(type, () => { touching = false; schedule(); }, { passive: true }));
-    // A visitor's own swipe or wheel scroll picks the card nearest the left edge.
-    experienceHost.addEventListener("scroll", () => {
-      if (!swipeQuery.matches || Date.now() < ownScrollUntil) return;
-      const distance = panels.map((panel) => Math.abs(panel.offsetLeft - panels[0].offsetLeft - experienceHost.scrollLeft));
-      open(distance.indexOf(Math.min(...distance)));
-      schedule();
-    }, { passive: true });
-
-    document.addEventListener("visibilitychange", schedule);
-    [swipeQuery, gridQuery, motionQuery].forEach((query) => query.addEventListener("change", schedule));
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; schedule(); })
-        .observe(experienceHost.closest("section"));
-    }
-
-    open(0);
-    schedule();
   }
 
   // ---- Eco retreat cards ----
