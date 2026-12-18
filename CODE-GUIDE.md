@@ -22,7 +22,7 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 |---|---|---|---|---|
 | Hero | Destination slideshow | `.hero` | `style.css`, `home-premium.css`, `responsive.css`, `animations.css` | `main.js`, `destinations.js` |
 | Discover | Two photos, introduction, three facts | `#about-preview` | `home-sections.css` | `home-motion.js` |
-| Destinations | International / Domestic photo mosaic | `#destinations` | `home-sections.css` | `home-sections.js`, `inquiry.js` |
+| Destinations | International / Domestic photo mosaic; auto-slides on phones | `#destinations` | `home-sections.css` | `home-sections.js`, `inquiry.js` |
 | Holiday experiences | Auto-sliding trip cards and featured packages | `#packages` | `home-sections.css`, `style.css` | `home-sections.js`, `main.js`, `inquiry.js` |
 | Why Kamala | Photo and four points | `#why-kamala` | `home-sections.css`, `home-motion.css` | `home-motion.js` |
 | Services | Grid of services | `#services` | `home-sections.css`, `home-motion.css` | `main.js`, `home-motion.js` |
@@ -111,5 +111,5 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 | Local photos | `assets/images/places/`, listed in `PHOTOS` in `js/destinations.js`. Add the licence to `photo-credits.html`. |
 | Colours | `css/style.css` (Global styles, inner pages), `css/home-premium.css` (Homepage colours), `css/chrome.css` (header and footer). Some colours are typed directly into individual rules. |
 | Fonts | The Google Fonts link at the top of every HTML file, and `--font-...` in `css/style.css` (Global styles). |
-| Slide speed (holiday cards) | `SLIDE_MS` in `js/home-sections.js` (4000 = 4 seconds). |
+| Slide speed (holiday cards, and destinations on phones) | `SLIDE_MS` in `js/home-sections.js` (4000 = 4 seconds). |
 | Slide speed (hero) | `ROTATION_MS` in `js/main.js`. |
