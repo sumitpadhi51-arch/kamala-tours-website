@@ -39,19 +39,60 @@
     revealItems.forEach((item) => revealObserver.observe(item));
   }
 
-  // Homepage: turn the transparent hero navigation into a solid sticky bar.
-  if (siteHeader && document.body.dataset.page === "home") {
-    let headerTicking = false;
-    const updateHeader = () => {
-      siteHeader.classList.toggle("is-stuck", window.scrollY > 90);
-      headerTicking = false;
+  // Header: shown over the hero; after it, hides on scroll down and returns,
+  // solid, on scroll up.
+  const hero = document.querySelector("main .hero, main .page-hero") || document.querySelector("main h1");
+  if (siteHeader && hero) {
+    let pastHero = false;
+    let lastY = window.scrollY;
+    let ticking = false;
+    let jumping = false;
+    let jumpTimer;
+
+    // Never hide an open menu or a bar the keyboard is in.
+    const busy = () => siteHeader.classList.contains("is-menu-open") || siteHeader.querySelector(":focus-visible");
+    const setHidden = (hidden) => siteHeader.classList.toggle("is-hidden", hidden && !busy());
+
+    if (supportsObserver) {
+      new IntersectionObserver(([entry]) => {
+        pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        siteHeader.classList.toggle("is-solid", pastHero);
+        setHidden(pastHero);
+      }, { rootMargin: `-${siteHeader.offsetHeight}px 0px 0px 0px` }).observe(hero);
+    }
+
+    // An in-page jump must land on its target, not underneath the bar.
+    const startJump = () => {
+      jumping = true;
+      window.clearTimeout(jumpTimer);
+      jumpTimer = window.setTimeout(() => { jumping = false; lastY = window.scrollY; }, 200);
     };
-    updateHeader();
+
     window.addEventListener("scroll", () => {
-      if (headerTicking) return;
-      headerTicking = true;
-      window.requestAnimationFrame(updateHeader);
+      if (jumping) startJump();
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        ticking = false;
+        const y = window.scrollY;
+        const change = y - lastY;
+        if (Math.abs(change) < 6) return;
+        lastY = y;
+        setHidden(pastHero && (jumping || change > 0));
+      });
     }, { passive: true });
+
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest("a[href*='#']");
+      if (!link || link.pathname !== window.location.pathname) return;
+      const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (!target) return;
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      // Wait for the browser's own jump, then move focus out of the header.
+      window.setTimeout(() => target.focus({ preventScroll: true }), 0);
+      startJump();
+    });
+    if (window.location.hash) startJump();
   }
 
   // Lightweight parallax for editorial photography. Disabled on small screens

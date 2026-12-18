@@ -9,15 +9,10 @@
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[character]);
 
+  // The homepage states the pricing note once, under the grid.
+  const isHome = document.body.dataset.page === "home";
   const delayStyle = (ms) => `--reveal-delay:${ms}ms`;
   const slugify = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-
-  const renderDestinationCard = (destination, index) => `
-    <article class="destination-card reveal" style="${delayStyle((index % 3) * 90)}">
-      <img class="destination-card-image" src="${escapeHtml(destination.image)}" alt="${escapeHtml(destination.name)} destination" loading="lazy" decoding="async" width="900" height="1125">
-      <span class="destination-card-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
-      <div class="destination-card-content"><span>${escapeHtml(destination.category)}</span><h4>${escapeHtml(destination.name)}</h4><p>${escapeHtml(destination.description)}</p><button class="text-link text-link-light" type="button" data-inquiry="${escapeHtml(destination.inquiry)}">Ask about this place <span aria-hidden="true">→</span></button></div>
-    </article>`;
 
   const renderTourCard = (tour, index) => `
     <article class="tour-card reveal" style="${delayStyle((index % 3) * 90)}">
@@ -28,15 +23,8 @@
   const renderPackageCard = (item, index) => `
     <article class="package-card reveal" style="${delayStyle((index % 3) * 90)}">
       <div class="package-card-media"><img class="package-card-image" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" width="900" height="590"><span class="package-duration">${escapeHtml(item.duration)}${item.destination ? ` · ${escapeHtml(item.destination)}` : ""}</span></div>
-      <div class="package-card-body"><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.description)}</p><div class="package-card-foot"><span class="package-price">Contact Us For Package Details</span><button class="text-link" type="button" data-inquiry="${escapeHtml(item.inquiry)}">Inquire about this package <span aria-hidden="true">→</span></button></div></div>
+      <div class="package-card-body"><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.description)}</p><div class="package-card-foot">${isHome ? "" : '<span class="package-price">Contact Us For Package Details</span>'}<button class="text-link" type="button" data-inquiry="${escapeHtml(item.inquiry)}">Inquire about this package <span aria-hidden="true">→</span></button></div></div>
     </article>`;
-
-  const renderPackageCategory = (category, index) => `
-    <a class="package-category reveal" style="${delayStyle(index * 70)}" href="${escapeHtml(category.href)}">
-      <img src="${escapeHtml(category.image)}" alt="" loading="lazy" decoding="async" width="700" height="880">
-      <span class="package-category-shade" aria-hidden="true"></span>
-      <span class="package-category-copy"><small>${escapeHtml(category.tag)}</small><strong>${escapeHtml(category.name)}</strong><span class="package-category-link">Explore <span aria-hidden="true">↗</span></span></span>
-    </a>`;
 
   const serviceIconMarkup = {
     compass: '<circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8 4.8-2.2Z"></path>',
@@ -65,9 +53,6 @@
     if (element) element.innerHTML = html;
   };
 
-  populate("#home-package-categories", data.packageCategories ? data.packageCategories.map(renderPackageCategory).join("") : "");
-  populate("#home-destination-groups", data.homeDestinationGroups.map((group) => `
-    <section class="destination-group" aria-label="${escapeHtml(group.title)}"><div class="destination-group-head"><h3>${escapeHtml(group.title)}</h3><a href="${escapeHtml(group.href)}">View all →</a></div><div class="destination-grid">${group.items.map(renderDestinationCard).join("")}</div></section>`).join(""));
   populate("#home-packages", data.featuredPackages.map(renderPackageCard).join(""));
   populate("#odisha-packages", data.odishaPackages.map(renderPackageCard).join(""));
   populate("#odisha-tours", data.odishaTourDestinations.map(renderTourCard).join(""));

@@ -15,38 +15,48 @@
     { key: "domestic", title: "Domestic destinations", items: domesticNames.map((name) => byName(data.domesticTours, name)).filter(Boolean) }
   ];
 
+  // Span each card so the 12-column grid has no holes: the feature card fills two
+  // rows beside `beside` cards, then the rest split into evenly filled rows.
+  const spans = (count, beside, perRow) => {
+    const rest = count - 1 - beside;
+    const rows = Math.ceil(rest / perRow);
+    const sizes = Array.from({ length: rows }, (_, row) => Math.floor(rest / rows) + (row < rest % rows ? 1 : 0));
+    return sizes.flatMap((size) => Array(size).fill(12 / size));
+  };
   const destinationHost = document.querySelector("#home-destination-groups");
   if (destinationHost) {
-    destinationHost.innerHTML = destinationGroups.map((group) => `
-      <section class="destination-mosaic-group" data-destination-group="${group.key}" aria-labelledby="${group.key}-destination-title">
-        <div class="destination-mosaic-heading"><p class="eyebrow">${group.key === "international" ? "Beyond borders" : "Across India"}</p><h3 id="${group.key}-destination-title">${group.title}</h3><span>${String(group.items.length).padStart(2, "0")} destinations</span></div>
-        <div class="destination-mosaic-grid">
+    destinationHost.innerHTML = destinationGroups.map((group) => {
+      const wide = spans(group.items.length, 4, 4);
+      const medium = spans(group.items.length, 0, 3);
+      return `
+      <div class="destination-mosaic-group" data-destination-group="${group.key}" role="group" aria-label="${group.title}">
           ${group.items.map((item, index) => `
-            <article class="destination-mosaic-card reveal${index === 0 ? " destination-mosaic-feature" : ""}" style="--mosaic-order:${index}">
+            <article class="destination-mosaic-card reveal${index === 0 ? " destination-mosaic-feature" : ""}" data-inquiry="${escapeHtml(item.inquiry)}" style="--span:${index > 4 ? wide[index - 5] : 3};--span-medium:${index ? medium[index - 1] : 12}">
               <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} destination" width="1000" height="760" loading="lazy" decoding="async">
               <span class="destination-mosaic-index">${String(index + 1).padStart(2, "0")}</span>
-              <div class="destination-mosaic-copy"><span>${group.key === "international" ? "International" : "Domestic"}</span><h4>${escapeHtml(item.name)}</h4><p>${escapeHtml(item.description)}</p><button class="text-link text-link-light" type="button" data-inquiry="${escapeHtml(item.inquiry)}">Ask about this place <span aria-hidden="true">→</span></button></div>
+              <div class="destination-mosaic-copy"><h4>${escapeHtml(item.name)}</h4><p>${escapeHtml(item.description)}</p><button class="destination-mosaic-link" type="button" aria-label="Ask about this place: ${escapeHtml(item.name)}">Ask about this place <span aria-hidden="true">→</span></button></div>
             </article>`).join("")}
-        </div>
-      </section>`).join("");
+      </div>`;
+    }).join("");
   }
 
-  document.querySelectorAll("[data-destination-filter]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const selected = button.dataset.destinationFilter;
-      document.querySelectorAll("[data-destination-filter]").forEach((filter) => {
-        const active = filter === button;
-        filter.classList.toggle("is-active", active);
-        filter.setAttribute("aria-pressed", String(active));
-      });
-      document.querySelectorAll("[data-destination-group]").forEach((group) => {
-        group.hidden = group.dataset.destinationGroup !== selected;
-      });
+  const showGroup = (selected) => {
+    document.querySelectorAll("[data-destination-filter]").forEach((filter) => {
+      const active = filter.dataset.destinationFilter === selected;
+      filter.classList.toggle("is-active", active);
+      filter.setAttribute("aria-pressed", String(active));
     });
+    document.querySelectorAll("[data-destination-group]").forEach((group) => {
+      group.hidden = group.dataset.destinationGroup !== selected;
+    });
+    const group = destinationGroups.find((item) => item.key === selected);
+    document.querySelector("#destination-group-title").textContent = group.title;
+    document.querySelector("#destination-count").textContent = `${group.items.length} destinations`;
+  };
+  document.querySelectorAll("[data-destination-filter]").forEach((button) => {
+    button.addEventListener("click", () => showGroup(button.dataset.destinationFilter));
   });
-  document.querySelectorAll("[data-destination-group]").forEach((group) => {
-    group.hidden = group.dataset.destinationGroup !== "international";
-  });
+  showGroup("international");
 
   const packageCategory = (name) => data.packageCategories.find((category) => category.name === name);
   const ecoLeadImage = data.ecoRetreatTours.find((place) => place.name === "Satkosia")?.image;
@@ -59,10 +69,19 @@
   const experienceHost = document.querySelector("#home-package-categories");
   if (experienceHost) {
     experienceHost.innerHTML = experiences.map((experience, index) => `
-      <article class="holiday-experience-card reveal holiday-experience-card-${index + 1}">
+      <article class="experience-panel${index === 0 ? " is-open" : ""}">
         <img src="${escapeHtml(experience.image || "")}" alt="${escapeHtml(experience.name)} experience" width="1100" height="850" loading="lazy" decoding="async">
-        <div class="holiday-experience-copy"><span>${escapeHtml(experience.tag)}</span><h3>${escapeHtml(experience.name)}</h3><p>${escapeHtml(experience.description)}</p><button class="text-link text-link-light" type="button" data-inquiry="${escapeHtml(experience.inquiry)}">Enquire <span aria-hidden="true">↗</span></button></div>
+        <div class="experience-panel-copy"><span>${escapeHtml(experience.tag)}</span><h3>${escapeHtml(experience.name)}</h3><div class="experience-panel-more"><p>${escapeHtml(experience.description)}</p><button class="text-link text-link-light" type="button" data-inquiry="${escapeHtml(experience.inquiry)}">Enquire <span aria-hidden="true">↗</span></button></div></div>
       </article>`).join("");
+
+    // The panel last pointed at or focused stays open.
+    const panels = [...experienceHost.children];
+    const open = (panel) => panels.forEach((item) => item.classList.toggle("is-open", item === panel));
+    panels.forEach((panel) => {
+      panel.addEventListener("pointerenter", () => open(panel));
+      panel.addEventListener("focusin", () => open(panel));
+      panel.addEventListener("click", () => open(panel));
+    });
   }
 
   const ecoHost = document.querySelector("#eco-retreat-destinations");

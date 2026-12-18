@@ -14,7 +14,7 @@
       .split(/<br\s*\/?>/i)
       .map((line, i) => `<span class="line reveal" style="--reveal-delay:${i * 160}ms">${line.trim()}</span>`)
       .join(" ");
-    heading.closest(".reveal.intro-copy")?.classList.remove("reveal");
+    heading.closest(".discover-copy")?.classList.remove("reveal");
   }
 
   // Destination cards arrive one after another.
@@ -22,13 +22,6 @@
     [...group.querySelectorAll(".destination-mosaic-card")].forEach((card, i) => {
       card.style.setProperty("--reveal-delay", `${(i % 4) * 110}ms`);
     });
-  });
-
-  // Holiday experiences stack, so they must not carry the fade-up transform.
-  const stack = all(".holiday-experience-card");
-  stack.forEach((card, i) => {
-    card.classList.remove("reveal");
-    card.style.setProperty("--i", i);
   });
 
   // Service icons draw themselves when the card appears.
@@ -65,8 +58,6 @@
   }
   document.documentElement.classList.add("home-motion");
 
-  const small = document.querySelector(".discover-photo-small");
-  const main = document.querySelector(".discover-photo-main");
   const cta = document.querySelector(".home-final-cta");
   let ticking = false;
 
@@ -78,20 +69,6 @@
       const box = element.getBoundingClientRect();
       return Math.max(-1, Math.min(1, (vh / 2 - (box.top + box.height / 2)) / vh));
     };
-
-    if (small && main) {
-      const t = travel(small.parentElement);
-      main.style.translate = `0 ${(t * 24).toFixed(1)}px`;
-      small.style.translate = `0 ${(t * -70).toFixed(1)}px`;
-    }
-
-    // A stacked card shrinks and dims as the next one slides over it.
-    stack.forEach((card, i) => {
-      const next = stack[i + 1];
-      if (!next) return;
-      const covered = clamp(1 - (next.getBoundingClientRect().top - card.getBoundingClientRect().top) / card.offsetHeight);
-      card.style.setProperty("--covered", covered.toFixed(3));
-    });
 
     if (values) {
       const box = values.getBoundingClientRect();

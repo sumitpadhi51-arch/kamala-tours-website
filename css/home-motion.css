@@ -5,43 +5,12 @@ body[data-page="home"] .button-accent { color:#081838; background:linear-gradien
 body[data-page="home"] .button-accent:hover { background:linear-gradient(135deg,#91d8ff,#2389f2); }
 
 /* Readable text on bright photos. */
-body[data-page="home"] .destination-mosaic-card::after,
 body[data-page="home"] .eco-destination::after { background:linear-gradient(180deg,rgba(6,18,26,.04) 20%,rgba(6,18,26,.55) 55%,rgba(6,18,26,.92)); }
-body[data-page="home"] .destination-mosaic-copy,
-body[data-page="home"] .holiday-experience-copy,
 body[data-page="home"] .eco-destination > div { text-shadow:0 1px 10px rgba(3,12,20,.65); }
-
-/* Discover */
-body[data-page="home"] #discover-title .line { display:block; }
-
-/* Destination filter crossfade */
-body[data-page="home"] .destination-mosaic-group { animation:group-in .6s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes group-in { from { opacity:0; transform:translateY(18px); } }
-
-/* Holiday experiences: stacking cards on a deep blue band */
-body[data-page="home"] .packages-section { background:#0b1636; color:#fff; }
-body[data-page="home"] .packages-section h2,
-body[data-page="home"] .packages-section .package-subhead { color:#fff; }
-body[data-page="home"] .packages-section h2 em { color:#9bd8ff; }
-body[data-page="home"] .packages-section .section-lede,
-body[data-page="home"] .packages-section .pricing-note { color:#c3d0e6; }
-body[data-page="home"] .packages-section .package-card { color:var(--ink); }
-body[data-page="home"] .holiday-experience-grid { display:block; }
-body[data-page="home"] .holiday-experience-card {
-  position:sticky; top:calc(112px + var(--i,0) * 18px);
-  height:clamp(340px,66vh,560px); margin-bottom:9vh; border-radius:18px;
-  box-shadow:0 -12px 40px rgba(2,8,24,.45); transform-origin:50% 0;
-  transform:scale(calc(1 - var(--covered,0) * .06)); filter:brightness(calc(1 - var(--covered,0) * .45));
-}
-body[data-page="home"] .holiday-experience-card:last-child { margin-bottom:0; }
-body[data-page="home"] .holiday-experience-card::after { background:linear-gradient(90deg,rgba(7,16,34,.88),rgba(7,16,34,.45) 45%,rgba(7,16,34,.05) 75%); }
-body[data-page="home"] .holiday-experience-copy { max-width:520px; bottom:clamp(24px,5vw,60px); left:clamp(22px,5vw,60px); }
-body[data-page="home"] .holiday-experience-copy h3 { font-size:clamp(2rem,4.4vw,3.8rem); }
-body[data-page="home"] .holiday-experience-copy p { font-size:1rem; }
 
 /* Why Kamala: pinned photo and a line that lights each point */
 body[data-page="home"] .why-layout { align-items:start; }
-body[data-page="home"] .why-photo { position:sticky; top:124px; min-height:0; height:min(70vh,640px); }
+body[data-page="home"] .why-photo { position:sticky; top:24px; min-height:0; height:min(70vh,640px); }
 body[data-page="home"] .why-values { position:relative; display:block; border:0; }
 body[data-page="home"] .why-values::before,
 body[data-page="home"] .why-values::after { position:absolute; top:12px; bottom:12px; left:21px; width:2px; background:rgba(16,42,70,.14); content:""; }
@@ -83,34 +52,13 @@ body[data-page="home"] .home-final-cta::before {
   body[data-page="home"] .why-photo { position:relative; top:0; height:340px; }
   body[data-page="home"] .why-value { min-height:0; }
 
-  /* Swipe rows keep the phone page short. */
-  body[data-page="home"] .destination-mosaic-grid,
-  body[data-page="home"] .package-grid { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
-  body[data-page="home"] .destination-mosaic-card,
-  body[data-page="home"] .destination-mosaic-card.destination-mosaic-feature { flex:0 0 78%; height:380px; scroll-snap-align:start; }
-  body[data-page="home"] .destination-mosaic-card .destination-mosaic-copy h4 { font-size:1.9rem; }
-  body[data-page="home"] .destination-mosaic-card .destination-mosaic-copy p { display:block; }
-  /* Off-screen cards in a row must not wait for a scroll reveal. */
-  body[data-page="home"] .destination-mosaic-card.reveal,
-  body[data-page="home"] .package-card.reveal,
   body[data-page="home"] .eco-destination.reveal { opacity:1; transform:none; }
-  body[data-page="home"] .package-card { flex:0 0 82%; scroll-snap-align:start; }
+
   body[data-page="home"] .eco-destination { flex-basis:72%; }
 
   body[data-page="home"] .service-grid-home { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px; }
   body[data-page="home"] .service-grid-home .service-card { grid-template-columns:1fr; gap:0; min-height:0; }
   body[data-page="home"] .service-grid-home .service-card p { display:none; }
-}
-
-@media (max-width:560px) {
-  body[data-page="home"] .holiday-experience-card { height:min(64vh,440px); margin-bottom:6vh; }
-  body[data-page="home"] .holiday-experience-card::after { background:linear-gradient(180deg,rgba(7,16,34,.05) 25%,rgba(7,16,34,.9)); }
-  body[data-page="home"] .holiday-experience-copy p { font-size:.88rem; }
-}
-
-@media (prefers-reduced-motion:reduce) {
-  body[data-page="home"] .holiday-experience-card { position:relative; top:0; height:360px; margin-bottom:16px; }
-  body[data-page="home"] .destination-mosaic-group { animation:none; }
 }
 
 /* Compact service tiles on phones. */
