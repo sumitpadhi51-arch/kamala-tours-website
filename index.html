@@ -17,6 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Kaushan+Script&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/chrome.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/home-premium.css">
   <link rel="stylesheet" href="css/home-sections.css">
@@ -100,16 +101,21 @@
 
     <section class="intro section-pad" id="about-preview" aria-labelledby="discover-title">
       <div class="container discover-layout">
-        <div class="discover-gallery reveal-clip" data-parallax="0.06">
-          <figure class="discover-photo discover-photo-main media-frame"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1300&q=85" alt="Sunlight over a mountain valley" width="1100" height="1250" loading="lazy" decoding="async"></figure>
-          <figure class="discover-photo discover-photo-small media-frame"><img src="assets/images/places/houseboat.jpg" alt="Houseboat on the Kerala backwaters" width="800" height="620" loading="lazy" decoding="async"></figure>
+        <div class="discover-gallery reveal-clip">
+          <figure class="discover-photo discover-photo-main media-frame"><img src="assets/images/places/konark.jpg" alt="The stone Sun Temple at Konark, Odisha, above green lawns under a blue sky" width="960" height="687" loading="lazy" decoding="async"></figure>
+          <figure class="discover-photo discover-photo-small media-frame"><img src="assets/images/places/puri.jpg" alt="A decorated camel walking on the beach at Puri, Odisha, with the sea behind" width="960" height="760" loading="lazy" decoding="async"></figure>
           <span class="discover-photo-note">Journeys shaped around you</span>
         </div>
-        <div class="intro-copy discover-copy reveal">
+        <div class="discover-copy reveal">
           <p class="eyebrow">Discover Kamala</p>
           <h2 id="discover-title">Thoughtful travel,<br><em>from first idea to return.</em></h2>
           <p>Kamala Tours And Event is a travel and tourism service provider helping travelers plan journeys across India and around the world.</p>
           <p>Explore holiday packages and travel services, then share your plans with our team to start a tailored inquiry.</p>
+          <ul class="discover-facts">
+            <li>India &amp; international trips</li>
+            <li>Flights, hotels &amp; visas</li>
+            <li>Offices in Bhubaneswar, Cuttack &amp; Kolkata</li>
+          </ul>
           <a class="button button-dark" href="about.html">Discover more <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -118,9 +124,15 @@
     <section class="home-destinations section-pad" id="destinations" aria-labelledby="destinations-title">
       <div class="container">
         <div class="section-heading reveal"><div><p class="eyebrow">Explore destinations</p><h2 id="destinations-title">Find your next <em>somewhere.</em></h2></div><p class="section-lede">From familiar coastlines to faraway city breaks, choose a place to start planning.</p></div>
-        <div class="destination-filters reveal" role="group" aria-label="Filter destinations">
-          <button type="button" class="destination-filter is-active" data-destination-filter="international" aria-pressed="true">International</button>
-          <button type="button" class="destination-filter" data-destination-filter="domestic" aria-pressed="false">Domestic</button>
+        <div class="destination-toolbar reveal">
+          <h3 id="destination-group-title">International destinations</h3>
+          <div class="destination-toolbar-end">
+            <div class="destination-filters" role="group" aria-label="Filter destinations">
+              <button type="button" class="destination-filter is-active" data-destination-filter="international" aria-pressed="true">International</button>
+              <button type="button" class="destination-filter" data-destination-filter="domestic" aria-pressed="false">Domestic</button>
+            </div>
+            <span class="destination-count" id="destination-count" role="status">10 destinations</span>
+          </div>
         </div>
         <div class="destination-mosaic" id="home-destination-groups" aria-live="polite"></div>
       </div>
