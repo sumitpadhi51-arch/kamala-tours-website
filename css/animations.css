@@ -53,7 +53,6 @@
 @keyframes hero-fade-up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes hero-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hero-artwork-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
-@keyframes hero-thumb-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes hero-scroll-cue { 0% { transform: translateY(-100%); } 55%, 100% { transform: translateY(300%); } }
 @keyframes orbit-drift { to { transform: rotate(360deg); } }
 @keyframes mist-drift {
@@ -78,7 +77,6 @@
   .motion-ready .hero-kicker, .motion-ready .hero-lead, .motion-ready .hero-bottom,
   .motion-ready .hero-scroll, .motion-ready .hero-artwork { opacity: 1; }
   .motion-ready main { animation: none; }
-  .hero-thumb.is-active::after { animation: none; transform: scaleX(1); opacity: .45; }
   .hero-backdrop-layer { transition: opacity .01ms !important; transform: scale(1.02) !important; }
   .hero-destination, .hero-destination-outline, .hero-copy, .hero-actions { animation: none !important; }
   .hero-destination-outline { transform: translate(-.035em, .105em) rotate(.9deg); }

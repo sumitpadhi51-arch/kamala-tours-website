@@ -93,14 +93,12 @@
   const heroActions = document.querySelector(".hero-actions");
   const counter = document.querySelector("#hero-counter-current");
   const planTrip = document.querySelector("#hero-plan-trip");
-  const thumbnailRail = document.querySelector("#hero-thumbnails");
-  if (!hero || backdropLayers.some((layer) => !layer) || !title || !thumbnailRail) return;
+  if (!hero || backdropLayers.some((layer) => !layer) || !title) return;
 
   const destinations = data.heroDestinations;
   if (!Array.isArray(destinations) || destinations.length === 0) return;
 
   const ROTATION_MS = 6800;
-  hero.style.setProperty("--hero-interval", `${ROTATION_MS}ms`);
 
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reduceMotion = motionQuery.matches;
@@ -123,9 +121,9 @@
       : heroContent.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
     if (available <= 0) return;
     const compact = window.innerWidth <= 760;
-    const maxByVw = window.innerWidth * (compact ? 0.2 : 0.158);
-    const maxByVh = window.innerHeight * (compact ? 0.19 : 0.3);
-    const maxSize = Math.min(maxByVw, maxByVh, 238);
+    const maxByVw = window.innerWidth * (compact ? 0.22 : 0.18);
+    const maxByVh = window.innerHeight * (compact ? 0.22 : 0.34);
+    const maxSize = Math.min(maxByVw, maxByVh, 300);
     const minSize = window.innerWidth <= 380 ? 42 : 48;
     titleProbe.textContent = title.textContent;
     const widthAt100 = titleProbe.getBoundingClientRect().width || title.offsetWidth || 1;
@@ -168,9 +166,7 @@
   let rotationTimer = null;
   let remaining = ROTATION_MS;
   let startedAt = 0;
-  let paused = false;
-  let hovering = false;
-  let focusWithin = false;
+  let hiddenPaused = false;
   const preloaded = new Set();
 
   const preloadImage = (destination) => {
@@ -207,17 +203,7 @@
     element.classList.add("is-changing");
   };
 
-  const scrollThumbIntoRail = (thumb) => {
-    if (!thumb) return;
-    const railWidth = thumbnailRail.clientWidth;
-    const targetLeft = thumb.offsetLeft - (railWidth - thumb.offsetWidth) / 2;
-    const maxLeft = thumbnailRail.scrollWidth - railWidth;
-    const left = Math.max(0, Math.min(targetLeft, maxLeft));
-    if (Math.abs(left - thumbnailRail.scrollLeft) < 2) return;
-    thumbnailRail.scrollTo({ left, behavior: reduceMotion ? "auto" : "smooth" });
-  };
-
-  const setDestination = (index, options = {}) => {
+  const setDestination = (index) => {
     activeIndex = ((index % destinations.length) + destinations.length) % destinations.length;
     const destination = destinations[activeIndex];
     title.textContent = destination.name;
@@ -234,19 +220,7 @@
     preloadImage(destinations[(activeIndex + 1) % destinations.length]);
     if (counter) counter.textContent = String(activeIndex + 1).padStart(2, "0");
     if (planTrip) planTrip.href = `contact.html?destination=${encodeURIComponent(destination.name)}#inquiry`;
-    thumbnailRail.querySelectorAll(".hero-thumb").forEach((button, buttonIndex) => {
-      const isActive = buttonIndex === activeIndex;
-      button.classList.toggle("is-active", isActive);
-      button.setAttribute("aria-pressed", String(isActive));
-      if (isActive) button.setAttribute("aria-current", "true");
-      else button.removeAttribute("aria-current");
-    });
-    const activeThumb = thumbnailRail.querySelector(`[data-hero-index="${activeIndex}"]`);
-    if (activeThumb && options.scroll !== false) scrollThumbIntoRail(activeThumb);
   };
-
-  thumbnailRail.innerHTML = destinations.map((destination, index) => `
-    <button class="hero-thumb${index === 0 ? " is-active" : ""}" type="button" aria-label="Show ${escapeHtml(destination.name)}, destination ${index + 1} of ${destinations.length}" aria-pressed="${index === 0}"${index === 0 ? ' aria-current="true"' : ""} data-hero-index="${index}"><img src="${escapeHtml(destination.thumb)}" alt="" loading="lazy" decoding="async" width="220" height="165"><span class="hero-thumb-label">${escapeHtml(destination.name)}</span></button>`).join("");
 
   const clearRotationTimer = () => {
     if (rotationTimer) {
@@ -257,7 +231,7 @@
 
   const runRotationTimer = (duration) => {
     clearRotationTimer();
-    if (reduceMotion) return;
+    if (reduceMotion || hiddenPaused) return;
     remaining = duration;
     startedAt = Date.now();
     rotationTimer = window.setTimeout(() => {
@@ -270,76 +244,36 @@
     clearRotationTimer();
     remaining = ROTATION_MS;
     startedAt = Date.now();
-    if (!paused && !reduceMotion) runRotationTimer(ROTATION_MS);
+    if (!hiddenPaused && !reduceMotion) runRotationTimer(ROTATION_MS);
   };
 
-  const updatePauseState = () => {
-    const shouldPause = hovering || focusWithin || document.hidden;
-    if (shouldPause && !paused) {
-      paused = true;
+  const updateVisibilityPause = () => {
+    if (document.hidden && !hiddenPaused) {
+      hiddenPaused = true;
       if (rotationTimer) {
         clearRotationTimer();
         remaining = Math.max(0, remaining - (Date.now() - startedAt));
       }
-      thumbnailRail.classList.add("is-paused");
-    } else if (!shouldPause && paused) {
-      paused = false;
-      thumbnailRail.classList.remove("is-paused");
+    } else if (!document.hidden && hiddenPaused) {
+      hiddenPaused = false;
       if (!reduceMotion) runRotationTimer(remaining > 0 ? remaining : ROTATION_MS);
     }
   };
-
-  thumbnailRail.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-hero-index]");
-    if (!button) return;
-    setDestination(Number(button.dataset.heroIndex));
-    resetRotation();
-  });
-
-  thumbnailRail.addEventListener("keydown", (event) => {
-    const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
-    if (!keys.includes(event.key)) return;
-    const button = event.target.closest("[data-hero-index]");
-    if (!button) return;
-    event.preventDefault();
-    let nextIndex = activeIndex;
-    if (event.key === "ArrowLeft") nextIndex = activeIndex - 1;
-    if (event.key === "ArrowRight") nextIndex = activeIndex + 1;
-    if (event.key === "Home") nextIndex = 0;
-    if (event.key === "End") nextIndex = destinations.length - 1;
-    setDestination(nextIndex);
-    resetRotation();
-    thumbnailRail.querySelector(`[data-hero-index="${activeIndex}"]`)?.focus();
-  });
-
-  thumbnailRail.addEventListener("pointerenter", () => { hovering = true; updatePauseState(); });
-  thumbnailRail.addEventListener("pointerleave", () => { hovering = false; updatePauseState(); });
-  thumbnailRail.addEventListener("focusin", (event) => {
-    if (!event.target.matches?.(":focus-visible")) return;
-    focusWithin = true;
-    updatePauseState();
-  });
-  thumbnailRail.addEventListener("focusout", (event) => {
-    if (thumbnailRail.contains(event.relatedTarget)) return;
-    focusWithin = false;
-    updatePauseState();
-  });
-  document.addEventListener("visibilitychange", updatePauseState);
+  document.addEventListener("visibilitychange", updateVisibilityPause);
   motionQuery.addEventListener?.("change", (event) => {
     reduceMotion = event.matches;
     buildRain();
     if (reduceMotion) {
       clearRotationTimer();
-      thumbnailRail.classList.remove("is-paused");
-      paused = false;
+      hiddenPaused = false;
     } else {
-      updatePauseState();
+      updateVisibilityPause();
       resetRotation();
     }
   });
 
   preloadImage(destinations[0]);
-  setDestination(0, { scroll: false });
+  setDestination(0);
   if (document.fonts?.ready) document.fonts.ready.then(fitHeroTitle);
   window.requestAnimationFrame(() => {
     hero.classList.add("is-ready");

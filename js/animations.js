@@ -11,28 +11,18 @@
       item.style.setProperty("--reveal-delay", `${delay}ms`);
     }
   });
-  const hero = document.querySelector(".hero");
-  const footer = document.querySelector(".site-footer");
   const siteHeader = document.querySelector(".site-header");
-  const floatingWhatsApp = document.querySelector(".floating-whatsapp");
+  const backToTop = document.querySelector(".back-to-top");
+
+  if (backToTop) {
+    const updateBackToTop = () => backToTop.classList.toggle("is-visible", window.scrollY > 420);
+    updateBackToTop();
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+  }
 
   if (!reduceMotion && supportsObserver) {
     document.documentElement.classList.add("motion-ready");
-  }
-
-  // Floating WhatsApp visibility: keep it out of the hero and footer.
-  if (hero && floatingWhatsApp && supportsObserver) {
-    const heroObserver = new IntersectionObserver(([entry]) => {
-      floatingWhatsApp.classList.toggle("is-hero-visible", entry.isIntersecting);
-    }, { threshold: 0.05 });
-    heroObserver.observe(hero);
-  }
-
-  if (footer && floatingWhatsApp && supportsObserver) {
-    const footerObserver = new IntersectionObserver(([entry]) => {
-      floatingWhatsApp.classList.toggle("is-footer-visible", entry.isIntersecting);
-    }, { threshold: 0.04 });
-    footerObserver.observe(footer);
   }
 
   // Reveal content as it enters the viewport.

@@ -7,8 +7,8 @@ window.SITE_CONFIG = Object.freeze({
   personalPhone: "+919090135915",
   officePhone: "+919090132915",
   whatsappNumber: "919090132915",
-  facebook: "#",
-  instagram: "#",
+  facebook: "https://www.facebook.com/",
+  instagram: "https://www.instagram.com/",
   offices: [
     { city: "Bhubaneswar", address: "Jharedpada, Bhubaneswar – 751006", mapQuery: "Jharedpada, Bhubaneswar 751006" },
     { city: "Cuttack", address: "Banki Main Road, Cuttack", mapQuery: "Banki Main Road, Cuttack" },

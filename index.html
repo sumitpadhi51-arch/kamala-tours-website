@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b4e">
+  <meta name="theme-color" content="#102050">
   <title>Kamala Tours And Event | Thoughtful Journeys, Near and Far</title>
   <meta name="description" content="Explore domestic, international and Odisha journeys with Kamala Tours And Event. Share your plans and request a tailored travel inquiry.">
   <meta property="og:title" content="Kamala Tours And Event | Thoughtful Journeys, Near and Far">
@@ -19,21 +19,17 @@
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/home-premium.css">
+  <link rel="stylesheet" href="css/home-sections.css">
   <script src="js/config.js" defer></script>
   <script src="js/destinations.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/inquiry.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/home-sections.js" defer></script>
   <script src="js/animations.js" defer></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <div class="topbar-contact"><a href="mailto:kamalatravelsanjit27@gmail.com">kamalatravelsanjit27@gmail.com</a><a href="tel:+919090135915">+91 90901 35915</a></div>
-      <div class="topbar-social"><span>Follow our journeys</span><a href="#" data-social="facebook" aria-label="Facebook">f</a><a href="#" data-social="instagram" aria-label="Instagram">◎</a></div>
-    </div>
-  </div>
   <header class="site-header">
     <div class="container nav-shell">
       <a class="brand" href="index.html" aria-label="Kamala Tours And Event home"><img src="assets/logo/company-logo.png" alt="Kamala Tours And Event" width="1536" height="1024"></a>
@@ -51,7 +47,13 @@
         </div>
         <a href="testimonials.html" data-nav="testimonials">Testimonials</a>
         <a href="contact.html" data-nav="contact">Contact</a>
-        <a class="button button-small nav-cta" href="contact.html#inquiry">Plan a trip <span aria-hidden="true">↗</span></a>
+        <div class="nav-actions">
+          <a class="button button-small nav-cta" href="contact.html#inquiry">Plan a trip <span aria-hidden="true">↗</span></a>
+          <div class="nav-social" role="group" aria-label="Social media">
+            <a href="#" data-social="facebook" aria-label="Facebook (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.2v3.2H10V21h3.4Z"/></svg></a>
+            <a href="#" data-social="instagram" aria-label="Instagram (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3h9.6A4.2 4.2 0 0 1 21 7.2v9.6a4.2 4.2 0 0 1-4.2 4.2H7.2A4.2 4.2 0 0 1 3 16.8V7.2A4.2 4.2 0 0 1 7.2 3Zm0 2A2.2 2.2 0 0 0 5 7.2v9.6A2.2 2.2 0 0 0 7.2 19h9.6a2.2 2.2 0 0 0 2.2-2.2V7.2A2.2 2.2 0 0 0 16.8 5H7.2Zm4.8 2.2a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6Zm0 2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Zm5-3.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg></a>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
@@ -90,73 +92,80 @@
       </div>
       <div class="container hero-bottom">
         <div class="hero-counter"><span class="hero-counter-current" id="hero-counter-current">01</span><span class="hero-counter-line" aria-hidden="true">/</span><span class="hero-counter-caption">10 destinations</span></div>
-        <div class="hero-thumbnails" id="hero-thumbnails" role="group" aria-label="Select a destination"></div>
       </div>
       <a class="hero-scroll" href="#about-preview" aria-label="Scroll to explore"><span>Scroll</span><span class="hero-scroll-line" aria-hidden="true"></span></a>
     </section>
 
-    <section class="intro section-pad" id="about-preview">
-      <div class="container intro-grid">
-        <div class="intro-photo reveal-clip" data-parallax="0.08">
-          <div class="media-frame"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=85" alt="Warm light over a mountain valley" loading="lazy" decoding="async" width="1100" height="1375"></div>
-          <span class="photo-caption">Find a place that feels like yours</span>
+    <section class="intro section-pad" id="about-preview" aria-labelledby="discover-title">
+      <div class="container discover-layout">
+        <div class="discover-gallery reveal-clip" data-parallax="0.06">
+          <figure class="discover-photo discover-photo-main media-frame"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1300&q=85" alt="Sunlight over a mountain valley" width="1100" height="1250" loading="lazy" decoding="async"></figure>
+          <figure class="discover-photo discover-photo-small media-frame"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=800&q=85" alt="A lake framed by mountain peaks" width="800" height="620" loading="lazy" decoding="async"></figure>
+          <span class="discover-photo-note">Journeys shaped around you</span>
         </div>
-        <div class="intro-copy reveal">
-          <p class="eyebrow">Kamala Tours And Event</p><h2>Thoughtful travel,<br><em>from first idea to return.</em></h2>
-          <p>We help travelers plan journeys across India and around the world. Choose a destination, tell us what matters to you, and our team can help shape the trip around your plans.</p>
-          <p>From holiday packages and hotel bookings to flights, visas, group travel and corporate conferences, bring your travel questions to one place.</p>
-          <a class="text-link" href="about.html">A little about us <span aria-hidden="true">→</span></a>
+        <div class="intro-copy discover-copy reveal">
+          <p class="eyebrow">Discover Kamala</p>
+          <h2 id="discover-title">Thoughtful travel,<br><em>from first idea to return.</em></h2>
+          <p>Kamala Tours And Event is a travel and tourism service provider helping travelers plan journeys across India and around the world.</p>
+          <p>Explore holiday packages and travel services, then share your plans with our team to start a tailored inquiry.</p>
+          <a class="button button-dark" href="about.html">Discover more <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
-    <section class="section-pad section-tint destinations-section" id="destinations">
+    <section class="home-destinations section-pad" id="destinations" aria-labelledby="destinations-title">
       <div class="container">
-        <div class="section-heading reveal"><div><p class="eyebrow">Go where you feel curious</p><h2>Places worth <em>looking toward</em></h2></div><a class="text-link" href="holidays.html">Explore all holidays <span aria-hidden="true">→</span></a></div>
-        <div class="destination-groups" id="home-destination-groups"></div>
+        <div class="section-heading reveal"><div><p class="eyebrow">Explore destinations</p><h2 id="destinations-title">Find your next <em>somewhere.</em></h2></div><p class="section-lede">From familiar coastlines to faraway city breaks, choose a place to start planning.</p></div>
+        <div class="destination-filters reveal" role="group" aria-label="Filter destinations">
+          <button type="button" class="destination-filter is-active" data-destination-filter="international" aria-pressed="true">International</button>
+          <button type="button" class="destination-filter" data-destination-filter="domestic" aria-pressed="false">Domestic</button>
+        </div>
+        <div class="destination-mosaic" id="home-destination-groups" aria-live="polite"></div>
       </div>
     </section>
 
-    <section class="section-pad packages-section" id="packages">
+    <section class="section-pad packages-section" id="packages" aria-labelledby="experiences-title">
       <div class="container">
-        <div class="section-heading reveal"><div><p class="eyebrow">A good place to start</p><h2>Holiday packages,<br><em>made for the way you travel</em></h2></div><p class="section-lede">Have a destination in mind? Ask us about the itinerary, availability and package details.</p></div>
-        <div class="package-categories" id="home-package-categories" aria-label="Holiday package categories"></div>
-        <h3 class="package-subhead reveal">Featured packages</h3>
+        <div class="section-heading reveal"><div><p class="eyebrow">Holiday experiences</p><h2 id="experiences-title">A trip for the way <em>you travel.</em></h2></div><p class="section-lede">Ask us about the itinerary, availability and package details that fit your plans.</p></div>
+        <div class="holiday-experience-grid" id="home-package-categories" aria-label="Holiday experiences"></div>
+        <h3 class="package-subhead reveal">Featured holiday packages</h3>
         <div class="package-grid" id="home-packages"></div>
         <p class="pricing-note">Contact Us For Package Details</p>
       </div>
     </section>
 
-    <section class="section-pad section-navy services-preview" id="services">
+    <section class="choose-section section-pad" id="why-kamala" aria-labelledby="why-title">
+      <div class="container why-layout">
+        <div class="why-photo media-frame reveal-clip" data-parallax="0.04"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=85" alt="Traveler looking across a destination landscape" width="1000" height="1250" loading="lazy" decoding="async"><span class="why-photo-label">Travel support, from one place</span></div>
+        <div class="why-content">
+          <div class="section-heading reveal"><div><p class="eyebrow">Why travel with Kamala</p><h2 id="why-title">Clear guidance.<br><em>More time for the journey.</em></h2></div></div>
+          <p class="why-intro reveal">Bring your destination ideas, dates and questions. We’ll help you explore the next steps for your trip.</p>
+          <div class="why-values">
+            <article class="why-value reveal"><span class="why-value-number">01</span><div><h3>Travel assistance</h3><p>Ask for help with the arrangements on your itinerary.</p></div></article>
+            <article class="why-value reveal"><span class="why-value-number">02</span><div><h3>Domestic and international options</h3><p>Explore destinations across India and beyond.</p></div></article>
+            <article class="why-value reveal"><span class="why-value-number">03</span><div><h3>Multiple travel services</h3><p>Bring flight, cruise, hotel, train, passport and visa inquiries together.</p></div></article>
+            <article class="why-value reveal"><span class="why-value-number">04</span><div><h3>Personalized travel inquiries</h3><p>Share what matters to you so the conversation can start with your plans.</p></div></article>
+          </div>
+          <a class="text-link reveal" href="contact.html#inquiry">Tell us what you have in mind <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad section-navy services-preview" id="services" aria-labelledby="services-title">
       <div class="container">
-        <div class="section-heading section-heading-light reveal"><div><p class="eyebrow eyebrow-light">Travel support, all in one place</p><h2>Make room for <em>the good part</em></h2></div><a class="text-link text-link-light" href="services.html">View all services <span aria-hidden="true">→</span></a></div>
+        <div class="section-heading section-heading-light reveal"><div><p class="eyebrow eyebrow-light">Our services</p><h2 id="services-title">Travel support, <em>all in one place.</em></h2></div><a class="text-link text-link-light" href="services.html">View all services <span aria-hidden="true">→</span></a></div>
         <div class="service-grid service-grid-home" id="home-services"></div>
       </div>
     </section>
 
-    <section class="choose-section section-pad">
+    <section class="eco-retreat-section section-pad" id="eco-retreat" aria-labelledby="eco-retreat-title">
       <div class="container">
-        <div class="choose-head">
-          <div class="choose-copy reveal"><p class="eyebrow">Why plan with Kamala</p><h2>Clear guidance.<br><em>More time for the journey.</em></h2></div>
-          <div class="choose-aside reveal"><p>Every traveler has a different idea of a good trip. We make space for that with destination choices, travel services and an inquiry that starts with what you need.</p><a class="button button-dark" href="contact.html#inquiry">Tell us what you have in mind <span aria-hidden="true">↗</span></a></div>
+        <div class="eco-retreat-heading">
+          <div class="reveal"><p class="eyebrow">Eco Retreat Odisha</p><h2 id="eco-retreat-title">Find your quiet <em>in nature.</em></h2><p>Explore nature-focused retreat destinations across Odisha. Contact us to discuss your plans and package details.</p><button class="button button-dark" type="button" data-inquiry="Eco Retreat Odisha">Enquire about Eco Retreat <span aria-hidden="true">↗</span></button></div>
+          <figure class="eco-retreat-feature media-frame reveal-clip" data-parallax="0.04"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1300&q=85" alt="Green forested hills in a quiet landscape" width="1200" height="900" loading="lazy" decoding="async"></figure>
         </div>
-        <div class="choose-points reveal">
-          <span class="choose-line" aria-hidden="true"></span>
-          <article><span class="point-number">01</span><div><h3>Choose your kind of trip</h3><p>Explore domestic, international and Odisha destinations.</p></div></article>
-          <article><span class="point-number">02</span><div><h3>Bring your details</h3><p>Share your dates, group size and any plans already in place.</p></div></article>
-          <article><span class="point-number">03</span><div><h3>Ask for the next step</h3><p>Get in touch for package details and travel arrangements.</p></div></article>
-        </div>
+        <div class="eco-retreat-destinations" id="eco-retreat-destinations" aria-label="Eco Retreat Odisha destinations"></div>
       </div>
-    </section>
-
-    <section class="experience-section" aria-label="Travel inspiration">
-      <div class="experience-image" role="img" aria-label="A winding path through a green mountain landscape" data-parallax="0.12"></div>
-      <div class="container experience-overlay">
-        <p class="eyebrow eyebrow-light reveal">Take the scenic way</p>
-        <h2 class="reveal-text"><span>Leave space for<br><em>the unexpected.</em></span></h2>
-        <a class="button button-outline-light reveal" href="holidays.html">Find your next destination <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="experience-side-label" aria-hidden="true">A little farther, a little closer</div>
     </section>
 
     <section class="section-pad testimonial-section" id="testimonials">
@@ -175,19 +184,20 @@
       </div>
     </section>
 
-    <section class="closing-cta"><div class="container closing-inner"><div class="reveal"><p class="eyebrow eyebrow-light">Start with a conversation</p><h2>Your next journey<br>starts with Kamala.</h2></div><div class="closing-actions reveal"><button class="button button-accent" type="button" data-inquiry="general">WhatsApp inquiry <span aria-hidden="true">↗</span></button><a class="button button-glass" href="contact.html#inquiry">Plan your trip <span aria-hidden="true">↗</span></a></div></div></section>
+    <section class="closing-cta home-final-cta" aria-labelledby="final-cta-title"><div class="container closing-inner"><div class="reveal"><p class="eyebrow eyebrow-light">Start with a conversation</p><h2 id="final-cta-title">Your Next Journey<br>Starts Here.</h2><p class="final-cta-copy">Let us help you plan a journey filled with memorable destinations and meaningful experiences.</p></div><div class="closing-actions reveal"><a class="button button-accent" href="contact.html#inquiry">Plan your trip <span aria-hidden="true">↗</span></a><button class="button button-glass" type="button" data-inquiry="general">WhatsApp us <span aria-hidden="true">↗</span></button></div></div></section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-main">
-      <div class="footer-brand"><a class="footer-logo" href="index.html"><img src="assets/logo/company-logo.png" alt="Kamala Tours And Event" width="1536" height="1024" loading="lazy"></a><p>Travel ideas, holiday planning and services for journeys across India and beyond.</p><div class="footer-social"><a href="#" data-social="facebook" aria-label="Facebook">f</a><a href="#" data-social="instagram" aria-label="Instagram">◎</a></div></div>
-      <div class="footer-column"><h2>Explore</h2><a href="index.html">Home</a><a href="about.html">About</a><a href="holidays.html">Holidays</a><a href="services.html">Services</a><a href="testimonials.html">Testimonials</a><a href="contact.html">Contact</a></div>
+      <div class="footer-brand"><a class="footer-logo" href="index.html"><img src="assets/logo/company-logo.png" alt="Kamala Tours And Event" width="1536" height="1024" loading="lazy"></a><p>Travel ideas, holiday planning and services for journeys across India and beyond.</p></div>
+      <div class="footer-column"><h2>Explore</h2><a href="index.html">Home</a><a href="about.html">About Us</a><a href="holidays.html">Holiday</a><a href="services.html">Services</a><a href="testimonials.html">Testimonials</a><a href="contact.html">Contact</a></div>
       <div class="footer-column"><h2>Travel services</h2><a href="services.html">Flight &amp; hotel booking</a><a href="services.html">Visa &amp; passport service</a><a href="services.html">Cruise &amp; car rental</a><a href="services.html">Group &amp; study tours</a><a href="holidays.html#corporate">Corporate travel</a></div>
       <div class="footer-column footer-contact"><h2>Get in touch</h2><a href="mailto:kamalatravelsanjit27@gmail.com">kamalatravelsanjit27@gmail.com</a><a href="tel:+919090135915">+91 90901 35915</a><a href="tel:+919090132915">Office / WhatsApp: +91 90901 32915</a><p>Jharedpada, Bhubaneswar – 751006</p><p>Banki Main Road, Cuttack</p><p>Motilal Gupta Road, Behala, Kolkata – 700082</p></div>
     </div>
     <div class="container footer-bottom"><span>© <span data-current-year>2026</span> Kamala Tours And Event</span><span>Made for journeys near and far.</span><span class="footer-credit"><a href="https://swiftrise.in/" target="_blank" rel="noopener noreferrer">Developed By Swiftrise Solution Pvt. Ltd.</a></span></div>
   </footer>
-  <button class="floating-whatsapp" type="button" data-inquiry="general" aria-label="Send a WhatsApp inquiry"><span aria-hidden="true">↗</span><span class="floating-label">WhatsApp</span></button>
+  <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 4.8 12.2l1.4 1.4 4.8-4.8V20h2V8.8l4.8 4.8 1.4-1.4L12 5Z"/></svg></button>
+  <button class="floating-whatsapp" type="button" data-inquiry="general" aria-label="Send a WhatsApp inquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .14 5.36.14 11.94c0 2.1.55 4.16 1.6 5.98L0 24l6.25-1.64a11.9 11.9 0 0 0 5.83 1.52h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.51-8.46ZM12.09 21.85a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.3c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.9-9.92 9.9Zm5.43-7.41c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5 0 1.48 1.08 2.9 1.23 3.1.15.2 2.12 3.23 5.14 4.53.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35Z"/></svg></button>
   <div class="inquiry-status" id="inquiry-status" role="status" aria-live="polite"></div>
 </body>
 </html>
