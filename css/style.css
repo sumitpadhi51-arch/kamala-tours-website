@@ -404,3 +404,6 @@ h1 em, h2 em { color: var(--blue); font-family: var(--font-serif); font-style: i
 .section-tint .media-frame { background: var(--line); }
 .media-frame img { height: 100%; }
 [tabindex="-1"]:focus { outline: none; }
+
+/* Puri temple photo is tall: keep the tower and flag in view when cropped */
+img[src$="puri-temple.jpg"] { object-position: 50% 36% !important; }
