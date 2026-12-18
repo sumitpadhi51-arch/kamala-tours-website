@@ -64,15 +64,24 @@
 
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
-    formMessage?.classList.remove("is-error");
+    formMessage?.classList.remove("is-error", "is-success");
     if (!form.checkValidity()) {
+      form.classList.add("was-submitted");
       form.reportValidity();
+      const invalidField = form.querySelector(":invalid");
+      if (invalidField) {
+        invalidField.setAttribute("aria-invalid", "true");
+        invalidField.focus({ preventScroll: false });
+      }
       if (formMessage) {
         formMessage.textContent = "Please complete the required fields with valid details before continuing.";
         formMessage.classList.add("is-error");
       }
       return;
     }
+
+    form.classList.remove("was-submitted");
+    form.querySelectorAll("[aria-invalid]").forEach((field) => field.removeAttribute("aria-invalid"));
 
     const values = new FormData(form);
     const details = [
@@ -87,7 +96,22 @@
     const requirements = String(values.get("requirements") || "").trim();
     if (requirements) details.push(`Additional requirements: ${requirements}`);
     const message = `Hello ${config.companyName},\n\nI would like to make a travel inquiry.\n\n${details.join("\n")}\n\nPlease share the relevant itinerary, availability and package details. I understand this is an inquiry and not a confirmed booking.\n\nThank you.`;
-    if (formMessage) formMessage.textContent = "Opening WhatsApp with your inquiry. Review the message there before sending; this does not confirm a booking.";
+    if (formMessage) {
+      formMessage.textContent = "Opening WhatsApp with your inquiry. Review the message there before sending; this does not confirm a booking.";
+      formMessage.classList.add("is-success");
+    }
     openWhatsApp(message);
+  });
+
+  // Keep field feedback in sync once the visitor has attempted to submit.
+  form?.addEventListener("input", (event) => {
+    const field = event.target;
+    if (!(field instanceof HTMLElement) || !field.matches("input, select, textarea")) return;
+    if (field.checkValidity()) field.removeAttribute("aria-invalid");
+    if (form.classList.contains("was-submitted") && form.checkValidity()) {
+      form.classList.remove("was-submitted");
+      formMessage?.classList.remove("is-error");
+      if (formMessage) formMessage.textContent = "";
+    }
   });
 })();

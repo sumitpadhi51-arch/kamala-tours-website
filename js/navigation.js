@@ -4,6 +4,7 @@
 (() => {
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector(".primary-navigation");
+  const siteHeader = document.querySelector(".site-header");
   const dropdowns = [...document.querySelectorAll("[data-dropdown]")];
   const page = document.body.dataset.page;
 
@@ -15,6 +16,7 @@
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.setAttribute("aria-label", "Open navigation");
     navigation.classList.remove("is-open");
+    siteHeader?.classList.remove("is-menu-open");
   };
   const closeDropdowns = (except = null) => dropdowns.forEach((dropdown) => {
     if (dropdown === except) return;
@@ -27,6 +29,7 @@
     menuButton.setAttribute("aria-expanded", String(!isOpen));
     menuButton.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
     navigation?.classList.toggle("is-open", !isOpen);
+    siteHeader?.classList.toggle("is-menu-open", !isOpen);
     if (isOpen) closeDropdowns();
   });
 
@@ -50,7 +53,10 @@
       closeMenu();
     }
   });
-  navigation?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+  navigation?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    closeMenu();
+    closeDropdowns();
+  }));
 
   // ========================================
   // 03. HEADER AND SOCIAL CONFIGURATION
