@@ -1,6 +1,6 @@
-// ========================================
-// 01. PAGE CONTENT RENDERING
-// ========================================
+// main.js: builds the card lists and runs the homepage hero slideshow.
+// Used by index, about, holidays and services.
+
 (() => {
   const data = window.TRAVEL_DATA;
   if (!data) return;
@@ -14,16 +14,21 @@
   const delayStyle = (ms) => `--reveal-delay:${ms}ms`;
   const slugify = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+  // ---- Card templates ----
+  // Place card used on holidays.html.
   const renderTourCard = (tour, index) => `
     <article class="tour-card reveal" style="${delayStyle((index % 3) * 90)}">
       <div class="tour-card-media"><img class="tour-card-image" src="${escapeHtml(tour.image)}" alt="${escapeHtml(tour.name)}" loading="lazy" decoding="async" width="900" height="620"><span class="tour-region">Travel idea</span></div>
       <div class="tour-card-body"><h3>${escapeHtml(tour.name)}</h3><p>${escapeHtml(tour.description)}</p><button class="text-link" type="button" data-inquiry="${escapeHtml(tour.inquiry)}">Ask for details <span aria-hidden="true">→</span></button></div>
     </article>`;
 
+  const tripHref = (name) => `contact.html?destination=${encodeURIComponent(name)}#inquiry`;
+
+  // Package card; a click opens the contact form for that package.
   const renderPackageCard = (item, index) => `
-    <article class="package-card reveal" style="${delayStyle((index % 3) * 90)}">
+    <article data-card-href="${tripHref(item.name)}" class="package-card reveal" style="${delayStyle((index % 3) * 90)}">
       <div class="package-card-media"><img class="package-card-image" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" width="900" height="590"><span class="package-duration">${escapeHtml(item.duration)}${item.destination ? ` · ${escapeHtml(item.destination)}` : ""}</span></div>
-      <div class="package-card-body"><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.description)}</p><div class="package-card-foot">${isHome ? "" : '<span class="package-price">Contact Us For Package Details</span>'}<button class="text-link" type="button" data-inquiry="${escapeHtml(item.inquiry)}">Inquire about this package <span aria-hidden="true">→</span></button></div></div>
+      <div class="package-card-body"><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.description)}</p><div class="package-card-foot">${isHome ? "" : '<span class="package-price">Contact Us For Package Details</span>'}<a class="text-link" href="${tripHref(item.name)}" aria-label="Inquire about this package: ${escapeHtml(item.name)}">Inquire about this package <span aria-hidden="true">→</span></a></div></div>
     </article>`;
 
   const serviceIconMarkup = {
@@ -42,12 +47,14 @@
     train: '<rect x="5" y="3" width="14" height="15" rx="3"></rect><path d="M8 7h8m-8 4h8M5 15h14M8 21l2-3m6 3-2-3"></path>'
   };
 
+  // Service card with its icon.
   const renderServiceCard = (service, index) => `
     <article class="service-card reveal" id="service-${slugify(service.name)}" style="${delayStyle((index % 3) * 70)}">
       <div class="service-card-media"><img src="${escapeHtml(service.image)}" alt="" loading="lazy" decoding="async" width="900" height="560"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${serviceIconMarkup[service.icon] || serviceIconMarkup.compass}</svg></span></div>
       <div class="service-card-body"><h3>${escapeHtml(service.name)}</h3><p>${escapeHtml(service.description)}</p><button class="text-link" type="button" data-inquiry="${escapeHtml(service.name)}">Ask about this service <span aria-hidden="true">→</span></button></div>
     </article>`;
 
+  // ---- Put the cards into the page ----
   const populate = (selector, html) => {
     const element = document.querySelector(selector);
     if (element) element.innerHTML = html;
@@ -67,9 +74,7 @@
     if (targetService) requestAnimationFrame(() => targetService.scrollIntoView({ block: "start" }));
   }
 
-  // ========================================
-  // 02. HERO DESTINATION SLIDER
-  // ========================================
+  // ---- Hero slideshow (homepage only) ----
   const hero = document.querySelector(".hero");
   const backdropLayers = [document.querySelector("#hero-backdrop-a"), document.querySelector("#hero-backdrop-b")];
   const title = document.querySelector("#hero-destination");
@@ -83,6 +88,7 @@
   const destinations = data.heroDestinations;
   if (!Array.isArray(destinations) || destinations.length === 0) return;
 
+  // Time each hero slide stays, in milliseconds.
   const ROTATION_MS = 6800;
 
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -188,6 +194,7 @@
     element.classList.add("is-changing");
   };
 
+  // Shows one hero destination: title, text, photo and counter.
   const setDestination = (index) => {
     activeIndex = ((index % destinations.length) + destinations.length) % destinations.length;
     const destination = destinations[activeIndex];
@@ -214,6 +221,7 @@
     }
   };
 
+  // Waits, then moves to the next hero slide.
   const runRotationTimer = (duration) => {
     clearRotationTimer();
     if (reduceMotion || hiddenPaused) return;
@@ -232,6 +240,7 @@
     if (!hiddenPaused && !reduceMotion) runRotationTimer(ROTATION_MS);
   };
 
+  // Pauses the slideshow while the browser tab is hidden.
   const updateVisibilityPause = () => {
     if (document.hidden && !hiddenPaused) {
       hiddenPaused = true;

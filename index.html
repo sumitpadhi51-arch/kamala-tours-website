@@ -33,6 +33,12 @@
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main-content">Skip to content</a>
+  <!-- ==================================================
+       SECTION 01: HEADER
+       What it does: Logo, menu, dropdowns, "Plan a trip" button and social icons
+       Styles: css/chrome.css
+       Script: js/navigation.js, js/animations.js
+       ================================================== -->
   <header class="site-header">
     <div class="container nav-shell">
       <a class="brand" href="index.html" aria-label="Kamala Tours And Event home"><img src="assets/logo/company-logo.png" alt="Kamala Tours And Event" width="1536" height="1024"></a>
@@ -54,7 +60,7 @@
           <a class="button button-small nav-cta" href="contact.html#inquiry">Plan a trip <span aria-hidden="true">↗</span></a>
           <div class="nav-social" role="group" aria-label="Social media">
             <a href="#" data-social="facebook" aria-label="Facebook (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.2v3.2H10V21h3.4Z"/></svg></a>
-            <a href="#" data-social="instagram" aria-label="Instagram (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3h9.6A4.2 4.2 0 0 1 21 7.2v9.6a4.2 4.2 0 0 1-4.2 4.2H7.2A4.2 4.2 0 0 1 3 16.8V7.2A4.2 4.2 0 0 1 7.2 3Zm0 2A2.2 2.2 0 0 0 5 7.2v9.6A2.2 2.2 0 0 0 7.2 19h9.6a2.2 2.2 0 0 0 2.2-2.2V7.2A2.2 2.2 0 0 0 16.8 5H7.2Zm4.8 2.2a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6Zm0 2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Zm5-3.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg></a>
+            <a href="https://www.instagram.com/kamalatoursandevent/" data-social="instagram" aria-label="Instagram (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3h9.6A4.2 4.2 0 0 1 21 7.2v9.6a4.2 4.2 0 0 1-4.2 4.2H7.2A4.2 4.2 0 0 1 3 16.8V7.2A4.2 4.2 0 0 1 7.2 3Zm0 2A2.2 2.2 0 0 0 5 7.2v9.6A2.2 2.2 0 0 0 7.2 19h9.6a2.2 2.2 0 0 0 2.2-2.2V7.2A2.2 2.2 0 0 0 16.8 5H7.2Zm4.8 2.2a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6Zm0 2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Zm5-3.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg></a>
           </div>
         </div>
       </nav>
@@ -62,6 +68,12 @@
   </header>
 
   <main id="main-content">
+    <!-- ==================================================
+         SECTION 02: HERO (.hero)
+         What it does: Full-screen destination slideshow
+         Styles: css/style.css, css/home-premium.css, css/responsive.css, css/animations.css
+         Script: js/main.js, js/destinations.js
+         ================================================== -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-backdrop-stack" aria-hidden="true">
         <div class="hero-backdrop-layer is-visible" id="hero-backdrop-a"></div>
@@ -99,6 +111,12 @@
       <a class="hero-scroll" href="#about-preview" aria-label="Scroll to explore"><span>Scroll</span><span class="hero-scroll-line" aria-hidden="true"></span></a>
     </section>
 
+    <!-- ==================================================
+         SECTION 03: DISCOVER (#about-preview)
+         What it does: Two photos, company introduction and three facts
+         Styles: css/home-sections.css
+         Script: js/home-motion.js, js/animations.js
+         ================================================== -->
     <section class="intro section-pad" id="about-preview" aria-labelledby="discover-title">
       <div class="container discover-layout">
         <div class="discover-gallery reveal-clip">
@@ -121,6 +139,12 @@
       </div>
     </section>
 
+    <!-- ==================================================
+         SECTION 04: DESTINATIONS (#destinations)
+         What it does: International / Domestic filter and photo mosaic
+         Styles: css/home-sections.css
+         Script: js/home-sections.js, js/home-motion.js, js/inquiry.js
+         ================================================== -->
     <section class="home-destinations section-pad" id="destinations" aria-labelledby="destinations-title">
       <div class="container">
         <div class="section-heading reveal"><div><p class="eyebrow">Explore destinations</p><h2 id="destinations-title">Find your next <em>somewhere.</em></h2></div><p class="section-lede">From familiar coastlines to faraway city breaks, choose a place to start planning.</p></div>
@@ -138,6 +162,12 @@
       </div>
     </section>
 
+    <!-- ==================================================
+         SECTION 05: HOLIDAY EXPERIENCES (#packages)
+         What it does: Auto-sliding trip cards and featured packages
+         Styles: css/home-sections.css, css/style.css
+         Script: js/home-sections.js, js/main.js, js/inquiry.js
+         ================================================== -->
     <section class="section-pad packages-section" id="packages" aria-labelledby="experiences-title">
       <div class="container">
         <div class="section-heading reveal"><div><p class="eyebrow">Holiday experiences</p><h2 id="experiences-title">A trip for the way <em>you travel.</em></h2></div><p class="section-lede">Ask us about the itinerary, availability and package details that fit your plans.</p></div>
@@ -148,6 +178,12 @@
       </div>
     </section>
 
+    <!-- ==================================================
+         SECTION 06: WHY KAMALA (#why-kamala)
+         What it does: Photo and four points that light up on scroll
+         Styles: css/home-sections.css, css/home-motion.css
+         Script: js/home-motion.js
+         ================================================== -->
     <section class="choose-section section-pad" id="why-kamala" aria-labelledby="why-title">
       <div class="container why-layout">
         <div class="why-photo media-frame reveal-clip" data-parallax="0.04"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=85" alt="Traveler looking across a destination landscape" width="1000" height="1250" loading="lazy" decoding="async"><span class="why-photo-label">Travel support, from one place</span></div>
@@ -165,6 +201,12 @@
       </div>
     </section>
 
+    <!-- ==================================================
+         SECTION 07: SERVICES (#services)
+         What it does: Grid of travel services
+         Styles: css/home-sections.css, css/home-motion.css, css/style.css
+         Script: js/main.js, js/home-motion.js
+         ================================================== -->
     <section class="section-pad section-navy services-preview" id="services" aria-labelledby="services-title">
       <div class="container">
         <div class="section-heading section-heading-light reveal"><div><p class="eyebrow eyebrow-light">Our services</p><h2 id="services-title">Travel support, <em>all in one place.</em></h2></div><a class="text-link text-link-light" href="services.html">View all services <span aria-hidden="true">→</span></a></div>
@@ -172,6 +214,12 @@
       </div>
     </section>
 
+    <!-- ==================================================
+         SECTION 08: ECO RETREAT (#eco-retreat)
+         What it does: Swipe row of retreat cards with previous / next buttons
+         Styles: css/home-sections.css, css/home-motion.css
+         Script: js/home-sections.js, js/home-motion.js, js/inquiry.js
+         ================================================== -->
     <section class="eco-retreat-section section-pad" id="eco-retreat" aria-labelledby="eco-retreat-title">
       <div class="container">
         <div class="eco-retreat-heading">
@@ -182,6 +230,12 @@
       </div>
     </section>
 
+    <!-- ==================================================
+         SECTION 09: TESTIMONIALS STRIP (#testimonials)
+         What it does: Short link to the testimonials page
+         Styles: css/home-motion.css
+         Script: none
+         ================================================== -->
     <section class="testimonial-strip" id="testimonials" aria-labelledby="stories-title">
       <div class="container testimonial-strip-inner reveal">
         <div><p class="eyebrow">Notes from the road</p><h2 id="stories-title">Traveller stories are <em>coming soon.</em></h2></div>
@@ -189,9 +243,21 @@
       </div>
     </section>
 
+    <!-- ==================================================
+         SECTION 10: CLOSING CALL TO ACTION
+         What it does: Final invitation with a photo that zooms on scroll
+         Styles: css/style.css, css/home-sections.css, css/home-motion.css
+         Script: js/home-motion.js
+         ================================================== -->
     <section class="closing-cta home-final-cta" aria-labelledby="final-cta-title"><div class="container closing-inner"><div class="reveal"><p class="eyebrow eyebrow-light">Start with a conversation</p><h2 id="final-cta-title">Your Next Journey<br>Starts Here.</h2><p class="final-cta-copy">Let us help you plan a journey filled with memorable destinations and meaningful experiences.</p></div><div class="closing-actions reveal"><a class="button button-accent" href="contact.html#inquiry">Plan your trip <span aria-hidden="true">↗</span></a><button class="button button-glass" type="button" data-inquiry="general">WhatsApp us <span aria-hidden="true">↗</span></button></div></div></section>
   </main>
 
+  <!-- ==================================================
+       SECTION 11: FOOTER
+       What it does: Logo, page links, services list, contact details and credits
+       Styles: css/chrome.css
+       Script: js/navigation.js (year)
+       ================================================== -->
   <footer class="site-footer">
     <div class="container footer-main">
       <div class="footer-brand"><a class="footer-logo" href="index.html"><img src="assets/logo/company-logo.png" alt="Kamala Tours And Event" width="1536" height="1024" loading="lazy"></a><p>Travel ideas, holiday planning and services for journeys across India and beyond.</p></div>
@@ -201,6 +267,12 @@
     </div>
     <div class="container footer-bottom"><span>© <span data-current-year>2026</span> Kamala Tours And Event</span><span>Made for journeys near and far.</span><a href="photo-credits.html">Photo credits</a><span class="footer-credit"><a href="https://swiftrise.in/" target="_blank" rel="noopener noreferrer">Developed By Swiftrise Solution Pvt. Ltd.</a></span></div>
   </footer>
+  <!-- ==================================================
+       SECTION 12: FLOATING BUTTONS
+       What it does: Back-to-top button, WhatsApp button and WhatsApp status message
+       Styles: css/chrome.css, css/style.css
+       Script: js/animations.js, js/inquiry.js
+       ================================================== -->
   <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 4.8 12.2l1.4 1.4 4.8-4.8V20h2V8.8l4.8 4.8 1.4-1.4L12 5Z"/></svg></button>
   <button class="floating-whatsapp" type="button" data-inquiry="general" aria-label="Send a WhatsApp inquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .14 5.36.14 11.94c0 2.1.55 4.16 1.6 5.98L0 24l6.25-1.64a11.9 11.9 0 0 0 5.83 1.52h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.51-8.46ZM12.09 21.85a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.3c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.9-9.92 9.9Zm5.43-7.41c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5 0 1.48 1.08 2.9 1.23 3.1.15.2 2.12 3.23 5.14 4.53.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35Z"/></svg></button>
   <div class="inquiry-status" id="inquiry-status" role="status" aria-live="polite"></div>

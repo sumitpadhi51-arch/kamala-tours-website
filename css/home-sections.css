@@ -1,5 +1,21 @@
-/* Homepage sections below the protected hero only. */
+/* home-sections.css
+   Homepage sections below the hero.
 
+   Contents
+     01. WHY KAMALA
+     02. SERVICES
+     03. ECO RETREAT
+     04. CLOSING CALL TO ACTION
+     05. SCREEN SIZES FOR SECTIONS 01-04
+     06. DISCOVER
+     07. DESTINATIONS
+     08. HOLIDAY EXPERIENCES
+     09. SCREEN SIZES FOR SECTIONS 06-08
+*/
+
+/* =========================================
+   01. WHY KAMALA
+========================================= */
 body[data-page="home"] .choose-section { background:linear-gradient(135deg,#fbfcfe 0%,#f1f5f9 70%,#e6f0f8 100%); }
 body[data-page="home"] .why-layout { display:grid; grid-template-columns:.86fr 1.14fr; align-items:center; gap:clamp(48px,8vw,112px); }
 body[data-page="home"] .why-photo { position:relative; min-height:clamp(470px,54vw,690px); border-radius:2px; }
@@ -15,6 +31,9 @@ body[data-page="home"] .why-value h3 { margin:2px 0 5px; font-size:.92rem; }
 body[data-page="home"] .why-value p { margin:0; color:var(--muted); font-size:.76rem; line-height:1.55; }
 body[data-page="home"] .why-content > .text-link { display:inline-flex; margin-top:22px; }
 
+/* =========================================
+   02. SERVICES
+========================================= */
 body[data-page="home"] .services-preview { background:#102050; }
 body[data-page="home"] .services-preview .eyebrow::before { background:var(--sand); }
 body[data-page="home"] .service-grid-home { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 30px; border-top:1px solid rgba(0,160,248,.4); }
@@ -29,6 +48,9 @@ body[data-page="home"] .service-grid-home .service-card h3 { color:#fff; font-fa
 body[data-page="home"] .service-grid-home .service-card p { min-height:0; margin-bottom:9px; color:#d0dce3; font-size:.76rem; }
 body[data-page="home"] .service-grid-home .service-card .text-link { color:var(--brand-sky); font-size:.7rem; }
 
+/* =========================================
+   03. ECO RETREAT
+========================================= */
 body[data-page="home"] .eco-retreat-section { background:linear-gradient(135deg,#eaf3fb,#f1f5f9 56%,#e5eff8); }
 body[data-page="home"] .eco-retreat-heading { display:grid; grid-template-columns:.8fr 1.2fr; align-items:center; gap:clamp(40px,8vw,110px); margin-bottom:36px; }
 body[data-page="home"] .eco-retreat-heading > div > p:not(.eyebrow) { max-width:46ch; color:var(--muted); }
@@ -43,11 +65,17 @@ body[data-page="home"] .eco-destination::after { position:absolute; inset:0; bac
 body[data-page="home"] .eco-destination > div { position:absolute; z-index:1; right:13px; bottom:12px; left:15px; }
 body[data-page="home"] .eco-destination > div > span { color:var(--brand-sky); font-size:.62rem; }
 body[data-page="home"] .eco-destination h3 { margin:0; color:#fff; font:500 1.23rem/1.2 var(--font-serif); }
-body[data-page="home"] .eco-destination button { margin-top:5px; padding:2px 0; border:0; color:var(--brand-sky); background:transparent; font:600 .66rem var(--font-body); cursor:pointer; }
+body[data-page="home"] .eco-destination a { display:inline-block; margin-top:5px; padding:6px 0; color:var(--brand-sky); font:600 .66rem var(--font-body); }
 
+/* =========================================
+   04. CLOSING CALL TO ACTION
+========================================= */
 body[data-page="home"] .home-final-cta { background-image:linear-gradient(90deg,rgba(5,19,31,.76),rgba(5,19,31,.38)),url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2100&q=85"); background-position:center 52%; background-size:cover; }
 body[data-page="home"] .final-cta-copy { max-width:54ch; margin:16px 0 0; color:#e6edf1; }
 
+/* =========================================
+   05. SCREEN SIZES FOR SECTIONS 01-04
+========================================= */
 @media (max-width:980px) {
   body[data-page="home"] .why-layout { gap:40px; }
   
@@ -87,7 +115,9 @@ body[data-page="home"] .final-cta-copy { max-width:54ch; margin:16px 0 0; color:
   body[data-page="home"] .eco-destination > img { transition:none; }
 }
 
-/* ---------- Discover ---------- */
+/* =========================================
+   06. DISCOVER
+========================================= */
 body[data-page="home"] .intro { padding-block:clamp(56px,6vw,76px); }
 body[data-page="home"] .discover-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.06fr); align-items:center; gap:clamp(32px,4.5vw,64px); }
 body[data-page="home"] .discover-gallery { position:relative; height:clamp(440px,40vw,580px); }
@@ -103,7 +133,9 @@ body[data-page="home"] .discover-copy > p:not(.eyebrow) { color:var(--muted); }
 body[data-page="home"] .discover-facts { display:grid; grid-template-columns:.8fr .8fr 1.3fr; gap:14px; margin:22px 0 26px; padding:16px 0; border-block:1px solid var(--line); list-style:none; }
 body[data-page="home"] .discover-facts li { color:var(--navy); font-size:.82rem; font-weight:700; line-height:1.4; }
 
-/* ---------- Destinations ---------- */
+/* =========================================
+   07. DESTINATIONS
+========================================= */
 body[data-page="home"] .destination-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 24px; margin-bottom:22px; }
 body[data-page="home"] .destination-toolbar h3 { margin:0; font:500 clamp(1.6rem,2.8vw,2.4rem)/1.15 var(--font-serif); }
 body[data-page="home"] .destination-toolbar-end { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; }
@@ -130,7 +162,9 @@ body[data-page="home"] .destination-mosaic-link span { display:inline-block; tra
 body[data-page="home"] .destination-mosaic-card:hover .destination-mosaic-link span, body[data-page="home"] .destination-mosaic-card:focus-within .destination-mosaic-link span { transform:translateX(5px); }
 @keyframes group-in { from { opacity:0; transform:translateY(18px); } }
 
-/* ---------- Holiday ---------- */
+/* =========================================
+   08. HOLIDAY EXPERIENCES
+========================================= */
 body[data-page="home"] .packages-section { padding-block:clamp(48px,5.5vw,72px); color:#fff; background:#0b1636; }
 body[data-page="home"] .packages-section .section-heading { display:grid; grid-template-columns:auto minmax(220px,340px); align-items:end; justify-content:space-between; margin-bottom:28px; }
 body[data-page="home"] .packages-section #experiences-title { color:#fff; font-size:clamp(2rem,3.4vw,3.25rem); }
@@ -152,6 +186,15 @@ body[data-page="home"] .experience-panel-more > * { min-height:0; overflow:hidde
 body[data-page="home"] .experience-panel-more p { grid-row:1; width:min(34ch,100%); margin:8px 0 0; color:#eef2f8; font-size:.86rem; }
 body[data-page="home"] .experience-panel-more { grid-template-columns:minmax(0,1fr); }
 body[data-page="home"] .experience-panel-more .text-link { justify-self:start; border:0; color:#9bd8ff; background:transparent; }
+body[data-page="home"] .experience-panel > img, body[data-page="home"] .eco-destination > img { transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+body[data-page="home"] .experience-panel:hover > img { transform:scale(1.05); }
+body[data-page="home"] .experience-panel:hover, body[data-page="home"] .eco-destination:hover { box-shadow:0 14px 34px rgba(0,0,0,.3); }
+body[data-page="home"] .eco-destination:focus-within { outline:3px solid var(--blue); outline-offset:-3px; }
+body[data-page="home"] .slide-controls { display:flex; justify-content:center; align-items:center; gap:4px; margin-top:12px; }
+body[data-page="home"] .slide-controls button { display:grid; width:28px; height:28px; place-items:center; padding:0; border:0; border-radius:50%; color:#9bd8ff; background:transparent; font-size:.66rem; cursor:pointer; }
+body[data-page="home"] .slide-dot::before { width:9px; height:9px; border-radius:50%; background:#6f83ab; content:""; transition:background .25s ease,transform .25s ease; }
+body[data-page="home"] .slide-dot[aria-current="true"]::before { background:#9bd8ff; transform:scale(1.35); }
+body[data-page="home"] .slide-controls button:focus-visible { outline:3px solid #9bd8ff; outline-offset:2px; }
 body[data-page="home"] .package-subhead { margin:34px 0 16px; color:#fff; font:500 clamp(1.3rem,2vw,1.7rem)/1.2 var(--font-serif); letter-spacing:0; text-transform:none; }
 body[data-page="home"] .package-grid { gap:16px; }
 body[data-page="home"] .package-card { color:var(--ink); }
@@ -162,6 +205,9 @@ body[data-page="home"] .package-card p { margin-bottom:10px; font-size:.82rem; }
 body[data-page="home"] .package-card-foot { justify-content:flex-start; padding-top:8px; }
 body[data-page="home"] .packages-section .pricing-note { margin-top:18px; color:#c3d0e6; font-size:.82rem; }
 
+/* =========================================
+   09. SCREEN SIZES FOR SECTIONS 06-08
+========================================= */
 @media (max-width:1100px) {
   body[data-page="home"] .discover-facts { grid-template-columns:1fr; gap:6px; }
 }
@@ -170,6 +216,9 @@ body[data-page="home"] .packages-section .pricing-note { margin-top:18px; color:
   body[data-page="home"] .destination-mosaic-card { grid-column:span var(--span-medium); }
   body[data-page="home"] .holiday-experience-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:300px; height:auto; }
   body[data-page="home"] .experience-panel-more { grid-template-rows:1fr; opacity:1; pointer-events:auto; }
+}
+@media (min-width:761px) and (max-width:980px) {
+  body[data-page="home"] .slide-controls { display:none; }
 }
 @media (max-width:760px) {
   body[data-page="home"] .discover-layout { grid-template-columns:minmax(0,1fr); }

@@ -1,4 +1,19 @@
-/* Homepage only: premium cinematic direction layered over the shared design system. */
+/* home-premium.css
+   Homepage only: brand colours and hero styling layered over style.css.
+
+   Contents
+     01. HOMEPAGE COLOURS
+     02. HERO AND BUTTONS
+     03. SECTION SPACING AND HEADINGS
+     04. HERO TITLE MOTION
+     05. HERO ON SMALLER SCREENS
+     06. LATER ADJUSTMENTS
+     07. REDUCED MOTION
+*/
+
+/* =========================================
+   01. HOMEPAGE COLOURS
+========================================= */
 body[data-page="home"] {
   --brand-navy: #102050;
   --brand-blue: #0068e0;
@@ -20,6 +35,9 @@ body[data-page="home"] {
   --forest: #081838;
 }
 
+/* =========================================
+   02. HERO AND BUTTONS
+========================================= */
 body[data-page="home"] .button-sun { color:#081838; background:linear-gradient(135deg,#6bcaff,var(--brand-blue)); }
 body[data-page="home"] .button-sun:hover { background:linear-gradient(135deg,#91d8ff,#2389f2); }
 body[data-page="home"] .hero-lead { border-left-color:rgba(0,160,248,.78); }
@@ -45,6 +63,9 @@ body[data-page="home"] .hero-actions .button { min-height: 52px; }
 body[data-page="home"] .hero-artwork { opacity: .38; }
 body[data-page="home"] .hero-bottom { justify-content: center; padding-right: 0; }
 body[data-page="home"] .hero-counter { padding: 11px 17px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: rgba(8,24,56,.34); backdrop-filter: blur(8px); }
+/* =========================================
+   03. SECTION SPACING AND HEADINGS
+========================================= */
 body[data-page="home"] .section-pad { padding-block: clamp(86px, 10vw, 142px); }
 
 body[data-page="home"] .section-heading h2 { font-size: clamp(2.8rem,5.2vw,5.1rem); letter-spacing: -.04em; }
@@ -56,6 +77,9 @@ body[data-page="home"] .choose-section { background: linear-gradient(135deg,#edf
 
 body[data-page="home"] .closing-cta { background-image: linear-gradient(90deg,rgba(7,23,39,.72),rgba(7,23,39,.45)),url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=85"); background-position: center; background-size: cover; }
 
+/* =========================================
+   04. HERO TITLE MOTION
+========================================= */
 body[data-page="home"] .hero-title-wrap { animation: hero-title-float 5.4s ease-in-out infinite; will-change: transform; }
 @keyframes hero-title-float {
   0%, 100% { transform: translateX(0); }
@@ -64,6 +88,9 @@ body[data-page="home"] .hero-title-wrap { animation: hero-title-float 5.4s ease-
   75% { transform: translateX(-6px); }
 }
 
+/* =========================================
+   05. HERO ON SMALLER SCREENS
+========================================= */
 @media (max-width: 980px) {
   body[data-page="home"] .hero-content { display: grid; grid-template-columns: 1fr; align-items: end; }
   body[data-page="home"] .hero-title { font-size: clamp(5rem,13vw,9rem); }
@@ -72,21 +99,12 @@ body[data-page="home"] .hero-title-wrap { animation: hero-title-float 5.4s ease-
 }
 @media (max-width: 900px) {
 
-
-
-
   body[data-page="home"] .hero { padding-top: 126px; }
   body[data-page="home"] .hero-title { font-size: clamp(6rem,14vw,10rem); }
 }
 @media (max-width: 650px) {
 
-
-
-
-
-
   body[data-page="home"] .hero { min-height: max(720px,100svh); padding-top: 118px; }
-
 
   body[data-page="home"] .hero-content { display: flex; }
   body[data-page="home"] .hero-title { font-size: clamp(4.2rem,18vw,6.8rem); }
@@ -94,23 +112,26 @@ body[data-page="home"] .hero-title-wrap { animation: hero-title-float 5.4s ease-
   body[data-page="home"] .hero-bottom { padding-right: 0; }
   body[data-page="home"] .section-pad { padding-block: 64px; }
 
-
 }
 
 @media (max-width: 380px) {
 
-
   body[data-page="home"] .hero-title { font-size:clamp(3.8rem,18vw,5.5rem); }
 }
 
+/* =========================================
+   06. LATER ADJUSTMENTS
+========================================= */
 body[data-page="home"] .eco-retreat-section { background:linear-gradient(135deg,#eaf3fb,#f1f5f9 56%,#e5eff8); }
 
 @media (max-width:650px) {
 
-
   body[data-page="home"] .hero .hero-counter { justify-self:center; }
 }
 
+/* =========================================
+   07. REDUCED MOTION
+========================================= */
 @media (prefers-reduced-motion: reduce) {
   body[data-page="home"] .hero-title-wrap { animation: none; will-change: auto; }
   body[data-page="home"] *, body[data-page="home"] *::before, body[data-page="home"] *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

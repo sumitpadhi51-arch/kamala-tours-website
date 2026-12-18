@@ -1,6 +1,6 @@
-// ========================================
-// 04. WHATSAPP INQUIRY AND FORM VALIDATION
-// ========================================
+// inquiry.js: WhatsApp messages, clickable trip cards and the contact form.
+// Used by all pages; the form code only runs on contact.html.
+
 (() => {
   const config = window.SITE_CONFIG;
   const status = document.querySelector("#inquiry-status");
@@ -10,12 +10,14 @@
 
   if (!config) return;
 
+  // ---- Fill the destination field from ?destination= ----
   const destinationFromQuery = new URLSearchParams(window.location.search).get("destination");
   const destinationField = form?.elements.namedItem("destination");
   if (destinationFromQuery && destinationField instanceof HTMLInputElement && !destinationField.value) {
     destinationField.value = destinationFromQuery;
   }
 
+  // Shows a short message at the bottom of the screen.
   const showStatus = (message, isError = false) => {
     if (!status) return;
     window.clearTimeout(statusTimer);
@@ -26,6 +28,7 @@
   };
 
   const whatsappUrl = (message) => `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  // Opens WhatsApp in a new tab, or offers a link if the tab is blocked.
   const openWhatsApp = (message) => {
     const url = whatsappUrl(message);
     const popup = window.open(url, "_blank");
@@ -38,23 +41,32 @@
     return false;
   };
 
+  // Builds the ready-made WhatsApp text for a topic.
   const inquiryMessage = (topic) => {
     const subject = topic && topic !== "general" ? `your ${topic}` : "travel plans";
     return `Hello ${config.companyName},\n\nI am interested in ${subject}.\n\nPlease share the itinerary, availability and package details.\n\nThank you.`;
   };
 
-  // ========================================
-  // 05. REUSABLE WHATSAPP INQUIRY
-  // ========================================
+  // ---- Any element with data-inquiry opens WhatsApp ----
   document.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-inquiry]");
     if (!trigger || trigger.closest("form")) return;
     openWhatsApp(inquiryMessage(trigger.dataset.inquiry));
   });
 
-  // ========================================
-  // 06. CONTACT FORM VALIDATION
-  // ========================================
+  // ---- Clickable trip cards ----
+  // Trip cards: a click anywhere on the card opens the contact form for that trip.
+  // The card's own link handles itself, and a drag or swipe is not a click.
+  let pressedAt;
+  document.addEventListener("pointerdown", (event) => { pressedAt = { x: event.clientX, y: event.clientY }; });
+  document.addEventListener("click", (event) => {
+    const card = event.target.closest("[data-card-href]");
+    if (!card || event.target.closest("a, button")) return;
+    if (pressedAt && Math.hypot(event.clientX - pressedAt.x, event.clientY - pressedAt.y) > 10) return;
+    window.location.assign(card.dataset.cardHref);
+  });
+
+  // ---- Contact form validation and sending ----
   const dateInput = form?.querySelector('[name="travelDate"]');
   if (dateInput) {
     const localToday = new Date();

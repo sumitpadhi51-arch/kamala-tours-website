@@ -1,14 +1,32 @@
-/* Homepage layout and scroll effects below the hero. */
+/* home-motion.css
+   Homepage layout and scroll effects below the hero.
 
-/* One main action colour. */
+   Contents
+     01. MAIN ACTION COLOUR
+     02. TEXT ON PHOTOS
+     03. WHY KAMALA: PINNED PHOTO AND LINE
+     04. SERVICES: ICON DRAWING AND CARD LIFT
+     05. ECO RETREAT: SWIPE ROW
+     06. TESTIMONIALS STRIP
+     07. CLOSING CALL TO ACTION: PHOTO ZOOM
+     08. PHONES
+*/
+
+/* =========================================
+   01. MAIN ACTION COLOUR
+========================================= */
 body[data-page="home"] .button-accent { color:#081838; background:linear-gradient(135deg,#6bcaff,var(--brand-blue)); }
 body[data-page="home"] .button-accent:hover { background:linear-gradient(135deg,#91d8ff,#2389f2); }
 
-/* Readable text on bright photos. */
+/* =========================================
+   02. TEXT ON PHOTOS
+========================================= */
 body[data-page="home"] .eco-destination::after { background:linear-gradient(180deg,rgba(6,18,26,.04) 20%,rgba(6,18,26,.55) 55%,rgba(6,18,26,.92)); }
 body[data-page="home"] .eco-destination > div { text-shadow:0 1px 10px rgba(3,12,20,.65); }
 
-/* Why Kamala: pinned photo and a line that lights each point */
+/* =========================================
+   03. WHY KAMALA: PINNED PHOTO AND LINE
+========================================= */
 body[data-page="home"] .why-layout { align-items:start; }
 body[data-page="home"] .why-photo { position:sticky; top:24px; min-height:0; height:min(70vh,640px); }
 body[data-page="home"] .why-values { position:relative; display:block; border:0; }
@@ -22,32 +40,43 @@ body[data-page="home"] .why-value.is-lit .why-value-number { border-color:var(--
 body[data-page="home"] .why-value h3 { font-size:1.2rem; }
 body[data-page="home"] .why-value p { font-size:.92rem; }
 
-/* Services: icons draw in, cards lift */
+/* =========================================
+   04. SERVICES: ICON DRAWING AND CARD LIFT
+========================================= */
 html.motion-ready body[data-page="home"] #home-services svg > * { stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.4s ease .25s; }
 html.motion-ready body[data-page="home"] #home-services .is-visible svg > * { stroke-dashoffset:0; }
 body[data-page="home"] .service-grid-home .service-card { padding-inline:10px; }
 body[data-page="home"] .service-grid-home .service-card.is-visible:hover { transform:translateY(-7px); background:linear-gradient(180deg,rgba(0,160,248,.16),rgba(0,160,248,.03)); box-shadow:0 18px 40px rgba(0,120,220,.28); }
 body[data-page="home"] .service-grid-home .service-card:hover .service-icon { color:#081838; background:var(--brand-sky); }
 
-/* Eco Retreat: swipeable row */
+/* =========================================
+   05. ECO RETREAT: SWIPE ROW
+========================================= */
 body[data-page="home"] .eco-retreat-destinations { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
 body[data-page="home"] .eco-destination { flex:0 0 clamp(220px,27vw,330px); min-height:clamp(280px,30vw,390px); border-radius:14px; scroll-snap-align:start; }
 body[data-page="home"] .row-controls { display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }
 body[data-page="home"] .row-controls button { width:46px; height:46px; border:1px solid var(--navy); border-radius:50%; color:#fff; background:var(--navy); cursor:pointer; }
 body[data-page="home"] .row-controls button:disabled { color:var(--navy); background:transparent; opacity:.35; cursor:default; }
 
-/* Testimonials: compact strip until there are real reviews */
+/* =========================================
+   06. TESTIMONIALS STRIP
+========================================= */
 body[data-page="home"] .testimonial-strip { padding-block:44px; background:#fff; }
 body[data-page="home"] .testimonial-strip-inner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; }
 body[data-page="home"] .testimonial-strip h2 { margin:0; font-size:clamp(1.5rem,2.6vw,2.2rem); }
 
-/* Final call to action: photo zooms in as you arrive */
+/* =========================================
+   07. CLOSING CALL TO ACTION: PHOTO ZOOM
+========================================= */
 body[data-page="home"] .home-final-cta { isolation:isolate; background:#0b1636; }
 body[data-page="home"] .home-final-cta::before {
   position:absolute; z-index:-1; inset:0; content:""; transform:scale(var(--zoom,1));
   background:linear-gradient(90deg,rgba(5,19,31,.76),rgba(5,19,31,.38)),url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2100&q=85") center 52%/cover;
 }
 
+/* =========================================
+   08. PHONES
+========================================= */
 @media (max-width:760px) {
   body[data-page="home"] .why-photo { position:relative; top:0; height:340px; }
   body[data-page="home"] .why-value { min-height:0; }
@@ -61,7 +90,6 @@ body[data-page="home"] .home-final-cta::before {
   body[data-page="home"] .service-grid-home .service-card p { display:none; }
 }
 
-/* Compact service tiles on phones. */
 @media (max-width:760px) {
   body[data-page="home"] .service-grid-home .service-card-media { width:44px; height:44px; min-height:44px; margin-top:14px; }
   body[data-page="home"] .service-grid-home .service-icon { width:42px; height:42px; }

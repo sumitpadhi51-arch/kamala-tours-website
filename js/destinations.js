@@ -1,6 +1,6 @@
-// ========================================
-// 01. DESTINATION AND SERVICE CONTENT
-// ========================================
+// destinations.js: the content lists (places, packages, services and photos).
+// Used by every page that builds cards: index, about, holidays and services.
+
 const imageUrl = (photoId, width = 900) => `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=84`;
 
 // Place-accurate photos from Wikimedia Commons, stored locally. Credits: photo-credits.html
