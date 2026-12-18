@@ -10,9 +10,6 @@
      05. SCREEN SIZES AND REDUCED MOTION
 */
 :root {
-  --brand-navy: #102050;
-  --brand-blue: #0068e0;
-  --brand-sky: #00a0f8;
   --header-h: 112px;
 }
 
@@ -24,7 +21,8 @@
 .site-header.is-hidden { visibility: hidden; transform: translateY(calc(-100% - 40px)); transition: transform .3s ease, background .3s ease, box-shadow .3s ease, visibility 0s .3s; }
 body[data-header="solid"] main { padding-top: var(--header-h); }
 
-.nav-shell { --nav-pad: clamp(18px, 2vw, 32px); position: relative; display: flex; min-height: var(--header-h); align-items: center; justify-content: space-between; padding-inline: var(--nav-pad); }
+/* Full width, so the logo sits top-left and the social icons top-right. */
+.nav-shell { --nav-pad: clamp(18px, 2vw, 32px); position: relative; width: 100%; max-width: none; margin-inline: 0; display: flex; min-height: var(--header-h); align-items: center; justify-content: space-between; padding-inline: var(--nav-pad); }
 .brand { display: flex; flex: 0 0 178px; width: 178px; align-items: center; }
 .brand img { width: 100%; height: 104px; object-fit: contain; filter: drop-shadow(0 0 1px rgba(255, 255, 255, .72)) drop-shadow(0 4px 10px rgba(3, 14, 26, .25)); }
 .is-solid .brand img, body[data-header="solid"] .brand img { height: 90px; }
@@ -143,4 +141,14 @@ body[data-header="solid"] main { padding-top: var(--header-h); }
 
 @media (prefers-reduced-motion: reduce) {
   .site-header, .site-header.is-hidden, .primary-navigation, .dropdown-menu, .back-to-top { transition: none; }
+}
+
+/* Narrow desktops: tighten the header so both edges keep the same space */
+@media (min-width: 900.02px) and (max-width: 990px) {
+  .brand { flex-basis: 150px; width: 150px; }
+  .primary-navigation { gap: 8px; margin-left: 8px; }
+  .nav-actions { gap: 6px; }
+  .nav-social { gap: 5px; }
+  .nav-cta { padding-inline: 12px; }
+  .primary-navigation > a:not(.button), .dropdown-toggle { font-size: .86rem; }
 }

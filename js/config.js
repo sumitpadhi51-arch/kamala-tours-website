@@ -1,6 +1,6 @@
 // config.js: site settings. Used by all pages.
-// Only companyName, whatsappNumber, facebook and instagram are read by the scripts.
-// Email, phone numbers and addresses shown on the site are typed into the HTML.
+// Scripts read companyName, whatsappNumber, facebook, instagram and offices (About page).
+// Email and phone numbers shown on the site, and the other addresses, are typed into the HTML.
 
 // ---- Site settings ----
 window.SITE_CONFIG = Object.freeze({

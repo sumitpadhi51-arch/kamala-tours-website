@@ -1,42 +1,17 @@
 /* home-premium.css
-   Homepage only: brand colours and hero styling layered over style.css.
+   Homepage only: hero styling layered over style.css.
 
    Contents
-     01. HOMEPAGE COLOURS
-     02. HERO AND BUTTONS
-     03. SECTION SPACING AND HEADINGS
-     04. HERO TITLE MOTION
-     05. HERO ON SMALLER SCREENS
-     06. LATER ADJUSTMENTS
-     07. REDUCED MOTION
+     01. HERO AND BUTTONS
+     02. SECTION SPACING AND HEADINGS
+     03. HERO TITLE MOTION
+     04. HERO ON SMALLER SCREENS
+     05. LATER ADJUSTMENTS
+     06. REDUCED MOTION
 */
 
 /* =========================================
-   01. HOMEPAGE COLOURS
-========================================= */
-body[data-page="home"] {
-  --brand-navy: #102050;
-  --brand-blue: #0068e0;
-  --brand-sky: #00a0f8;
-  --brand-red: #e82020;
-  --navy: var(--brand-navy);
-  --navy-deep: #081838;
-  --blue: var(--brand-blue);
-  --blue-bright: var(--brand-sky);
-  --red: var(--brand-red);
-  --ink: #102050;
-  --muted: #53647a;
-  --cream: #f1f5f9;
-  --paper: #fbfcfe;
-  --line: #d8e0e8;
-  --sand: var(--brand-sky);
-  --gold: var(--brand-blue);
-  --sun: var(--brand-sky);
-  --forest: #081838;
-}
-
-/* =========================================
-   02. HERO AND BUTTONS
+   01. HERO AND BUTTONS
 ========================================= */
 body[data-page="home"] .button-sun { color:#081838; background:linear-gradient(135deg,#6bcaff,var(--brand-blue)); }
 body[data-page="home"] .button-sun:hover { background:linear-gradient(135deg,#91d8ff,#2389f2); }
@@ -64,7 +39,7 @@ body[data-page="home"] .hero-artwork { opacity: .38; }
 body[data-page="home"] .hero-bottom { justify-content: center; padding-right: 0; }
 body[data-page="home"] .hero-counter { padding: 11px 17px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: rgba(8,24,56,.34); backdrop-filter: blur(8px); }
 /* =========================================
-   03. SECTION SPACING AND HEADINGS
+   02. SECTION SPACING AND HEADINGS
 ========================================= */
 body[data-page="home"] .section-pad { padding-block: clamp(86px, 10vw, 142px); }
 
@@ -78,7 +53,7 @@ body[data-page="home"] .choose-section { background: linear-gradient(135deg,#edf
 body[data-page="home"] .closing-cta { background-image: linear-gradient(90deg,rgba(7,23,39,.72),rgba(7,23,39,.45)),url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=85"); background-position: center; background-size: cover; }
 
 /* =========================================
-   04. HERO TITLE MOTION
+   03. HERO TITLE MOTION
 ========================================= */
 body[data-page="home"] .hero-title-wrap { animation: hero-title-float 5.4s ease-in-out infinite; will-change: transform; }
 @keyframes hero-title-float {
@@ -89,7 +64,7 @@ body[data-page="home"] .hero-title-wrap { animation: hero-title-float 5.4s ease-
 }
 
 /* =========================================
-   05. HERO ON SMALLER SCREENS
+   04. HERO ON SMALLER SCREENS
 ========================================= */
 @media (max-width: 980px) {
   body[data-page="home"] .hero-content { display: grid; grid-template-columns: 1fr; align-items: end; }
@@ -120,7 +95,7 @@ body[data-page="home"] .hero-title-wrap { animation: hero-title-float 5.4s ease-
 }
 
 /* =========================================
-   06. LATER ADJUSTMENTS
+   05. LATER ADJUSTMENTS
 ========================================= */
 body[data-page="home"] .eco-retreat-section { background:linear-gradient(135deg,#eaf3fb,#f1f5f9 56%,#e5eff8); }
 
@@ -130,7 +105,7 @@ body[data-page="home"] .eco-retreat-section { background:linear-gradient(135deg,
 }
 
 /* =========================================
-   07. REDUCED MOTION
+   06. REDUCED MOTION
 ========================================= */
 @media (prefers-reduced-motion: reduce) {
   body[data-page="home"] .hero-title-wrap { animation: none; will-change: auto; }

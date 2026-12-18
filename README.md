@@ -15,7 +15,7 @@ Then open [http://localhost:8000](http://localhost:8000). You can also use anoth
 ## Pages
 
 - `index.html` — destination slider, company introduction, featured destinations and packages, services, travel inspiration, testimonial placeholder and inquiry calls to action.
-- `about.html` — company introduction, travel approach, services and destination coverage.
+- `about.html` — company introduction, figures (demo), how planning works, Odisha places and offices.
 - `holidays.html` — domestic destinations, international destinations, Odisha packages, corporate tours and honeymoon holidays.
 - `services.html` — the listed travel services.
 - `testimonials.html` — an honest empty state ready for genuine customer stories.

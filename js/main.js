@@ -1,5 +1,5 @@
 // main.js: builds the card lists and runs the homepage hero slideshow.
-// Used by index, about, holidays and services.
+// Used by index, holidays and services.
 
 (() => {
   const data = window.TRAVEL_DATA;
@@ -67,7 +67,6 @@
   populate("#domestic-tours", data.domesticTours.map(renderTourCard).join(""));
   populate("#international-tours", data.internationalTours.map(renderTourCard).join(""));
   populate("#home-services", data.services.map(renderServiceCard).join(""));
-  populate("#about-services", data.services.map(renderServiceCard).join(""));
   populate("#all-services", data.services.map(renderServiceCard).join(""));
   if (location.hash.startsWith("#service-")) {
     const targetService = document.getElementById(decodeURIComponent(location.hash.slice(1)));

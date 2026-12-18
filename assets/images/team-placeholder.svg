@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Placeholder for the team or office photo on about.html.
+     To replace it: save the real photo in assets/images/ (about 1600x600, 8:3),
+     then change the src and alt of the image in SECTION 06 of about.html. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" width="1600" height="600">
+  <rect width="1600" height="600" fill="#102050"/>
+  <circle cx="1380" cy="60" r="330" fill="#0068e0" opacity=".35"/>
+  <circle cx="160" cy="600" r="280" fill="#00a0f8" opacity=".18"/>
+  <g fill="none" stroke="#00a0f8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(740 190)">
+    <rect x="0" y="22" width="120" height="86" rx="14"/>
+    <path d="M32 22l12-20h32l12 20"/>
+    <circle cx="60" cy="65" r="24"/>
+  </g>
+  <text x="800" y="380" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="42" text-anchor="middle">Team photo coming soon</text>
+</svg>
