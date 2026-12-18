@@ -42,25 +42,57 @@ window.TRAVEL_DATA = {
   ],
   domesticTours: [
     { name: "Leh-Ladakh", description: "Ask about a trip through the high mountain landscapes of Ladakh.", image: imageUrl("photo-1581793745862-99fde7fa73d2"), inquiry: "Leh-Ladakh tour" },
+    { name: "Gangtok / Darjeeling", description: "Discuss a hill-station itinerary across Gangtok and Darjeeling.", image: imageUrl("photo-1469474968028-56623f02e42e"), inquiry: "Gangtok and Darjeeling tour" },
+    { name: "Shimla / Manali", description: "Plan a mountain escape around Shimla and Manali.", image: imageUrl("photo-1506905925346-21bda4d32df4"), inquiry: "Shimla and Manali tour" },
+    { name: "Lakshadweep", description: "Ask about an island holiday surrounded by clear water and quiet shores.", image: imageUrl("photo-1514282401047-d79a71a590e8"), inquiry: "Lakshadweep tour" },
+    { name: "Andaman", description: "Explore a coastal escape across the Andaman islands.", image: imageUrl("photo-1507525428034-b723cf961d3e"), inquiry: "Andaman tour" },
+    { name: "Odisha", description: "Discover cultural landmarks and coastal journeys across Odisha.", image: imageUrl("photo-1582510003544-4d00b7f74220"), inquiry: "Odisha tour" },
+    { name: "Sikkim", description: "Ask about a journey through Sikkim's mountain scenery.", image: imageUrl("photo-1470071459604-3b5ec3a7fe05"), inquiry: "Sikkim tour" },
+    { name: "Ooty / Mysore", description: "Plan a South India trip linking Ooty and Mysore.", image: imageUrl("photo-1602216056096-3b40cc0c9944"), inquiry: "Ooty and Mysore tour" },
+    { name: "Goa", description: "Plan a break by the coast with time for your preferred experiences.", image: imageUrl("photo-1519046904884-53103b34b206"), inquiry: "Goa tour" },
+    { name: "Visakhapatnam", description: "Ask about a coastal journey around Visakhapatnam.", image: imageUrl("photo-1512343879784-a960bf40e7f2"), inquiry: "Visakhapatnam tour" },
+    { name: "Sundarban", description: "Explore a trip into the waterways and mangrove landscapes of Sundarban.", image: imageUrl("photo-1470071459604-3b5ec3a7fe05"), inquiry: "Sundarban tour" },
     { name: "Kashmir", description: "Explore a Himalayan holiday shaped around your dates and interests.", image: imageUrl("photo-1598091383021-15ddea10925d"), inquiry: "Kashmir tour" },
     { name: "Kullu-Manali", description: "Plan a mountain escape and ask about available travel arrangements.", image: imageUrl("photo-1506905925346-21bda4d32df4"), inquiry: "Kullu-Manali tour" },
     { name: "Rajasthan", description: "Ask about a journey through Rajasthan's cities and landscapes.", image: imageUrl("photo-1477587458883-47145ed94245"), inquiry: "Rajasthan tour" },
     { name: "Meghalaya", description: "Make time for green hills and a change of pace in Meghalaya.", image: imageUrl("photo-1470071459604-3b5ec3a7fe05"), inquiry: "Meghalaya tour" },
     { name: "Darjeeling-Gangtok", description: "Discuss a hill-station itinerary across Darjeeling and Gangtok.", image: imageUrl("photo-1469474968028-56623f02e42e"), inquiry: "Darjeeling-Gangtok tour" },
-    { name: "Goa", description: "Plan a break by the coast with time for your preferred experiences.", image: imageUrl("photo-1519046904884-53103b34b206"), inquiry: "Goa tour" },
     { name: "Kerala", description: "Ask about a Kerala itinerary for your travel dates and group.", image: imageUrl("photo-1602216056096-3b40cc0c9944"), inquiry: "Kerala tour" },
     { name: "Gujarat", description: "Share the places you hope to see on a trip through Gujarat.", image: imageUrl("photo-1588416936097-41850ab3d86d"), inquiry: "Gujarat tour" }
   ],
   internationalTours: [
-    { name: "Dubai", description: "Ask about a city holiday and travel options for your dates.", image: imageUrl("photo-1512453979798-5ea266f8880c"), inquiry: "Dubai tour" },
     { name: "Singapore", description: "Plan a city break around your interests and preferred pace.", image: imageUrl("photo-1525625293386-3f8f99389edd"), inquiry: "Singapore tour" },
+    { name: "Phuket", description: "Ask about a beach holiday on Thailand's Andaman coast.", image: imageUrl("photo-1528181304800-259b08848526"), inquiry: "Phuket tour" },
+    { name: "Vietnam", description: "Ask about travel options for a journey through Vietnam.", image: imageUrl("photo-1528127269322-539801943592"), inquiry: "Vietnam tour" },
+    { name: "Bali", description: "Plan an island escape shaped around the places you want to see.", image: imageUrl("photo-1537996194471-e657df975ab4"), inquiry: "Bali tour" },
+    { name: "Dubai", description: "Ask about a city holiday and travel options for your dates.", image: imageUrl("photo-1512453979798-5ea266f8880c"), inquiry: "Dubai tour" },
+    { name: "Maldives / Mini-Maldives", description: "Ask about island stays and coastal escapes to suit your plans.", image: imageUrl("photo-1514282401047-d79a71a590e8"), inquiry: "Maldives tour" },
+    { name: "Thailand", description: "Tell us what you would like from a Thailand holiday.", image: imageUrl("photo-1528181304800-259b08848526"), inquiry: "Thailand tour" },
+    { name: "Bangkok / Pattaya", description: "Discuss a city and coast itinerary for Bangkok and Pattaya.", image: imageUrl("photo-1528181304800-259b08848526"), inquiry: "Bangkok and Pattaya tour" },
+    { name: "Japan", description: "Share your dates and ask about a trip through Japan.", image: imageUrl("photo-1493976040374-85c8e12f0c0e"), inquiry: "Japan tour" },
+    { name: "Europe", description: "Start planning a multi-stop journey through Europe.", image: imageUrl("photo-1476514525535-07fb3b4ae5f1"), inquiry: "Europe tour" },
     { name: "Maldives", description: "Ask about an island escape and package details.", image: imageUrl("photo-1514282401047-d79a71a590e8"), inquiry: "Maldives tour" },
     { name: "Mauritius", description: "Start planning a tropical island holiday for your group.", image: imageUrl("photo-1507525428034-b723cf961d3e"), inquiry: "Mauritius tour" },
-    { name: "Thailand", description: "Tell us what you would like from a Thailand holiday.", image: imageUrl("photo-1528181304800-259b08848526"), inquiry: "Thailand tour" },
-    { name: "Vietnam", description: "Ask about travel options for a journey through Vietnam.", image: imageUrl("photo-1528127269322-539801943592"), inquiry: "Vietnam tour" },
     { name: "Spain", description: "Share your dates and ask about a trip to Spain.", image: imageUrl("photo-1516483638261-f4dbaf036963"), inquiry: "Spain tour" },
     { name: "Italy", description: "Plan an Italian holiday around the places you hope to see.", image: imageUrl("photo-1523906834658-6e24ef2386f9"), inquiry: "Italy tour" },
     { name: "Switzerland", description: "Ask about an alpine holiday for your preferred dates.", image: imageUrl("photo-1470770841072-f978cf4d019e"), inquiry: "Switzerland tour" }
+  ],
+  odishaTourDestinations: [
+    { name: "Konark", description: "Include Konark's landmark architecture in an Odisha journey.", image: imageUrl("photo-1582510003544-4d00b7f74220"), inquiry: "Konark tour" },
+    { name: "Chilika", description: "Ask about a visit to Chilika and its coastal landscapes.", image: imageUrl("photo-1507525428034-b723cf961d3e"), inquiry: "Chilika tour" },
+    { name: "Bhubaneswar", description: "Explore Odisha's capital and its historic places.", image: imageUrl("photo-1588416936097-41850ab3d86d"), inquiry: "Bhubaneswar tour" },
+    { name: "Puri", description: "Plan a coastal stay and cultural visit in Puri.", image: imageUrl("photo-1519046904884-53103b34b206"), inquiry: "Puri tour" },
+    { name: "Koraput", description: "Ask about a journey through Koraput's hills and valleys.", image: imageUrl("photo-1470071459604-3b5ec3a7fe05"), inquiry: "Koraput tour" }
+  ],
+  ecoRetreatTours: [
+    { name: "Konark", description: "Ask about an Eco Retreat stay near Konark.", image: imageUrl("photo-1582510003544-4d00b7f74220"), inquiry: "Konark Eco Retreat" },
+    { name: "Sonapur", description: "Plan a coastal retreat at Sonapur.", image: imageUrl("photo-1507525428034-b723cf961d3e"), inquiry: "Sonapur Eco Retreat" },
+    { name: "Talamali", description: "Explore a nature-focused stay around Talamali.", image: imageUrl("photo-1470071459604-3b5ec3a7fe05"), inquiry: "Talamali Eco Retreat" },
+    { name: "Kolab", description: "Ask about a retreat near the Kolab reservoir.", image: imageUrl("photo-1470770841072-f978cf4d019e"), inquiry: "Kolab Eco Retreat" },
+    { name: "Kusumbandha", description: "Plan a quiet nature break at Kusumbandha.", image: imageUrl("photo-1469474968028-56623f02e42e"), inquiry: "Kusumbandha Eco Retreat" },
+    { name: "Satkosia", description: "Explore the river and forest landscapes around Satkosia.", image: imageUrl("photo-1470071459604-3b5ec3a7fe05"), inquiry: "Satkosia Eco Retreat" },
+    { name: "Daringbadi", description: "Ask about a hill retreat in Daringbadi.", image: imageUrl("photo-1506905925346-21bda4d32df4"), inquiry: "Daringbadi Eco Retreat" },
+    { name: "Hirakud", description: "Plan a visit to the Hirakud reservoir and surrounding area.", image: imageUrl("photo-1470770841072-f978cf4d019e"), inquiry: "Hirakud Eco Retreat" }
   ],
   odishaPackages: [
     { name: "Golden Triangle of Odisha", duration: "3N / 4D", description: "Ask about the Golden Triangle route and package details.", image: imageUrl("photo-1582510003544-4d00b7f74220"), inquiry: "Golden Triangle of Odisha package" },
@@ -77,17 +109,11 @@ window.TRAVEL_DATA = {
     { name: "Koraput Tour", destination: "Odisha", duration: "3N / 4D", description: "Ask about this Koraput route, dates and package details.", image: imageUrl("photo-1470071459604-3b5ec3a7fe05"), inquiry: "Koraput Tour package" }
   ],
   services: [
-    { name: "Tour & Travels", icon: "compass", description: "Travel planning and arrangements for individual and group journeys.", image: imageUrl("photo-1503220317375-aaad61436b1b") },
-    { name: "Passport Service", icon: "passport", description: "Ask about assistance with passport-related travel service needs.", image: imageUrl("photo-1578894381163-e72c17f2d45f") },
-    { name: "Hotel Booking", icon: "hotel", description: "Share your destination and dates to inquire about hotel bookings.", image: imageUrl("photo-1566073771259-6a8506099945") },
-    { name: "International Packages", icon: "globe", description: "Explore international package options for your planned journey.", image: imageUrl("photo-1523906834658-6e24ef2386f9") },
-    { name: "Domestic Packages", icon: "map", description: "Ask about holiday packages across destinations in India.", image: imageUrl("photo-1501785888041-af3ef285b470") },
-    { name: "MICE Group", icon: "group", description: "Discuss travel arrangements for meetings, incentives, conferences and groups.", image: imageUrl("photo-1521737604893-d14cc237f11d") },
-    { name: "Study Tours", icon: "study", description: "Share your group and destination details for a study tour inquiry.", image: imageUrl("photo-1523240795612-9a054b0db644") },
-    { name: "Corporate Conferences", icon: "briefcase", description: "Ask about travel arrangements for corporate conferences.", image: imageUrl("photo-1542744173-8e7e53415bb0") },
-    { name: "Cruise Booking", icon: "ship", description: "Ask about cruise booking options for your travel dates.", image: imageUrl("photo-1599640842225-85d111c60e6b") },
-    { name: "Car Rental", icon: "car", description: "Share the route and dates for a car rental inquiry.", image: imageUrl("photo-1503376780353-7e6692767b70") },
     { name: "Flight Booking", icon: "plane", description: "Ask about flight booking for your domestic or international trip.", image: imageUrl("photo-1488085061387-422e29b40080") },
-    { name: "Visa Service", icon: "document", description: "Ask about visa-related service for your intended destination.", image: imageUrl("photo-1450101499163-c8848c66ca85") }
+    { name: "Cruise Booking", icon: "ship", description: "Ask about cruise booking options for your travel dates.", image: imageUrl("photo-1599640842225-85d111c60e6b") },
+    { name: "Hotel Booking", icon: "hotel", description: "Share your destination and dates to inquire about hotel bookings.", image: imageUrl("photo-1566073771259-6a8506099945") },
+    { name: "Train Booking", icon: "train", description: "Ask about train booking for the route and dates you have in mind.", image: imageUrl("photo-1474487548417-781cb71495f3") },
+    { name: "Passport Assistance", icon: "passport", description: "Ask about assistance with passport-related travel service needs.", image: imageUrl("photo-1578894381163-e72c17f2d45f") },
+    { name: "Visa Assistance", icon: "document", description: "Ask about visa assistance for your intended destination.", image: imageUrl("photo-1450101499163-c8848c66ca85") }
   ]
 };

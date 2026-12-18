@@ -55,7 +55,7 @@ The icon sprite in `assets/icons/icons.svg` is included as a reusable asset; the
 
 ### Replace the company logo
 
-Replace `assets/logo/company-logo.jpeg` with the updated official logo, or change the image paths in each page header and footer. The image uses `object-fit: contain`, so it keeps its aspect ratio. Do not crop it to fill the box.
+Replace `assets/logo/company-logo.png` with the updated official logo. The header, footer, and favicon on every page use this file. The image uses `object-fit: contain`, so it keeps its aspect ratio. Do not crop it to fill the box.
 
 ### Replace destination images and text
 

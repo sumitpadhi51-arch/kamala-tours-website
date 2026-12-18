@@ -10,6 +10,7 @@
   })[character]);
 
   const delayStyle = (ms) => `--reveal-delay:${ms}ms`;
+  const slugify = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   const renderDestinationCard = (destination, index) => `
     <article class="destination-card reveal" style="${delayStyle((index % 3) * 90)}">
@@ -49,11 +50,12 @@
     ship: '<path d="M3 14h18l-2 5H5l-2-5Zm4 0V5h10v9M7 8h10M12 5V2"></path><path d="M3 21c2 1 3 1 5 0s3-1 5 0 3 1 5 0 2-1 3-1"></path>',
     car: '<path d="m4 11 2-5h12l2 5M3 11h18v7H3zM6 18v2m12-2v2M6 14h2m8 0h2"></path>',
     plane: '<path d="m21 3-7 18-3-8-8-3 18-7ZM11 13l5-5"></path>',
-    document: '<path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h7"></path>'
+    document: '<path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h7"></path>',
+    train: '<rect x="5" y="3" width="14" height="15" rx="3"></rect><path d="M8 7h8m-8 4h8M5 15h14M8 21l2-3m6 3-2-3"></path>'
   };
 
   const renderServiceCard = (service, index) => `
-    <article class="service-card reveal" style="${delayStyle((index % 4) * 70)}">
+    <article class="service-card reveal" id="service-${slugify(service.name)}" style="${delayStyle((index % 3) * 70)}">
       <div class="service-card-media"><img src="${escapeHtml(service.image)}" alt="" loading="lazy" decoding="async" width="900" height="560"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${serviceIconMarkup[service.icon] || serviceIconMarkup.compass}</svg></span></div>
       <div class="service-card-body"><h3>${escapeHtml(service.name)}</h3><p>${escapeHtml(service.description)}</p><button class="text-link" type="button" data-inquiry="${escapeHtml(service.name)}">Ask about this service <span aria-hidden="true">→</span></button></div>
     </article>`;
@@ -68,11 +70,17 @@
     <section class="destination-group" aria-label="${escapeHtml(group.title)}"><div class="destination-group-head"><h3>${escapeHtml(group.title)}</h3><a href="${escapeHtml(group.href)}">View all →</a></div><div class="destination-grid">${group.items.map(renderDestinationCard).join("")}</div></section>`).join(""));
   populate("#home-packages", data.featuredPackages.map(renderPackageCard).join(""));
   populate("#odisha-packages", data.odishaPackages.map(renderPackageCard).join(""));
+  populate("#odisha-tours", data.odishaTourDestinations.map(renderTourCard).join(""));
+  populate("#eco-retreat-tours", data.ecoRetreatTours.map(renderTourCard).join(""));
   populate("#domestic-tours", data.domesticTours.map(renderTourCard).join(""));
   populate("#international-tours", data.internationalTours.map(renderTourCard).join(""));
   populate("#home-services", data.services.map(renderServiceCard).join(""));
   populate("#about-services", data.services.map(renderServiceCard).join(""));
   populate("#all-services", data.services.map(renderServiceCard).join(""));
+  if (location.hash.startsWith("#service-")) {
+    const targetService = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (targetService) requestAnimationFrame(() => targetService.scrollIntoView({ block: "start" }));
+  }
 
   // ========================================
   // 02. HERO DESTINATION SLIDER
@@ -97,9 +105,9 @@
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reduceMotion = motionQuery.matches;
 
-  // Fit the oversized script title to the available width so long names such as
-  // "Switzerland" never clip, at any viewport size. Width is measured on a hidden
-  // probe so the live hero title never has to be resized twice.
+  // Fit the oversized script title to its editorial column so long names such as
+  // "Switzerland" never clip. Width is measured on a hidden probe so the live title
+  // never has to be resized twice.
   const heroTitle = hero.querySelector(".hero-title");
   const heroContent = hero.querySelector(".hero-content");
   const titleProbe = document.createElement("span");
@@ -109,7 +117,10 @@
   const fitHeroTitle = () => {
     if (!heroTitle || !heroContent) return;
     const styles = window.getComputedStyle(heroContent);
-    const available = heroContent.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
+    const gridTracks = styles.display === "grid" ? styles.gridTemplateColumns.match(/[\d.]+px/g) : null;
+    const available = gridTracks?.length > 1
+      ? parseFloat(gridTracks[0])
+      : heroContent.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
     if (available <= 0) return;
     const compact = window.innerWidth <= 760;
     const maxByVw = window.innerWidth * (compact ? 0.2 : 0.158);
@@ -131,14 +142,14 @@
       rainHost.innerHTML = "";
       return;
     }
-    const count = window.matchMedia("(max-width: 760px)").matches ? 9 : 18;
+    const count = window.matchMedia("(max-width: 760px)").matches ? 5 : 12;
     let markup = "";
     for (let index = 0; index < count; index += 1) {
       const x = ((index / count) * 104 + Math.random() * 7 - 2).toFixed(1);
       const len = 44 + Math.round(Math.random() * 70);
       const dur = (1.15 + Math.random() * 0.95).toFixed(2);
       const delay = (-Math.random() * 2.6).toFixed(2);
-      const opacity = (0.14 + Math.random() * 0.26).toFixed(2);
+      const opacity = (0.08 + Math.random() * 0.15).toFixed(2);
       markup += `<span class="hero-rain-drop" style="--x:${x}%;--len:${len}px;--dur:${dur}s;--delay:${delay}s;--op:${opacity}"></span>`;
     }
     rainHost.innerHTML = markup;

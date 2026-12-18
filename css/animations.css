@@ -31,15 +31,12 @@
 .hero-destination-outline.is-changing { animation: hero-outline-in 1.2s .07s cubic-bezier(.16, .84, .3, 1) both; }
 .hero-copy.is-changing { animation: hero-fade-up .9s .2s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-actions.is-changing { animation: hero-fade-up .9s .32s cubic-bezier(.2, .7, .2, 1) both; }
-.motion-ready .hero-kicker, .motion-ready .hero-lead, .motion-ready .hero-bottom, .motion-ready .hero-follow, .motion-ready .hero-scroll, .motion-ready .hero-artwork, .motion-ready .hero-foreground, .motion-ready .hero-butterfly { opacity: 0; }
+.motion-ready .hero-kicker, .motion-ready .hero-lead, .motion-ready .hero-bottom, .motion-ready .hero-scroll, .motion-ready .hero-artwork { opacity: 0; }
 .motion-ready .hero.is-ready .hero-kicker { animation: hero-fade-up .85s .08s cubic-bezier(.2, .7, .2, 1) both; }
 .motion-ready .hero.is-ready .hero-lead { animation: hero-fade-up 1s .34s cubic-bezier(.2, .7, .2, 1) both; }
 .motion-ready .hero.is-ready .hero-bottom { animation: hero-fade-up .95s .5s cubic-bezier(.2, .7, .2, 1) both; }
-.motion-ready .hero.is-ready .hero-follow { animation: hero-fade-in 1.1s .85s ease both; }
 .motion-ready .hero.is-ready .hero-scroll { animation: hero-fade-in 1.1s .95s ease both; }
 .motion-ready .hero.is-ready .hero-artwork { animation: hero-artwork-in 1.8s .2s cubic-bezier(.2, .7, .2, 1) both; }
-.motion-ready .hero.is-ready .hero-foreground { animation: hero-fade-in 1.5s .15s ease both; }
-.motion-ready .hero.is-ready .hero-butterfly { animation: hero-fade-in .9s .6s ease both, bfly-hover 6.5s .6s ease-in-out infinite; }
 
 /* =========================================
    03. KEYFRAMES
@@ -67,12 +64,6 @@
   0% { transform: translate3d(0, -16vh, 0) rotate(8deg); }
   100% { transform: translate3d(-7vw, 118vh, 0) rotate(8deg); }
 }
-@keyframes bfly-hover {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
-  50% { transform: translate3d(-.14em, -.22em, 0) rotate(3deg); }
-}
-@keyframes bfly-flap-left { from { transform: scaleX(1); } to { transform: scaleX(.76); } }
-@keyframes bfly-flap-right { from { transform: scaleX(1); } to { transform: scaleX(.76); } }
 
 /* =========================================
    04. REDUCED MOTION
@@ -85,16 +76,13 @@
   .motion-ready .reveal-text:not(.is-visible) > span { clip-path: none; transform: none; }
   .motion-ready .reveal-clip:not(.is-visible) img { clip-path: none; transform: none; }
   .motion-ready .hero-kicker, .motion-ready .hero-lead, .motion-ready .hero-bottom,
-  .motion-ready .hero-follow, .motion-ready .hero-scroll, .motion-ready .hero-artwork,
-  .motion-ready .hero-foreground, .motion-ready .hero-butterfly { opacity: 1; }
+  .motion-ready .hero-scroll, .motion-ready .hero-artwork { opacity: 1; }
   .motion-ready main { animation: none; }
   .hero-thumb.is-active::after { animation: none; transform: scaleX(1); opacity: .45; }
   .hero-backdrop-layer { transition: opacity .01ms !important; transform: scale(1.02) !important; }
   .hero-destination, .hero-destination-outline, .hero-copy, .hero-actions { animation: none !important; }
   .hero-destination-outline { transform: translate(-.035em, .105em) rotate(.9deg); }
   .hero-rain { display: none; }
-  .hero-mist, .hero-orbit, .hero-butterfly, .bfly-wing { animation: none !important; }
-  .bfly-wing-left { transform: scaleX(.92); }
-  .bfly-wing-right { transform: scaleX(.92); }
+  .hero-mist, .hero-orbit { animation: none !important; }
   [data-parallax] { --parallax-y: 0px !important; }
 }
