@@ -1,5 +1,7 @@
-// Homepage scroll effects below the hero. Loads after home-sections.js (renders the
-// cards) and before animations.js (observes .reveal items).
+// home-motion.js: homepage scroll effects below the hero.
+// Used by index.html only. Loads after home-sections.js (which renders the cards)
+// and before animations.js (which watches .reveal items).
+
 (() => {
   if (document.body.dataset.page !== "home") return;
 
@@ -8,6 +10,7 @@
   const clamp = (value) => Math.max(0, Math.min(1, value));
 
   // Discover heading: one reveal per line.
+  // ---- Discover heading ----
   const heading = document.querySelector("#discover-title");
   if (heading) {
     heading.innerHTML = heading.innerHTML
@@ -18,6 +21,7 @@
   }
 
   // Destination cards arrive one after another.
+  // ---- Destination cards ----
   all(".destination-mosaic-group").forEach((group) => {
     [...group.querySelectorAll(".destination-mosaic-card")].forEach((card, i) => {
       card.style.setProperty("--reveal-delay", `${(i % 4) * 110}ms`);
@@ -25,9 +29,11 @@
   });
 
   // Service icons draw themselves when the card appears.
+  // ---- Service icons ----
   all("#home-services svg > *").forEach((shape) => shape.setAttribute("pathLength", "1"));
 
   // Eco Retreat: swipeable row with previous / next buttons.
+  // ---- Eco retreat swipe buttons ----
   const eco = document.querySelector("#eco-retreat-destinations");
   if (eco) {
     const controls = document.createElement("div");
@@ -49,6 +55,7 @@
     sync();
   }
 
+  // ---- Scroll-linked effects: Why Kamala line and closing photo zoom ----
   const values = document.querySelector(".why-values");
   const points = all(".why-value");
   if (reduce) {
@@ -61,6 +68,7 @@
   const cta = document.querySelector(".home-final-cta");
   let ticking = false;
 
+  // Recalculates the effects for the current scroll position.
   const update = () => {
     ticking = false;
     const vh = window.innerHeight;

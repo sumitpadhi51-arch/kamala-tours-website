@@ -1,6 +1,6 @@
-// ========================================
-// 02. NAVIGATION
-// ========================================
+// navigation.js: mobile menu, dropdowns, current-page mark, social links and footer year.
+// Used by all pages.
+
 (() => {
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector(".primary-navigation");
@@ -9,10 +9,13 @@
   const page = document.body.dataset.page;
   let keyboardNavigation = false;
 
+  // ---- Mark the current page ----
   const currentNavigationItem = document.querySelector(`[data-nav="${page}"]`);
   currentNavigationItem?.classList.add("is-current");
   currentNavigationItem?.closest("[data-dropdown]")?.classList.add("is-current");
 
+  // ---- Open and close the menus ----
+  // Closes the mobile menu.
   const closeMenu = () => {
     if (!menuButton || !navigation) return;
     menuButton.setAttribute("aria-expanded", "false");
@@ -20,6 +23,7 @@
     navigation.classList.remove("is-open");
     siteHeader?.classList.remove("is-menu-open");
   };
+  // Closes every dropdown except the one given.
   const closeDropdowns = (except = null) => dropdowns.forEach((dropdown) => {
     if (dropdown === except) return;
     dropdown.classList.remove("is-open");
@@ -35,6 +39,7 @@
     if (isOpen) closeDropdowns();
   });
 
+  // ---- Dropdowns: hover and focus on desktop, tap on mobile ----
   dropdowns.forEach((dropdown) => {
     const toggle = dropdown.querySelector(".dropdown-toggle");
     dropdown.addEventListener("pointerenter", (event) => {
@@ -67,6 +72,7 @@
     });
   });
 
+  // ---- Close on outside click or Escape ----
   document.addEventListener("click", (event) => {
     if (!event.target.closest("[data-dropdown]")) closeDropdowns();
     if (!event.target.closest(".site-header")) closeMenu();
@@ -95,9 +101,7 @@
     closeDropdowns();
   }));
 
-  // ========================================
-  // 03. HEADER AND SOCIAL CONFIGURATION
-  // ========================================
+  // ---- Social links and current year ----
   const config = window.SITE_CONFIG;
   if (config) {
     document.querySelectorAll('[data-social="facebook"]').forEach((link) => { link.href = config.facebook; });

@@ -1,6 +1,6 @@
-// ========================================
-// 07. SCROLL REVEALS, HEADER STATE AND PARALLAX
-// ========================================
+// animations.js: back-to-top button, scroll reveals, header hide/show and photo parallax.
+// Used by all pages.
+
 (() => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const supportsObserver = "IntersectionObserver" in window;
@@ -12,6 +12,7 @@
     }
   });
   const siteHeader = document.querySelector(".site-header");
+  // ---- Back-to-top button ----
   const backToTop = document.querySelector(".back-to-top");
 
   if (backToTop) {
@@ -25,6 +26,7 @@
     document.documentElement.classList.add("motion-ready");
   }
 
+  // ---- Scroll reveals ----
   // Reveal content as it enters the viewport.
   if (reduceMotion || !supportsObserver) {
     revealItems.forEach((item) => item.classList.add("is-visible"));
@@ -39,6 +41,7 @@
     revealItems.forEach((item) => revealObserver.observe(item));
   }
 
+  // ---- Header hide and show ----
   // Header: shown over the hero; after it, hides on scroll down and returns,
   // solid, on scroll up.
   const hero = document.querySelector("main .hero, main .page-hero") || document.querySelector("main h1");
@@ -95,6 +98,7 @@
     if (window.location.hash) startJump();
   }
 
+  // ---- Photo parallax ----
   // Lightweight parallax for editorial photography. Disabled on small screens
   // and for visitors who prefer reduced motion.
   const parallaxItems = [...document.querySelectorAll("[data-parallax]")];

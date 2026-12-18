@@ -1,7 +1,16 @@
+/* animations.css
+   Motion for every page. Content stays visible unless JavaScript adds .motion-ready,
+   so the site remains usable if animations fail.
+
+   Contents
+     01. MOTION SYSTEM
+     02. HERO SEQUENCE
+     03. KEYFRAMES
+     04. REDUCED MOTION
+*/
+
 /* =========================================
    01. MOTION SYSTEM
-   Content stays visible unless JavaScript adds .motion-ready,
-   so the site remains fully usable if animations fail.
 ========================================= */
 .reveal { transition: opacity .8s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms), transform .8s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms); }
 .motion-ready .reveal:not(.is-visible) { opacity: 0; transform: translateY(26px); }
@@ -16,7 +25,6 @@
 .reveal-clip img { clip-path: inset(0); }
 .motion-ready .reveal-clip:not(.is-visible) img { clip-path: inset(0 0 100% 0); transform: translate3d(0, calc(var(--parallax-y, 0px) + 26px), 0) scale(1.14); }
 
-/* Page entrance */
 .motion-ready main { animation: page-enter .75s cubic-bezier(.2, .7, .2, 1) both; }
 .motion-ready .page-hero .page-hero-content > * { animation: hero-fade-up .9s cubic-bezier(.2, .7, .2, 1) both; }
 .motion-ready .page-hero .page-hero-content > *:nth-child(1) { animation-delay: .05s; }

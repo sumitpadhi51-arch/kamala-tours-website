@@ -1,10 +1,28 @@
+/* responsive.css
+   Screen-size adjustments for the shared styles, widest first.
+
+   Contents
+     01. UP TO 1400PX
+     02. UP TO 1180PX
+     03. UP TO 980PX
+     04. UP TO 900PX
+     05. UP TO 760PX
+     06. UP TO 650PX
+     07. UP TO 380PX
+     08. 1600PX AND WIDER
+     09. PHOTO MOVEMENT OFF ON PHONES
+*/
+
 /* =========================================
-   RESPONSIVE LAYOUTS
+   01. UP TO 1400PX
 ========================================= */
 @media (max-width: 1400px) {
   .hero-bottom { padding-right: 36px; }
 }
 
+/* =========================================
+   02. UP TO 1180PX
+========================================= */
 @media (max-width: 1180px) {
   :root { --container: 100%; }
   .container { width: calc(100% - 56px); }
@@ -19,6 +37,9 @@
   .hero-title { font-size: clamp(4rem, 10.5vw, 8.6rem); }
 }
 
+/* =========================================
+   03. UP TO 980PX
+========================================= */
 @media (max-width: 980px) {
   .hero-content { display: flex; flex-direction: column; justify-content: center; }
   .hero-title { align-self: flex-start; margin-bottom: clamp(18px, 3.2vh, 32px); }
@@ -31,6 +52,9 @@
   .testimonial-empty-visual { min-height: 280px; }
 }
 
+/* =========================================
+   04. UP TO 900PX
+========================================= */
 @media (max-width: 900px) {
   .container { width: calc(100% - 44px); }
   
@@ -74,6 +98,9 @@
   .special-tour-copy, .coverage-copy, .services-editorial-copy { padding-inline: 38px; }
 }
 
+/* =========================================
+   05. UP TO 760PX
+========================================= */
 @media (max-width: 760px) {
   .about-story-grid { grid-template-columns: 1fr; gap: 46px; }
   .about-story { max-width: 620px; }
@@ -95,6 +122,9 @@
   .closing-actions { justify-content: flex-start; margin-top: 28px; }
 }
 
+/* =========================================
+   06. UP TO 650PX
+========================================= */
 @media (max-width: 650px) {
   .container { width: calc(100% - 36px); }
   .section-pad { padding-block: 56px; }
@@ -200,6 +230,9 @@
   .package-price { max-width: 100%; }
 }
 
+/* =========================================
+   07. UP TO 380PX
+========================================= */
 @media (max-width: 380px) {
   .container { width: calc(100% - 32px); }
   
@@ -219,11 +252,17 @@
   
 }
 
+/* =========================================
+   08. 1600PX AND WIDER
+========================================= */
 @media (min-width: 1600px) {
   .hero-title { font-size: clamp(7rem, 10vw, 13rem); }
   .hero-content { padding-top: 48px; }
 }
 
+/* =========================================
+   09. PHOTO MOVEMENT OFF ON PHONES
+========================================= */
 @media (max-width: 699px) {
   [data-parallax] { --parallax-y: 0px !important; }
   .reveal-clip img, [data-parallax] img { transform: scale(1.03); }

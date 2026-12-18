@@ -1,5 +1,14 @@
-/* Shared header, footer and floating actions. Loaded by every page.
-   A page without a dark hero sets data-header="solid" on <body>. */
+/* chrome.css
+   Shared header, footer and floating buttons. Loaded by every page.
+   A page without a dark hero sets data-header="solid" on <body>.
+
+   Contents
+     01. HEADER
+     02. DARK TEXT ON THE LIGHT HEADER
+     03. FOOTER
+     04. FLOATING BUTTONS
+     05. SCREEN SIZES AND REDUCED MOTION
+*/
 :root {
   --brand-navy: #102050;
   --brand-blue: #0068e0;
@@ -7,7 +16,9 @@
   --header-h: 112px;
 }
 
-/* ---------- Header ---------- */
+/* =========================================
+   01. HEADER
+========================================= */
 .site-header { position: fixed; z-index: 101; inset: 0 0 auto; transition: transform .3s ease, background .3s ease, box-shadow .3s ease, visibility 0s; }
 .site-header.is-solid, .site-header.is-menu-open, body[data-header="solid"] .site-header { background: rgba(248, 251, 254, .96); box-shadow: 0 8px 28px rgba(16, 32, 80, .1); backdrop-filter: blur(16px) saturate(135%); -webkit-backdrop-filter: blur(16px) saturate(135%); }
 .site-header.is-hidden { visibility: hidden; transform: translateY(calc(-100% - 40px)); transition: transform .3s ease, background .3s ease, box-shadow .3s ease, visibility 0s .3s; }
@@ -41,7 +52,9 @@ body[data-header="solid"] main { padding-top: var(--header-h); }
 .nav-social a:hover { border-color: var(--brand-sky); color: var(--brand-sky); background: rgba(0, 160, 248, .14); }
 .menu-toggle { display: none; }
 
-/* Dark text once the bar is light. */
+/* =========================================
+   02. DARK TEXT ON THE LIGHT HEADER
+========================================= */
 .is-solid .primary-navigation > a:not(.button), .is-solid .dropdown-toggle, body[data-header="solid"] .primary-navigation > a:not(.button), body[data-header="solid"] .dropdown-toggle { color: var(--brand-navy); }
 .is-solid .primary-navigation > a.is-current, .is-solid .nav-dropdown.is-current .dropdown-toggle, body[data-header="solid"] .primary-navigation > a.is-current, body[data-header="solid"] .nav-dropdown.is-current .dropdown-toggle { color: var(--brand-blue); }
 .is-solid .nav-social a, body[data-header="solid"] .nav-social a { border-color: rgba(16, 32, 80, .3); color: var(--brand-navy); }
@@ -49,7 +62,9 @@ body[data-header="solid"] main { padding-top: var(--header-h); }
 .site-header :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .site-header.is-solid :focus-visible, .site-header.is-menu-open :focus-visible, .dropdown-menu a:focus-visible, body[data-header="solid"] .site-header :focus-visible { outline-color: var(--brand-blue); }
 
-/* ---------- Footer ---------- */
+/* =========================================
+   03. FOOTER
+========================================= */
 .site-footer { color: #e5edf4; background: radial-gradient(ellipse at 12% 0%, rgba(36, 93, 136, .34), transparent 45%), #071728; }
 .footer-main { display: grid; grid-template-columns: 1.35fr .7fr .9fr 1.3fr; gap: clamp(28px, 5vw, 70px); padding-block: 72px 54px; }
 .footer-logo { display: block; width: 158px; margin-bottom: 18px; }
@@ -66,7 +81,9 @@ body[data-header="solid"] main { padding-top: var(--header-h); }
 .footer-credit a { color: #7fd0ff; text-decoration: underline; text-decoration-color: #ffffff30; text-underline-offset: 3px; }
 .footer-credit a:hover { color: #fff; }
 
-/* ---------- Floating actions ---------- */
+/* =========================================
+   04. FLOATING BUTTONS
+========================================= */
 .floating-whatsapp { position: fixed; z-index: 160; right: 22px; bottom: 22px; display: grid; width: 60px; height: 60px; place-items: center; padding: 0; border: 1px solid rgba(255, 255, 255, .5); border-radius: 50%; color: #fff; background: #128c59; box-shadow: 0 10px 30px rgba(6, 24, 45, .28); cursor: pointer; transition: transform .25s ease, background .25s ease; }
 .floating-whatsapp:hover { background: #0c7147; transform: translateY(-3px); }
 .floating-whatsapp svg { width: 27px; height: 27px; fill: currentColor; }
@@ -75,7 +92,9 @@ body[data-header="solid"] main { padding-top: var(--header-h); }
 .back-to-top:hover { background: #6bcaff; }
 .back-to-top svg { width: 23px; height: 23px; fill: currentColor; }
 
-/* ---------- Responsive ---------- */
+/* =========================================
+   05. SCREEN SIZES AND REDUCED MOTION
+========================================= */
 @media (max-width: 1180px) {
   .footer-main { grid-template-columns: 1.1fr .7fr .9fr 1.3fr; gap: 28px; }
 }
