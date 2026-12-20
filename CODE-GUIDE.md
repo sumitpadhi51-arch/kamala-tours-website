@@ -104,7 +104,7 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 | Holiday cards (Home) | `js/home-sections.js`, the `experiences` list. Their photos come from `packageCategories` and `ecoRetreatTours` in `js/destinations.js`. |
 | Packages | `js/destinations.js` (`featuredPackages` for Home, `odishaPackages` for Holidays). |
 | Eco Retreats | `js/destinations.js` (`ecoRetreatTours`). |
-| About page figures | `js/about-data.js`. The first three are demo numbers: replace them before setting `isDemo` to `false` (which only removes the "Demo data" tag). |
+| About page figures | `js/about-data.js`. Experience is counted from 2009. Add only real numbers. |
 | Team photo | Put the photo in `assets/images/` (8:3, about 1600x600), then change the image in the Meet us section of `about.html`. |
 | Odisha places (About gallery) | `odishaTourDestinations` in `js/destinations.js`. |
 | Services | `js/destinations.js` (`services`). The service names also appear in the Header dropdown and Footer of all 7 HTML files. |
