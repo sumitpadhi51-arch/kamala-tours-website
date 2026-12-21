@@ -1,158 +1,209 @@
 /* about.css
-   Styles for about.html only.
+   Styles for about.html only (the page body has data-page="about").
 
    Contents
-     01. PAGE BANNER
-     02. WHO WE ARE
-     03. HOW IT WORKS
-     04. MEET US (OFFICE MAP)
-     05. MOTION AND DECORATION
-     06. SCREEN SIZES AND REDUCED MOTION
-     07. SECTION SPACING
+     01. SHARED LAYOUT AND HEADINGS
+     02. HEADER AND FOOTER LOGO
+     03. PAGE BANNER AND MOVING STRIP
+     04. WHO WE ARE AND FIGURES
+     05. HOW IT WORKS
+     06. MEET US (OFFICE MAP)
+     07. CLOSING BANNER
+     08. SCROLL REVEALS
+     09. HOVER AND FOCUS (mouse screens only)
+     10. SCREEN SIZES
+     11. TOUCH AND REDUCED MOTION
 */
 
 /* =========================================
-   01. PAGE BANNER
+   01. SHARED LAYOUT AND HEADINGS
+   Every section uses .container, so all content shares the same left and right edges.
 ========================================= */
-.about-hero { min-height: clamp(580px, 74svh, 640px); max-height: none; align-items: center; background: radial-gradient(ellipse 46% 30% at 22% 88%, rgba(255,255,255,.12), transparent 70%), radial-gradient(ellipse 40% 26% at 74% 14%, rgba(255,255,255,.14), transparent 70%), radial-gradient(ellipse 30% 22% at 96% 72%, rgba(255,255,255,.1), transparent 70%), linear-gradient(125deg, var(--navy-deep) 0%, var(--navy) 48%, #0057bd 100%); }
-.about-hero .page-hero-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); align-items: center; gap: clamp(32px, 6vw, 88px); padding-block: calc(var(--header-h) + 24px) 56px; }
-.about-hero h1 { margin-bottom: 18px; font-size: clamp(2.4rem, 4.3vw, 4.2rem); }
-.about-hero .breadcrumb { margin-bottom: 26px; }
-.about-hero-photo { margin: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.3); border-radius: 28px; aspect-ratio: 4 / 3.1; box-shadow: 0 30px 70px rgba(2, 10, 34, .45); }
-.about-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
-.about-flight { position: absolute; z-index: 1; top: calc(var(--header-h) - 8px); left: 22%; width: 28%; height: 90px; overflow: visible; pointer-events: none; }
-.about-flight path#flight-path { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1 9; }
-.about-flight #flight-plane { fill: #9bd8ff; }
-
-/* =========================================
-   02. WHO WE ARE
-========================================= */
-.about-who-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 7vw, 96px); }
-.about-circles { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1; margin-inline: auto; }
-.about-circles figure { position: absolute; margin: 0; overflow: hidden; border: 6px solid var(--paper); border-radius: 50%; aspect-ratio: 1; box-shadow: 0 0 0 1.5px var(--blue), 0 20px 44px rgba(16, 32, 80, .14); }
-.about-circles img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
-.about-circles figure:hover img { transform: scale(1.06); }
-.about-circle-large { top: 0; left: 0; width: 68%; }
-.about-circle-top { top: 16%; right: 1%; width: 28%; }
-.about-circle-low { right: 12%; bottom: 2%; width: 40%; }
-.about-who h2 { margin-bottom: 20px; font-size: clamp(2rem, 3.1vw, 2.9rem); }
+.section-pad, .about-steps-section { padding-block: clamp(48px, 5vw, 72px); }
+.about-who h2, .about-head h2, .about-offices-section h2, body[data-page="about"] .closing-cta h2 { margin: 0; font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.1; }
+.about-who .eyebrow, .about-head .eyebrow, body[data-page="about"] .closing-cta .eyebrow { margin-bottom: 16px; }
+.about-head { margin-bottom: clamp(28px, 3vw, 40px); }
+.about-who h2 { margin-bottom: 20px; }
 .about-who > p:not(.eyebrow) { color: var(--muted); }
 .about-who > p a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
-.about-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 26px 0 28px; padding: 0; list-style: none; }
-.about-cards li:first-child { grid-column: 1 / -1; }
-.about-cards li { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
-.about-cards svg { width: 34px; height: 34px; margin-bottom: 12px; fill: none; stroke: var(--blue); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.about-cards h3 { margin-bottom: 6px; font-size: 1rem; }
-.about-cards p { margin: 0; color: var(--muted); font-size: .86rem; }
-.about-figures { margin-top: clamp(48px, 6vw, 80px); padding-top: 34px; border-top: 1px solid var(--line); text-align: center; }
-.about-stats .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.about-demo-tag { display: inline-block; margin: 0 0 18px; padding: 4px 12px; border: 1px dashed var(--blue); border-radius: 999px; color: var(--navy); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.about-demo-tag[hidden] { display: none; }
-.about-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
-.about-stats li { display: grid; gap: 4px; }
-.about-stats strong { color: var(--navy); font: 800 clamp(2rem, 4vw, 3.2rem)/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
-.about-stats li > span { color: var(--muted); font-size: .88rem; }
+.about-who > p + p { margin-bottom: 0; }
 
 /* =========================================
-   03. HOW IT WORKS
+   02. HEADER AND FOOTER LOGO
+   A soft white plate keeps the company name readable on dark blue.
+   The logo itself is not cropped, stretched or recoloured, and the header keeps its height.
 ========================================= */
-.about-steps-section { background: var(--cream); }
-.about-steps-section h2 { max-width: 18ch; margin: 0 auto clamp(36px, 5vw, 60px); text-align: center; }
-.about-steps-section .eyebrow { display: flex; justify-content: center; }
-.about-steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
-.about-steps::before { position: absolute; top: 27px; right: 16.66%; left: 16.66%; height: 1px; background: var(--blue); content: ""; opacity: .4; }
-.about-steps li { position: relative; text-align: center; }
-.about-step-number { display: grid; width: 56px; height: 56px; margin: 0 auto 18px; place-items: center; border-radius: 50%; color: #fff; background: var(--navy); box-shadow: 0 0 0 8px var(--cream); font-weight: 700; }
-.about-steps h3 { margin-bottom: 8px; font-size: 1.2rem; }
-.about-steps p { max-width: 30ch; margin: 0 auto; color: var(--muted); }
-
+body[data-page="about"] .site-header:not(.is-solid):not(.is-menu-open) .brand { box-sizing: border-box; height: 104px; padding: 6px 10px; border-radius: 14px; background: rgba(255, 255, 255, .94); }
+body[data-page="about"] .site-header:not(.is-solid):not(.is-menu-open) .brand img { height: 100%; filter: none; }
+body[data-page="about"] .site-header:not(.is-solid) .nav-cta { background: var(--blue); }
+body[data-page="about"] .site-header:not(.is-solid) .nav-cta:hover { background: #0057bd; }
+body[data-page="about"] .footer-logo { box-sizing: border-box; padding: 6px 10px; border-radius: 14px; background: rgba(255, 255, 255, .94); }
+body[data-page="about"] .footer-logo img { height: 88px; filter: none; }
 
 /* =========================================
-   04. MEET US
+   03. PAGE BANNER AND MOVING STRIP
 ========================================= */
-.about-offices-section { color: #fff; background: var(--navy); }
-.about-offices-section h2 { color: #fff; font-size: clamp(2rem, 3.4vw, 3.25rem); }
-.about-offices-section .eyebrow { color: #9bd8ff; }
-.about-map { margin: 30px 0 18px; overflow: hidden; border-radius: 22px; aspect-ratio: 8 / 3; background: #0b1636; }
-.about-map iframe { display: block; width: 100%; height: 100%; border: 0; }
-.about-offices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
-.office-tile { padding: 26px; border: 1px solid rgba(255,255,255,.18); border-radius: 18px; background: rgba(255,255,255,.05); }
-.office-tile h3 { margin-bottom: 8px; color: #fff; }
-.office-tile address { margin-bottom: 14px; color: #c9d5ea; font-style: normal; }
-.office-tile a { display: inline-block; padding: 6px 0; color: #9bd8ff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-.office-tile { cursor: pointer; transition: border-color .3s ease, background .3s ease; }
-.office-tile h3 { display: flex; align-items: center; gap: 8px; }
-.office-tile h3 svg { flex: none; width: 22px; height: 22px; fill: none; stroke: #9bd8ff; stroke-width: 1.8; stroke-linejoin: round; }
-.office-tile.is-selected { border-color: #9bd8ff; background: rgba(255,255,255,.11); }
-.office-tile.is-selected h3 svg { fill: #e82020; stroke: #fff; }
-.office-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
-.office-show { min-height: 44px; padding: 0 18px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; color: #fff; background: transparent; font: 700 .8rem var(--font-body); cursor: pointer; }
-.office-show:hover, .office-show[aria-pressed="true"] { color: var(--navy); background: #fff; }
-.office-show:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.about-offices-section a:focus-visible { outline-color: #fff; }
-
-
-/* =========================================
-   05. MOTION AND DECORATION
-========================================= */
-/* Banner: drifting clouds, photo, floating labels and heading */
-.about-hero { isolation: isolate; }
+.about-hero { min-height: clamp(580px, 74svh, 640px); max-height: none; align-items: center; isolation: isolate; background: radial-gradient(ellipse 46% 30% at 22% 88%, rgba(255,255,255,.12), transparent 70%), radial-gradient(ellipse 40% 26% at 74% 14%, rgba(255,255,255,.14), transparent 70%), radial-gradient(ellipse 30% 22% at 96% 72%, rgba(255,255,255,.1), transparent 70%), linear-gradient(125deg, var(--navy-deep) 0%, var(--navy) 48%, #0057bd 100%); }
 .about-hero::before, .about-hero::after { position: absolute; z-index: -1; width: 46vw; height: 190px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.16), transparent); content: ""; pointer-events: none; }
 .about-hero::before { top: 18%; left: -8%; }
 .about-hero::after { right: -10%; bottom: 4%; }
+.about-hero .page-hero-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); align-items: center; gap: clamp(32px, 6vw, 88px); padding-block: calc(var(--header-h) + 24px) 44px; }
+.about-hero h1 { margin-bottom: 18px; font-size: clamp(2.4rem, 4.3vw, 4.2rem); }
+.about-hero .page-hero-content > div > p:not(.eyebrow) { margin-bottom: 0; }
+.about-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .about-hero-visual { position: relative; min-width: 0; }
+.about-hero-photo { margin: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.3); border-radius: 28px; aspect-ratio: 4 / 3.1; box-shadow: 0 30px 70px rgba(2, 10, 34, .45); }
+.about-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
 .about-chip { position: absolute; padding: 12px 18px; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; color: var(--navy); background: rgba(255,255,255,.94); box-shadow: 0 14px 34px rgba(2,10,34,.32); font-size: .8rem; font-weight: 700; white-space: nowrap; }
 .about-chip-one { top: 22px; left: -26px; }
 .about-chip-two { right: -14px; bottom: 26px; }
+.about-flight { position: absolute; z-index: 1; top: calc(var(--header-h) - 8px); left: 22%; width: 28%; height: 90px; overflow: visible; pointer-events: none; }
+.about-flight path#flight-path { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1 9; }
+.about-flight #flight-plane { fill: #9bd8ff; }
 .about-ticker { overflow: hidden; padding: 18px 0; color: #fff; background: var(--navy-deep); }
 .about-ticker-row { display: flex; width: max-content; }
-.about-ticker-row span { display: flex; align-items: center; gap: 28px; padding-right: 28px; font: 500 1.25rem var(--font-serif); white-space: nowrap; }
+.about-ticker-row span { display: flex; align-items: center; gap: 28px; padding-right: 28px; font: 500 1.25rem var(--font-serif); white-space: nowrap; transition: color .3s ease; }
 .about-ticker-row span::after { width: 7px; height: 7px; border-radius: 50%; background: var(--blue-bright); content: ""; }
 
-/* Who we are: soft colour behind, turning ring, raised cards, navy figure band */
+/* =========================================
+   04. WHO WE ARE AND FIGURES
+========================================= */
 #who-we-are { position: relative; overflow: hidden; background: radial-gradient(circle at 0% 20%, rgba(0,160,248,.1), transparent 34%), radial-gradient(circle at 100% 90%, rgba(0,104,224,.08), transparent 32%); }
+.about-who-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 6vw, 80px); }
+.about-circles { position: relative; width: 100%; aspect-ratio: 1; }
 .about-circles::before { position: absolute; top: -4%; left: -4%; width: 76%; aspect-ratio: 1; border: 2px dashed rgba(0,104,224,.35); border-radius: 50%; content: ""; }
-.about-cards li { transition: translate .3s ease, box-shadow .3s ease, border-color .3s ease; }
-.about-cards li:hover { translate: 0 -6px; border-color: var(--blue); box-shadow: 0 20px 40px rgba(16,32,80,.12); }
-.about-cards svg { transition: rotate .5s ease; }
-.about-cards li:hover svg { rotate: 18deg; }
-.about-figures { padding: 34px 24px 40px; border: 0; border-radius: 26px; color: #fff; background: linear-gradient(125deg, var(--navy-deep), var(--navy) 55%, #0057bd); box-shadow: 0 30px 60px rgba(16,32,80,.22); }
-.about-figures .about-demo-tag { border-color: #9bd8ff; color: #fff; }
-.about-figures .about-stats strong { color: #fff; }
-.about-figures .about-stats li > span { color: #c9d9f2; }
+.about-circles figure { position: absolute; margin: 0; overflow: hidden; border: 6px solid var(--paper); border-radius: 50%; aspect-ratio: 1; box-shadow: 0 0 0 1.5px var(--blue), 0 20px 44px rgba(16, 32, 80, .14); }
+.about-circles img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.about-circle-large { top: 0; left: 0; width: 70%; }
+.about-circle-top { top: 16%; right: 1%; width: 30%; }
+.about-circle-low { right: 12%; bottom: 2%; width: 42%; }
+
+.about-cards { display: grid; gap: 12px; margin: 24px 0; padding: 0; list-style: none; }
+.about-card { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; column-gap: 16px; height: 100%; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: #fff; transition: translate .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.about-card svg { width: 34px; height: 34px; fill: none; stroke: var(--blue); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: scale .3s ease; }
+.about-card h3 { margin: 0 0 4px; font-size: 1rem; }
+.about-card p { margin: 0; color: var(--muted); font-size: .88rem; }
+
+.about-figures { margin-top: clamp(32px, 4vw, 48px); padding: 34px 24px 40px; border-radius: 24px; color: #fff; text-align: center; background: linear-gradient(125deg, var(--navy-deep), var(--navy) 55%, #0057bd); box-shadow: 0 30px 60px rgba(16,32,80,.22); }
+.about-demo-tag { display: inline-block; margin: 0 0 18px; padding: 4px 12px; border: 1px dashed #9bd8ff; border-radius: 999px; color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.about-demo-tag[hidden] { display: none; }
+.about-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.about-stats li { display: grid; justify-items: center; gap: 4px; }
 .about-stats li + li { border-left: 1px solid rgba(255,255,255,.16); }
+.about-stats strong { display: block; color: #fff; font: 800 clamp(2rem, 4vw, 3.2rem)/1.1 var(--font-display); font-variant-numeric: tabular-nums; transition: scale .3s ease; }
+.about-stats strong [data-count] { display: inline-block; text-align: center; }
+.about-stats li > span { color: #c9d9f2; font-size: .88rem; transition: color .3s ease; }
+.about-stats .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Steps: the line draws itself and the numbers pop in */
-.about-steps::before { transform-origin: left; transition: transform 1.3s ease .2s; }
-.about-step-number { transition: scale .5s cubic-bezier(.2,1.6,.4,1), background .3s ease; }
-.about-steps li:hover .about-step-number { scale: 1.12; background: var(--blue); }
-.motion-ready .about-steps:not(.is-visible)::before { transform: scaleX(0); }
-.motion-ready .about-steps li:not(.is-visible) .about-step-number { scale: .4; }
+/* =========================================
+   05. HOW IT WORKS
+   The line between circles is drawn by each step (the last step has none), so it stops at circle 3.
+========================================= */
+.about-steps-section { background: var(--cream); }
+.about-steps-head { text-align: center; }
+.about-steps-head .eyebrow { justify-content: center; }
+.about-steps-head .eyebrow::after { width: 26px; height: 1px; flex: 0 0 auto; background: currentColor; content: ""; opacity: .55; }
+.about-steps-head h2 { max-width: 20ch; margin-inline: auto; text-wrap: balance; }
+.about-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 32px; margin: 0; padding: 0; list-style: none; }
+.about-steps li { position: relative; text-align: center; }
+.about-steps li:not(:last-child)::after { position: absolute; top: 27px; left: calc(50% + 36px); width: calc(100% - 40px); height: 2px; background: var(--blue); content: ""; opacity: .45; transform-origin: left; transition: transform .35s ease var(--line-delay, 0ms); }
+.about-steps li:nth-child(1) { --line-delay: 350ms; }
+.about-steps li:nth-child(2) { --line-delay: 750ms; }
+.about-step-number { display: grid; width: 56px; height: 56px; margin: 0 auto 18px; place-items: center; border-radius: 50%; color: #fff; background: var(--navy); font-weight: 700; transition: scale .3s ease, background .3s ease; }
+.about-steps h3 { margin-bottom: 8px; font-size: 1.2rem; transition: color .3s ease; }
+.about-steps p { max-width: 34ch; margin: 0 auto; color: var(--muted); text-wrap: balance; }
 
-/* Odisha and office cards lift */
-.office-tile { position: relative; overflow: hidden; }
-.office-tile::after { position: absolute; top: 0; right: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--blue-bright), var(--blue)); content: ""; scale: 0 1; transform-origin: left; transition: scale .4s ease; }
-.office-tile:hover::after, .office-tile:focus-within::after { scale: 1 1; }
+/* =========================================
+   06. MEET US (OFFICE MAP)
+========================================= */
+.about-offices-section { background: var(--paper); }
+.about-offices-section h2 { color: var(--navy); }
+.about-offices-section .eyebrow { color: var(--blue); }
+.about-map { position: relative; isolation: isolate; margin-bottom: 20px; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; aspect-ratio: 8 / 3; background: #e8eef5; }
+.about-map #office-map { width: 100%; height: 100%; font-family: var(--font-body); }
+.about-map-fallback { margin: 0; padding: 24px; color: var(--muted); }
+.about-map-all { position: absolute; z-index: 800; top: 14px; left: 14px; min-height: 44px; padding: 0 18px; border: 1px solid var(--navy); border-radius: 999px; color: var(--navy); background: #fff; box-shadow: 0 8px 20px rgba(16, 32, 80, .16); font: 700 .8rem var(--font-body); cursor: pointer; transition: color .3s ease, background .3s ease; }
+.about-map-all[aria-pressed="true"] { color: #fff; background: var(--navy); }
+.about-map-all:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.office-pin svg { display: block; width: 100%; height: 100%; transform-origin: 50% 96%; transition: scale .3s ease; fill: var(--blue); stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 6px 8px rgba(16, 32, 80, .35)); }
+.office-pin svg circle { fill: #fff; stroke: none; }
+.office-pin.is-selected svg { scale: 1.2; fill: var(--brand-red); }
+.office-pin:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; border-radius: 12px; }
+.leaflet-tooltip.office-label { padding: 6px 12px; border: 0; border-radius: 999px; color: var(--navy); background: #fff; box-shadow: 0 8px 20px rgba(16, 32, 80, .2); font: 700 .78rem var(--font-body); }
+.leaflet-tooltip-top.office-label::before { border-top-color: #fff; }
+.leaflet-tooltip-left.office-label::before { border-left-color: #fff; }
+.leaflet-tooltip-right.office-label::before { border-right-color: #fff; }
+.about-map .leaflet-tile-pane { filter: saturate(.85) contrast(.97); }
+.about-map .leaflet-control-zoom a { width: 36px; height: 36px; color: var(--navy); line-height: 36px; }
+.about-map .leaflet-container { background: #e8eef5; }
+.about-offices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.office-slot { display: flex; }
+.office-tile { position: relative; display: flex; flex: 1; flex-direction: column; overflow: hidden; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: #fff; cursor: pointer; transition: translate .3s ease, border-color .3s ease, background .3s ease, box-shadow .3s ease; }
+.office-tile::after { position: absolute; top: 0; right: 0; left: 0; height: 3px; background: var(--blue); content: ""; scale: 0 1; transform-origin: left; transition: scale .3s ease; }
+.office-tile h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--navy); }
+.office-tile h3 svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linejoin: round; transition: translate .3s ease; }
+.office-tile address { margin: 0 0 20px; color: var(--muted); font-style: normal; }
+.office-tile.is-selected { border-color: var(--blue); background: #eaf3fe; }
+.office-tile.is-selected h3 svg { fill: var(--brand-red); stroke: var(--navy); }
+.office-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: auto; }
+.office-show { min-height: 44px; padding: 0 18px; border: 1px solid var(--navy); border-radius: 999px; color: var(--navy); background: transparent; font: 700 .8rem var(--font-body); cursor: pointer; transition: color .3s ease, background .3s ease; }
+.office-show[aria-pressed="true"] { color: #fff; background: var(--navy); }
+.office-actions a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--blue); font-size: .84rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.office-actions a span { transition: translate .3s ease; }
+.office-tile:focus-within { border-color: var(--blue); }
+.office-tile:focus-within::after { scale: 1 1; }
+.about-offices-section :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.about-offices-section .office-show:focus-visible { color: #fff; background: var(--navy); }
 
-/* Entrance effects (only when motion is allowed) */
-.motion-ready .about-hero .rise { display: inline-block; animation: about-rise .9s cubic-bezier(.2,.7,.2,1) both .15s; }
-.motion-ready .about-hero .rise ~ .rise { animation-delay: .35s; }
-.motion-ready .about-circles.is-visible figure { animation: about-pop .8s cubic-bezier(.2,1.3,.4,1) both, about-float 7s ease-in-out infinite 1s; }
-.motion-ready .about-circles.is-visible .about-circle-top { animation-delay: .15s, 2s; }
-.motion-ready .about-circles.is-visible .about-circle-low { animation-delay: .3s, 3.2s; }
+/* =========================================
+   07. CLOSING BANNER
+========================================= */
+body[data-page="about"] .closing-cta { padding-block: clamp(48px, 5vw, 72px); }
+body[data-page="about"] .closing-inner { align-items: center; }
 
+/* =========================================
+   08. SCROLL REVEALS
+   Reveals use the shared system in js/animations.js. Content stays visible if scripts fail:
+   hidden states only exist under .motion-ready. Each item plays once.
+========================================= */
+.reveal { transition: opacity .7s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms), transform .7s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms); }
+.motion-ready .reveal:not(.is-visible) { transform: translateY(24px); }
+.about-steps li.reveal { transition-duration: .5s, .5s; }
+/* Cards slide in from the right (they fade up on narrow screens). */
+.motion-ready .about-cards .reveal:not(.is-visible) { transform: translateX(24px); }
+/* The circles pop in one by one, so their box does not move. */
+.motion-ready .about-circles.reveal:not(.is-visible) { opacity: 1; transform: none; }
+.about-circles figure { transition: opacity .7s cubic-bezier(.2, .7, .2, 1) var(--pop-delay, 0ms), scale .7s cubic-bezier(.2, .7, .2, 1) var(--pop-delay, 0ms); }
+.about-circle-top { --pop-delay: 120ms; }
+.about-circle-low { --pop-delay: 240ms; }
+.motion-ready .about-circles:not(.is-visible) figure { opacity: 0; scale: .85; }
+/* Steps: the line between circles draws after the circle before it has appeared. */
+.motion-ready .about-steps li:not(.is-visible)::after { transform: scaleX(0); }
+
+/* Banner entrance: eyebrow, heading lines, paragraph, buttons, then photo and labels. */
+.motion-ready .about-hero .page-hero-content > * { animation: none; }
+.motion-ready .about-hero .about-seq { animation: about-up .7s cubic-bezier(.2, .7, .2, 1) both calc(.05s + var(--i) * .1s); }
+.rise { display: inline-block; }
+.motion-ready .about-hero-photo { animation: about-photo-in .8s cubic-bezier(.2, .7, .2, 1) both .25s; }
+.motion-ready .about-chip { animation: about-fade .6s ease both .9s; }
+@keyframes about-up { from { opacity: 0; translate: 0 24px; } }
+@keyframes about-photo-in { from { opacity: 0; scale: .96; } }
+@keyframes about-fade { from { opacity: 0; } }
+
+/* Gentle movement that never stops (only when motion is allowed). */
 @media (prefers-reduced-motion: no-preference) {
   .about-hero::before { animation: about-drift 16s ease-in-out infinite alternate; }
   .about-hero::after { animation: about-drift 20s ease-in-out infinite alternate-reverse; }
   .about-hero-photo img { animation: about-zoom 14s ease-in-out infinite alternate; }
-  .about-chip { animation: about-float 6s ease-in-out infinite; }
-  .about-chip-two { animation-delay: -3s; }
+  .motion-ready .about-chip { animation: about-fade .6s ease both .9s, about-float 6s ease-in-out 1.5s infinite; }
+  .motion-ready .about-chip-two { animation-delay: .9s, 4.5s; }
   .about-ticker-row { animation: about-scroll 60s linear infinite; }
   .about-ticker:hover .about-ticker-row { animation-play-state: paused; }
   .about-circles::before { animation: about-turn 40s linear infinite; }
+  .motion-ready .about-circles.is-visible figure { animation: about-float 7s ease-in-out 1s infinite; }
+  .motion-ready .about-circles.is-visible .about-circle-top { animation-delay: 2s; }
+  .motion-ready .about-circles.is-visible .about-circle-low { animation-delay: 3.2s; }
 }
-@keyframes about-rise { from { opacity: 0; translate: 0 34px; } }
-@keyframes about-pop { from { opacity: 0; scale: .7; } }
 @keyframes about-float { 50% { translate: 0 -10px; } }
 @keyframes about-drift { to { translate: 12vw 0; } }
 @keyframes about-zoom { to { scale: 1.09; } }
@@ -160,46 +211,83 @@
 @keyframes about-turn { to { rotate: 360deg; } }
 
 /* =========================================
-   06. SCREEN SIZES AND REDUCED MOTION
+   09. HOVER AND FOCUS (mouse screens only)
+   Keyboard focus gets the same effect as hover. Hover is never delayed by a reveal,
+   because reveals sit on the outer item and hover on the inner one.
+========================================= */
+@media (hover: hover) and (pointer: fine) {
+  body[data-page="about"] .button { transition: color .3s ease, background .3s ease, border-color .3s ease, transform .3s ease, box-shadow .3s ease; }
+  body[data-page="about"] .button:hover { transform: translateY(-3px); }
+  body[data-page="about"] .button:hover span[aria-hidden] { transform: translate(3px, -3px); }
+  .about-ticker-row span:hover { color: #9bd8ff; }
+  .about-circles figure:hover img { transform: scale(1.06); }
+  .about-card:hover { translate: 0 -4px; border-color: var(--blue); box-shadow: 0 16px 32px rgba(16, 32, 80, .12); }
+  .about-card:hover svg { scale: 1.1; }
+  .about-stats li:hover strong { scale: 1.05; }
+  .about-stats li:hover > span { color: #fff; }
+  .about-steps li:hover .about-step-number { scale: 1.1; background: var(--blue); }
+  .about-steps li:hover h3 { color: var(--blue); }
+  .office-tile:hover { translate: 0 -4px; box-shadow: 0 16px 32px rgba(16, 32, 80, .12); }
+  .office-tile:hover::after { scale: 1 1; }
+  .office-tile:hover h3 svg { translate: 0 -3px; }
+  .office-show:hover { color: #fff; background: var(--navy); }
+  .office-actions a:hover span { translate: 3px -3px; }
+}
+.office-tile:focus-within { translate: 0 -4px; box-shadow: 0 16px 32px rgba(16, 32, 80, .12); }
+.office-tile:focus-within h3 svg { translate: 0 -3px; }
+.office-actions a:focus-visible span { translate: 3px -3px; }
+.about-card:focus-within { border-color: var(--blue); }
+.about-steps li:focus-within .about-step-number { scale: 1.1; background: var(--blue); }
+
+/* =========================================
+   10. SCREEN SIZES
 ========================================= */
 @media (max-width: 980px) {
-  .about-who-grid, .about-hero .page-hero-content { grid-template-columns: minmax(0, 1fr); }
-  .about-hero-visual { width: 100%; max-width: 560px; }
-  .about-hero-photo { aspect-ratio: 16 / 10; }
-  .about-offices { grid-template-columns: minmax(0, 1fr); }
+  .about-hero .page-hero-content { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .about-hero-visual { width: 100%; max-width: none; }
+  .about-hero-photo { aspect-ratio: 16 / 9; }
+  .about-chip-one { top: 14px; left: 14px; }
+  .about-chip-two { right: 14px; bottom: 14px; }
+  .about-who-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .about-circles { max-width: 520px; margin-inline: auto; }
+  .about-offices { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+@media (max-width: 900px) {
+  body[data-page="about"] .site-header:not(.is-solid):not(.is-menu-open) .brand { height: 88px; }
+}
+@media (max-width: 760px) {
+  body[data-page="about"] .closing-actions { gap: 12px; margin-top: 24px; justify-content: flex-start; }
 }
 @media (max-width: 650px) {
-  .about-cards { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="about"] .site-header:not(.is-solid):not(.is-menu-open) .brand { height: 76px; }
+  .section-pad, .about-steps-section, body[data-page="about"] .closing-cta { padding-block: 44px; }
   .about-chip { padding: 8px 12px; font-size: .7rem; }
-  .about-chip-one { top: 10px; left: -6px; }
-  .about-chip-two { right: -6px; bottom: 10px; }
-  .about-stats li + li { border-left: 0; }
-  .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .about-map { aspect-ratio: 4 / 3; }
   .about-flight { left: 40%; width: 52%; }
+  .motion-ready .about-cards .reveal:not(.is-visible) { transform: translateY(24px); }
+  .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .about-stats li + li { border-left: 0; }
+  .about-map { aspect-ratio: 4 / 3; }
+  .about-map-all { top: 10px; left: 10px; }
   .about-steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .motion-ready .about-steps:not(.is-visible)::before { transform: scaleY(0); }
-  .about-steps::before { transform-origin: top; top: 28px; right: auto; bottom: 28px; left: 27px; width: 1px; height: auto; }
   .about-steps li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; text-align: left; }
+  .about-steps li:not(:last-child)::after { top: 56px; left: 27px; width: 2px; height: calc(100% - 28px); transform-origin: top; }
+  .motion-ready .about-steps li:not(.is-visible)::after { transform: scaleY(0); }
   .about-step-number { grid-row: span 2; margin: 0; }
-  .about-steps p { margin: 0; }
+  .about-steps p { max-width: none; margin: 0; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .about-circles img { transition: none; }
+@media (max-width: 420px) {
+  .about-hero-actions .button, body[data-page="about"] .closing-actions .button { width: 100%; }
+  body[data-page="about"] .closing-actions { flex-direction: column; }
 }
 
 /* =========================================
-   07. SECTION SPACING
-   One tighter rhythm between all About sections.
+   11. TOUCH AND REDUCED MOTION
 ========================================= */
-.about-hero + .about-ticker + .section-pad,
-.section-pad, .about-steps-section { padding-block: clamp(48px, 5vw, 72px); }
-.closing-cta { padding-block: clamp(48px, 5.5vw, 76px); }
-.about-hero .page-hero-content { padding-bottom: 44px; }
-.about-figures { margin-top: clamp(32px, 4vw, 48px); }
-.about-steps-section h2 { margin-bottom: clamp(28px, 3.6vw, 44px); }
-.about-map { margin-top: 24px; }
-@media (max-width: 650px) {
-  .section-pad, .about-steps-section { padding-block: 44px; }
-  .closing-cta { padding-block: 44px; }
+@media (hover: none) {
+  body[data-page="about"] .button:hover { transform: none; box-shadow: none; }
+  body[data-page="about"] .button:hover span[aria-hidden] { transform: none; }
+  body[data-page="about"] .button:active { scale: .98; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-circles img, .about-ticker-row span, .office-pin svg, .about-map-all { transition: none; }
 }
