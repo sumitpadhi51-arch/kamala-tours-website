@@ -1,5 +1,5 @@
-// main.js: builds the card lists and runs the homepage hero slideshow.
-// Used by index, holidays and services.
+// main.js: builds the Home package cards and the service cards, and runs the homepage hero slideshow.
+// Used by index and services. (The Holidays page has its own script, holidays.js.)
 
 (() => {
   const data = window.TRAVEL_DATA;
@@ -15,13 +15,6 @@
   const slugify = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   // ---- Card templates ----
-  // Place card used on holidays.html.
-  const renderTourCard = (tour, index) => `
-    <article class="tour-card reveal" style="${delayStyle((index % 3) * 90)}">
-      <div class="tour-card-media"><img class="tour-card-image" src="${escapeHtml(tour.image)}" alt="${escapeHtml(tour.name)}" loading="lazy" decoding="async" width="900" height="620"><span class="tour-region">Travel idea</span></div>
-      <div class="tour-card-body"><h3>${escapeHtml(tour.name)}</h3><p>${escapeHtml(tour.description)}</p><button class="text-link" type="button" data-inquiry="${escapeHtml(tour.inquiry)}">Ask for details <span aria-hidden="true">→</span></button></div>
-    </article>`;
-
   const tripHref = (name) => `contact.html?destination=${encodeURIComponent(name)}#inquiry`;
 
   // Package card; a click opens the contact form for that package.
@@ -61,11 +54,6 @@
   };
 
   populate("#home-packages", data.featuredPackages.map(renderPackageCard).join(""));
-  populate("#odisha-packages", data.odishaPackages.map(renderPackageCard).join(""));
-  populate("#odisha-tours", data.odishaTourDestinations.map(renderTourCard).join(""));
-  populate("#eco-retreat-tours", data.ecoRetreatTours.map(renderTourCard).join(""));
-  populate("#domestic-tours", data.domesticTours.map(renderTourCard).join(""));
-  populate("#international-tours", data.internationalTours.map(renderTourCard).join(""));
   populate("#home-services", data.services.map(renderServiceCard).join(""));
   populate("#all-services", data.services.map(renderServiceCard).join(""));
   if (location.hash.startsWith("#service-")) {
