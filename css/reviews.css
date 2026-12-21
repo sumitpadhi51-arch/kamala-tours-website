@@ -14,11 +14,14 @@
    01. HOME SECTION AND MOVING ROW
 ========================================= */
 .reviews-section { padding-block: clamp(56px, 6vw, 88px); background: var(--paper); }
+/* The row has 12px of padding for the hover lift; the section takes 12px off its bottom spacing so the cards sit level with the other sections. */
+.reviews-section { padding-bottom: calc(clamp(56px, 6vw, 88px) - 12px); }
 .reviews-section .section-heading { align-items: end; }
+body[data-page="home"] .reviews-section .section-heading { margin-bottom: calc(clamp(28px, 3vw, 40px) - 12px); }
 .reviews-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .reviews-empty { margin: 0; padding: 28px 24px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); background: #fff; text-align: center; }
 .reviews-empty[hidden] { display: none; }
-.reviews-marquee { overflow: hidden; padding: 12px 0 16px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.reviews-marquee { overflow: hidden; padding: 12px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
 .reviews-marquee[hidden] { display: none; }
 .reviews-track { display: flex; width: max-content; }
 .reviews-track .review-card { margin-right: 20px; }
@@ -30,17 +33,6 @@
   .reviews-marquee:not(.is-static):not(.is-swipe) .reviews-track.is-paused { animation-play-state: paused; }
 }
 @keyframes reviews-scroll { to { transform: translateX(-50%); } }
-.reviews-controls { display: flex; justify-content: flex-end; margin-top: 4px; }
-.reviews-controls[hidden] { display: none; }
-.reviews-pause { display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 1px solid var(--navy); border-radius: 50%; color: var(--navy); background: transparent; cursor: pointer; transition: color .3s ease, background .3s ease; }
-.reviews-pause svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.reviews-pause .icon-play { display: none; fill: currentColor; stroke-width: 1; }
-.reviews-pause[aria-pressed="true"] .icon-pause { display: none; }
-.reviews-pause[aria-pressed="true"] .icon-play { display: block; }
-.reviews-pause:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-@media (hover: hover) and (pointer: fine) {
-  .reviews-pause:hover { color: #fff; background: var(--navy); }
-}
 
 /* =========================================
    02. REVIEW CARD
@@ -117,7 +109,7 @@
   .review-write-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  /* Phones: the row keeps moving on its own (pause button, touch holds it); cards are narrower so the next one peeks in. */
+  /* Phones: the row keeps moving on its own (touch holds it); cards are narrower so the next one peeks in. */
   .reviews-marquee .review-card { flex-basis: 84vw; width: 84vw; margin-right: 12px; }
 }
 /* Swipe mode is only used when the visitor asks for reduced motion. */
@@ -126,12 +118,12 @@
 .reviews-marquee.is-swipe .reviews-track { padding-inline: var(--edge, 16px); }
 .reviews-marquee.is-swipe .review-card { scroll-snap-align: start; }
 @media (max-width: 650px) {
-  .reviews-section { padding-block: 48px; }
+  .reviews-section { padding-block: 48px 36px; }
   .reviews-grid { grid-template-columns: minmax(0, 1fr); }
   .review-card { padding: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .review-card, .reviews-pause, .star-rating label { transition: none; }
+  .review-card, .star-rating label { transition: none; }
   .reviews-marquee { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge, 16px); -webkit-mask-image: none; mask-image: none; }
   .reviews-marquee .reviews-track { padding-inline: var(--edge, 16px); }
   .reviews-marquee .review-card { scroll-snap-align: start; }
