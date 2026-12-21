@@ -27,6 +27,7 @@
   <script src="js/navigation.js" defer></script>
   <script src="js/inquiry.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/holiday-trips.js" defer></script>
   <script src="js/home-sections.js" defer></script>
   <script src="js/home-motion.js" defer></script>
   <script src="js/animations.js" defer></script>
@@ -113,53 +114,82 @@
 
     <!-- ==================================================
          SECTION 03: DISCOVER (#about-preview)
-         What it does: Two photos, company introduction, tagline and three facts
+         What it does: Story card, then a photo mosaic (Konark, Kashmir, Kerala, Dubai and a "Since 2009" tile).
+                       On wide screens the card overlaps the bottom of the mosaic; on phones it comes first.
          Styles: css/home-sections.css
-         Script: js/home-motion.js, js/animations.js
+         Script: js/home-motion.js (figures count up), js/animations.js (fade-up)
          ================================================== -->
     <section class="intro section-pad" id="about-preview" aria-labelledby="discover-title">
-      <div class="container discover-layout">
-        <div class="discover-gallery reveal-clip">
-          <figure class="discover-photo discover-photo-main media-frame"><img src="assets/images/places/konark.jpg" alt="The stone Sun Temple at Konark, Odisha, above green lawns under a blue sky" width="960" height="687" loading="lazy" decoding="async"></figure>
-          <figure class="discover-photo discover-photo-small media-frame"><img src="assets/images/places/puri-temple.jpg" alt="The Jagannath Temple in Puri, Odisha, with its flag flying" width="736" height="1104" loading="lazy" decoding="async"></figure>
-          <span class="discover-photo-note">Journeys shaped around you</span>
-        </div>
-        <div class="discover-copy reveal">
-          <p class="eyebrow">Discover Kamala Tours And Event</p>
-          <h2 id="discover-title">Thoughtful travel,<br><em>from first idea to return.</em></h2>
-          <p><strong>Kamala Tours And Event</strong> is a travel and tourism service provider helping travelers plan journeys across India and around the world.</p>
-          <p>Explore holiday packages and travel services, then share your plans with our team to start a tailored inquiry.</p>
-          <p class="discover-tagline">Domestic and International Tour Operator All Over World</p>
-          <ul class="discover-facts">
-            <li>India &amp; international trips</li>
-            <li>Flights, hotels &amp; visas</li>
-            <li>Offices in Bhubaneswar, Cuttack &amp; Kolkata</li>
+      <div class="discover-wrap">
+        <div class="discover-card reveal" style="--reveal-delay:480ms">
+          <div class="discover-copy">
+            <p class="eyebrow">Discover Kamala Tours And Event</p>
+            <h2 id="discover-title">Thoughtful travel,<br><em>from first idea to return.</em></h2>
+            <p>Since 2009, we&rsquo;ve planned journeys across Odisha, India and abroad, with flights, hotels and visas handled by one team.</p>
+            <div class="discover-actions">
+              <a class="button button-dark" href="holidays.html">Explore holidays <span aria-hidden="true">&nearr;</span></a>
+              <a class="button button-outline" href="about.html">About us</a>
+            </div>
+          </div>
+          <!-- Figures are written here so they show without JavaScript (js/home-motion.js counts them up).
+               "41 Tours" and "8 Eco Retreats" come from js/holiday-trips.js (49 trips, 8 of them Eco Retreats).
+               Update both numbers here if trips are added or removed. -->
+          <ul class="discover-figures" aria-label="Kamala Tours And Event at a glance">
+            <li><strong><span aria-hidden="true" data-count="41">41</span><span class="visually-hidden">41</span></strong><span>Tours</span></li>
+            <li><strong><span aria-hidden="true" data-count="8">8</span><span class="visually-hidden">8</span></strong><span>Eco Retreats</span></li>
+            <li><strong><span aria-hidden="true" data-count="3">3</span><span class="visually-hidden">3</span></strong><span>Offices</span><small>Bhubaneswar, Cuttack and Kolkata</small></li>
           </ul>
-          <a class="button button-dark" href="about.html">Discover more <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="discover-mosaic">
+          <a class="d-tile d-konark reveal" href="holidays.html#odisha" aria-label="Konark: see Odisha holidays" style="--reveal-delay:0ms">
+            <img src="assets/images/places/konark.jpg" alt="The stone Sun Temple at Konark, Odisha, above green lawns under a blue sky" width="960" height="687" loading="lazy" decoding="async">
+            <span class="d-label">Konark</span>
+          </a>
+          <a class="d-tile d-kashmir reveal" href="holidays.html#domestic" aria-label="Kashmir: see domestic holidays" style="--reveal-delay:80ms">
+            <img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=900&q=80" alt="A horse grazing in a green Kashmir meadow below snow-covered mountains" width="900" height="600" loading="lazy" decoding="async">
+            <span class="d-label">Kashmir</span>
+          </a>
+          <div class="d-tile d-since reveal" style="--reveal-delay:160ms">
+            <span class="d-since-small">Since</span>
+            <span class="d-since-year">2009</span>
+            <span class="d-since-line">Planning journeys from Odisha</span>
+          </div>
+          <a class="d-tile d-kerala reveal" href="holidays.html#domestic" aria-label="Kerala: see domestic holidays" style="--reveal-delay:240ms">
+            <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=80" alt="A thatched houseboat on a calm Kerala backwater lined with coconut palms" width="900" height="600" loading="lazy" decoding="async">
+            <span class="d-label">Kerala</span>
+          </a>
+          <a class="d-tile d-dubai reveal" href="holidays.html#international" aria-label="Dubai: see international holidays" style="--reveal-delay:320ms">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" alt="A tall tower rising above the Dubai skyline and its highways in warm evening light" width="900" height="600" loading="lazy" decoding="async">
+            <span class="d-label">Dubai</span>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- ==================================================
-         SECTION 04: DESTINATIONS (#destinations)
-         What it does: International / Domestic filter and photo mosaic; auto-slides on phones
+         SECTION 04: EXPLORE DESTINATIONS (#destinations)
+         What it does: Odisha / India / Abroad tabs. Desktop: a list of places controls one large photo with trip details.
+                       Phones: swipeable photo cards. Photos, days, routes and highlights come from js/holiday-trips.js.
          Styles: css/home-sections.css
-         Script: js/home-sections.js, js/home-motion.js, js/inquiry.js
+         Script: js/holiday-trips.js (data), js/home-sections.js (builds it; the list of places per tab is at the top of its
+                 "Explore destinations" block)
          ================================================== -->
     <section class="home-destinations section-pad" id="destinations" aria-labelledby="destinations-title">
       <div class="container">
-        <div class="section-heading reveal"><div><p class="eyebrow">Explore destinations</p><h2 id="destinations-title">Find your next <em>somewhere.</em></h2></div><p class="section-lede">From familiar coastlines to faraway city breaks, choose a place to start planning.</p></div>
-        <div class="destination-toolbar reveal">
-          <h3 id="destination-group-title">International destinations</h3>
-          <div class="destination-toolbar-end">
-            <div class="destination-filters" role="group" aria-label="Filter destinations">
-              <button type="button" class="destination-filter is-active" data-destination-filter="international" aria-pressed="true">International</button>
-              <button type="button" class="destination-filter" data-destination-filter="domestic" aria-pressed="false">Domestic</button>
+        <div class="section-heading reveal"><div><p class="eyebrow">Explore destinations</p><h2 id="destinations-title">Find your next <em>somewhere.</em></h2></div><p class="section-lede">Start with Odisha, travel across India or go further. Pick a place to see the trip.</p></div>
+        <div class="dest-explorer reveal" id="dest-explorer">
+          <div class="dest-tabs" role="tablist" aria-label="Choose where to travel"></div>
+          <div class="dest-panel" id="dest-panel" role="tabpanel">
+            <div class="dest-list-col">
+              <ul class="dest-list"></ul>
+              <a class="dest-all" href="holidays.html#odisha"></a>
             </div>
-            <span class="destination-count" id="destination-count" role="status">10 destinations</span>
+            <div class="dest-stage"><div class="dest-info"></div></div>
+            <div class="dest-cards"></div>
           </div>
         </div>
-        <div class="destination-mosaic" id="home-destination-groups" aria-live="polite"></div>
+        <!-- Shown only when JavaScript is off. -->
+        <p class="dest-fallback">Browse our trips: <a href="holidays.html#odisha">Odisha</a>, <a href="holidays.html#domestic">India</a> and <a href="holidays.html#international">Abroad</a>.</p>
       </div>
     </section>
 

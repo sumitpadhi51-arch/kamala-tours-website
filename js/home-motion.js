@@ -9,24 +9,30 @@
   const all = (selector) => [...document.querySelectorAll(selector)];
   const clamp = (value) => Math.max(0, Math.min(1, value));
 
-  // Discover heading: one reveal per line.
-  // ---- Discover heading ----
-  const heading = document.querySelector("#discover-title");
-  if (heading) {
-    heading.innerHTML = heading.innerHTML
-      .split(/<br\s*\/?>/i)
-      .map((line, i) => `<span class="line reveal" style="--reveal-delay:${i * 160}ms">${line.trim()}</span>`)
-      .join(" ");
-    heading.closest(".discover-copy")?.classList.remove("reveal");
+  // ---- Discover figures: count up once when they come into view ----
+  // The real numbers are in the HTML, so they still show without JavaScript or with reduced motion.
+  const figures = document.querySelector(".discover-figures");
+  if (figures && !reduce && "IntersectionObserver" in window) {
+    const numbers = all(".discover-figures [data-count]");
+    numbers.forEach((node) => { node.textContent = "0"; });
+    const count = (node) => {
+      const target = Number(node.dataset.count);
+      let start;
+      const step = (time) => {
+        start ??= time;
+        const t = Math.min(1, (time - start) / 1400);
+        node.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) window.requestAnimationFrame(step);
+      };
+      window.requestAnimationFrame(step);
+    };
+    const figureObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      figureObserver.disconnect();
+      numbers.forEach(count);
+    }, { threshold: 0.6 });
+    figureObserver.observe(figures);
   }
-
-  // Destination cards arrive one after another.
-  // ---- Destination cards ----
-  all(".destination-mosaic-group").forEach((group) => {
-    [...group.querySelectorAll(".destination-mosaic-card")].forEach((card, i) => {
-      card.style.setProperty("--reveal-delay", `${(i % 4) * 110}ms`);
-    });
-  });
 
   // Service icons draw themselves when the card appears.
   // ---- Service icons ----
