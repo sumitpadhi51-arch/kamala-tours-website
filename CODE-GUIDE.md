@@ -33,11 +33,10 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 
 | Section name | What it does | HTML id/class | CSS file | JS file |
 |---|---|---|---|---|
-| Page banner | Heading, Konark photo, flying plane | `.about-hero` | `about.css` | `about.js` |
-| Who we are | Circle photos, text, two cards, four figures | `#who-we-are` | `about.css` | `about.js`, `about-data.js` |
+| Page banner | Heading, Konark photo, plane that flies again and again | `.about-hero` | `about.css` | `about.js` |
+| Who we are | Circle photos, text, three cards (guidance, mission, vision), four figures | `#who-we-are` | `about.css` | `about.js`, `about-data.js` |
 | How it works | Three steps | `#how-it-works` | `about.css` | `animations.js` |
-| Explore Odisha | Expanding gallery on wide screens, swipe slider on small and touch screens; a card opens WhatsApp | `#explore-odisha` | `about.css` | `about.js`, `destinations.js`, `inquiry.js` |
-| Meet us | Team photo placeholder, three office cards | `#meet-us` | `about.css` | `about.js`, `config.js` |
+| Meet us | A map of the offices and three office cards; choosing an office (or "Show on map") points the map at it | `#meet-us`, `#office-map` | `about.css` | `about.js`, `config.js` |
 | Closing call to action | Invitation to inquire | `.closing-cta` | `style.css` | `inquiry.js` |
 
 ## Holidays (`holidays.html`)
@@ -116,8 +115,7 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 | Packages | `js/destinations.js` (`featuredPackages` for Home). The Holidays page uses `js/holiday-trips.js`. |
 | Eco Retreats | `js/holiday-trips.js` (Holidays page). The Home page no longer has an Eco Retreat section. |
 | About page figures | `js/about-data.js`. Experience is counted from 2009. Add only real numbers. |
-| Team photo | Put the photo in `assets/images/` (8:3, about 1600x600), then change the image in the Meet us section of `about.html`. |
-| Odisha places (About gallery) | `odishaTourDestinations` in `js/destinations.js`. |
+| Office map | `offices` in `js/config.js` (city, address and `mapQuery`, the search text the map uses to place the pin). The map in `about.html` starts on the first office, so keep that first `src` in step with it. |
 | Services | `js/destinations.js` (`services`). The service names also appear in the Header dropdown and Footer of all 7 HTML files. |
 | Hero images (Home) | `js/destinations.js` (`heroDestinations`). The first one is also preloaded at the top of `index.html` and set in `css/style.css` (Home hero). |
 | Banner images (other pages) | `css/style.css`, Inner page banners (`.page-hero-holidays` and so on). The About banner is in `css/about.css`. |
