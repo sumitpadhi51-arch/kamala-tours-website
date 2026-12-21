@@ -91,7 +91,7 @@
         if (!track.isConnected) marquee.append(track);
         const edge = document.querySelector("#testimonials .container")?.getBoundingClientRect().left || 0;
         marquee.style.setProperty("--edge", `${Math.round(edge)}px`);
-        const swipe = phone.matches || reduceMotion.matches;
+        const swipe = reduceMotion.matches;
         controls.hidden = swipe;
         markLongCards(track);
         if (swipe) { marquee.classList.add("is-swipe"); return; }

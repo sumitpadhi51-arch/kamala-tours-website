@@ -117,13 +117,14 @@
   .review-write-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  /* Phones: no automatic movement. Swipe, with the next card partly visible. */
-  .reviews-marquee { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; overscroll-behavior-x: contain; scroll-padding-inline: var(--edge, 16px); }
-  .reviews-marquee::-webkit-scrollbar { display: none; }
-  .reviews-marquee .reviews-track { padding-inline: var(--edge, 16px); }
-  .reviews-marquee .review-card { flex-basis: 84vw; width: 84vw; margin-right: 12px; scroll-snap-align: start; }
-  .reviews-marquee .reviews-track { scroll-snap-type: none; }
+  /* Phones: the row keeps moving on its own (pause button, touch holds it); cards are narrower so the next one peeks in. */
+  .reviews-marquee .review-card { flex-basis: 84vw; width: 84vw; margin-right: 12px; }
 }
+/* Swipe mode is only used when the visitor asks for reduced motion. */
+.reviews-marquee.is-swipe { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; overscroll-behavior-x: contain; scroll-padding-inline: var(--edge, 16px); }
+.reviews-marquee.is-swipe::-webkit-scrollbar { display: none; }
+.reviews-marquee.is-swipe .reviews-track { padding-inline: var(--edge, 16px); }
+.reviews-marquee.is-swipe .review-card { scroll-snap-align: start; }
 @media (max-width: 650px) {
   .reviews-section { padding-block: 48px; }
   .reviews-grid { grid-template-columns: minmax(0, 1fr); }
