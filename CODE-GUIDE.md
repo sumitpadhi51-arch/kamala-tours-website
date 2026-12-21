@@ -127,3 +127,4 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 | Fonts | The Google Fonts link at the top of every HTML file, and `--font-...` in `css/style.css` (Global styles). |
 | Slide speed (Holiday experiences cards) | `SLIDE_MS` in `js/home-sections.js` (4000 = 4 seconds). |
 | Slide speed (hero) | `ROTATION_MS` in `js/main.js`. |
+| Auto-advance speed (Explore destinations) | `AUTO_MS` in the "Gentle auto-advance" part of `js/home-sections.js` (5000 = 5 seconds). It pauses on hover, touch and focus, and is off with reduced motion. |

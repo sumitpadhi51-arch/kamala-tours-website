@@ -143,13 +143,16 @@
     let tabIndex = -1;
     let shownId = "";
     let request = 0;
+    let position = 0;
 
-    const showTrip = (position, instant = false) => {
-      const trip = tabs[tabIndex].trips[position];
+    const showTrip = (index, instant = false) => {
+      position = index;
+      const trip = tabs[tabIndex].trips[index];
       list.querySelectorAll(".dest-place").forEach((button, n) => {
-        button.classList.toggle("is-active", n === position);
-        button.setAttribute("aria-pressed", String(n === position));
+        button.classList.toggle("is-active", n === index);
+        button.setAttribute("aria-pressed", String(n === index));
       });
+      schedule();
       if (trip.id === shownId) return;
       shownId = trip.id;
       const mine = ++request;
@@ -224,6 +227,48 @@
     list.addEventListener("pointerover", (event) => { if (event.pointerType === "mouse") pick(event); });
     list.addEventListener("focusin", pick);
     list.addEventListener("click", pick);
+
+    // ---- Gentle auto-advance ----
+    // Moves to the next place (desktop and tablet) or the next card (phones) every AUTO_MS.
+    // It waits while the visitor points at, touches or focuses the section, while it is off screen,
+    // and never runs with reduced motion.
+    const AUTO_MS = 5000;
+    const cardsQuery = window.matchMedia("(max-width: 650px)");
+    let autoTimer;
+    let resumeTimer;
+    let paused = false;
+    let onScreen = false;
+    const advance = () => {
+      if (cardsQuery.matches) {
+        const first = cards.firstElementChild;
+        if (!first) return;
+        const end = cards.scrollWidth - cards.clientWidth;
+        const step = first.offsetWidth + 12;
+        cards.scrollTo({ left: cards.scrollLeft >= end - 4 ? 0 : cards.scrollLeft + step, behavior: "smooth" });
+      } else {
+        showTrip((position + 1) % tabs[tabIndex].trips.length);
+      }
+    };
+    function schedule() {
+      window.clearTimeout(autoTimer);
+      if (motionQuery.matches || paused || !onScreen || document.hidden) return;
+      autoTimer = window.setTimeout(() => { advance(); schedule(); }, AUTO_MS);
+    }
+    const hold = () => { paused = true; window.clearTimeout(resumeTimer); schedule(); };
+    const release = (delay = 0) => {
+      window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => { paused = false; schedule(); }, delay);
+    };
+    explorer.addEventListener("mouseenter", hold);
+    explorer.addEventListener("mouseleave", () => release(600));
+    explorer.addEventListener("focusin", hold);
+    explorer.addEventListener("focusout", () => release(600));
+    explorer.addEventListener("touchstart", hold, { passive: true });
+    explorer.addEventListener("touchend", () => release(7000), { passive: true });
+    document.addEventListener("visibilitychange", schedule);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; schedule(); }, { threshold: 0.35 }).observe(explorer);
+    }
 
     selectTab(0, true);
     explorer.classList.add("is-ready");
