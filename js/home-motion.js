@@ -1,4 +1,4 @@
-// home-motion.js: homepage scroll effects below the hero.
+// home-motion.js: homepage scroll effects below the hero (figures count-up, service delays, Why line, closing photo).
 // Used by index.html only. Loads after home-sections.js (which renders the cards)
 // and before animations.js (which watches .reveal items).
 
@@ -7,7 +7,6 @@
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const all = (selector) => [...document.querySelectorAll(selector)];
-  const clamp = (value) => Math.max(0, Math.min(1, value));
 
   // ---- Discover figures: count up once when they come into view ----
   // The real numbers are in the HTML, so they still show without JavaScript or with reduced motion.
@@ -34,41 +33,50 @@
     figureObserver.observe(figures);
   }
 
+  // ---- Service cards: fade up row by row, 80ms apart ----
+  const serviceGrid = document.querySelector("#home-services");
+  const placeServiceDelays = () => {
+    if (!serviceGrid) return;
+    const columns = getComputedStyle(serviceGrid).gridTemplateColumns.split(" ").length || 1;
+    [...serviceGrid.children].forEach((card, index) => card.style.setProperty("--reveal-delay", `${Math.floor(index / columns) * 80}ms`));
+  };
+  placeServiceDelays();
+
   // Service icons draw themselves when the card appears.
-  // ---- Service icons ----
   all("#home-services svg > *").forEach((shape) => shape.setAttribute("pathLength", "1"));
 
-  // ---- Scroll-linked effects: Why Kamala line and closing photo zoom ----
-  const values = document.querySelector(".why-values");
+  // ---- Why travel with us: numbers light up and the line draws as each point appears ----
   const points = all(".why-value");
+  // The line below a point is drawn once the next point has appeared.
+  const lightPoints = (limit) => points.forEach((point, index) => {
+    const lit = limit(point);
+    point.classList.toggle("is-lit", lit);
+    if (index > 0) points[index - 1].classList.toggle("is-line-on", lit);
+  });
   if (reduce) {
-    points.forEach((point) => point.classList.add("is-lit"));
-    values?.style.setProperty("--line", "1");
+    points.forEach((point) => point.classList.add("is-lit", "is-line-on"));
     return;
   }
   document.documentElement.classList.add("home-motion");
 
+  // ---- Closing banner: gentle photo parallax, desktop only ----
   const cta = document.querySelector(".home-final-cta");
+  const desktop = window.matchMedia("(min-width: 981px)");
   let ticking = false;
 
-  // Recalculates the effects for the current scroll position.
   const update = () => {
     ticking = false;
     const vh = window.innerHeight;
-    // -1 (entering from below) to 1 (leaving at the top).
-    const travel = (element) => {
-      const box = element.getBoundingClientRect();
-      return Math.max(-1, Math.min(1, (vh / 2 - (box.top + box.height / 2)) / vh));
-    };
-
-    if (values) {
-      const box = values.getBoundingClientRect();
-      const line = clamp((vh * 0.72 - box.top) / box.height);
-      values.style.setProperty("--line", line.toFixed(3));
-      points.forEach((point) => point.classList.toggle("is-lit", point.getBoundingClientRect().top < vh * 0.72));
+    lightPoints((point) => point.getBoundingClientRect().top < vh * 0.78);
+    if (cta) {
+      if (desktop.matches) {
+        const box = cta.getBoundingClientRect();
+        const travel = Math.max(-1, Math.min(1, (vh / 2 - (box.top + box.height / 2)) / vh));
+        cta.style.setProperty("--py", `${(travel * 36).toFixed(1)}px`);
+      } else {
+        cta.style.removeProperty("--py");
+      }
     }
-
-    if (cta) cta.style.setProperty("--zoom", (1 + clamp((travel(cta) + 0.6) / 1.2) * 0.14).toFixed(3));
   };
 
   const request = () => {
@@ -77,6 +85,6 @@
     window.requestAnimationFrame(update);
   };
   window.addEventListener("scroll", request, { passive: true });
-  window.addEventListener("resize", request, { passive: true });
+  window.addEventListener("resize", () => { placeServiceDelays(); request(); }, { passive: true });
   update();
 })();

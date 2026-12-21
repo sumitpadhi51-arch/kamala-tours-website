@@ -7,10 +7,11 @@
 //   02. CARD AND DETAILS MARKUP
 //   03. FILTER STATE (search, duration, style, Odisha place)
 //   04. RENDERING THE SECTIONS AND RESULTS
-//   05. HONEYMOON ROW
+//   05. HONEYMOON ROW AND ECO RETREAT TILES
 //   06. STICKY TRIP BAR
 //   07. TRIP DETAILS PANEL (dialog, links, Back button)
-//   08. START UP
+//   08. 3D TILT FOR PICTURE TILES
+//   09. START UP
 
 (() => {
   "use strict";
@@ -85,7 +86,7 @@
   // A photo that fails to load is swapped for the same block, so no card shows a broken image.
   document.addEventListener("error", (event) => {
     const image = event.target;
-    if (!(image instanceof HTMLImageElement) || !image.closest(".trip-media, .trip-hero-media")) return;
+    if (!(image instanceof HTMLImageElement) || !image.closest(".trip-media, .trip-hero-media, .tilt-photo")) return;
     const trip = byId.get(image.closest("[data-trip]")?.dataset.trip) || byId.get(image.dataset.tripId);
     image.outerHTML = trip ? placeholderHtml(trip) : "";
   }, true);
@@ -101,8 +102,26 @@
     const detail = Array.isArray(trip.highlights) && trip.highlights.length
       ? `<ul class="trip-points">${trip.highlights.slice(0, 3).map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`
       : (trip.summary ? `<p class="trip-summary">${esc(trip.summary)}</p>` : "");
-    const classes = ["trip-card", options.tile ? "trip-card--tile" : "", options.reveal ? "hz-reveal" : ""].filter(Boolean).join(" ");
     const delay = options.reveal ? ` style="--d:${options.delay || 0}ms"` : "";
+    // Picture tile: the outer wrapper holds the grid position, the reveal and the perspective.
+    // Only .tilt-card rotates (js section 08). The arrow and the bottom button use the same
+    // "View details" action as the other cards, in the same tab.
+    if (options.tile) {
+      const place = hasRoute(trip) ? trip.route.map(esc).join(" → ") : (trip.district ? `${esc(trip.district)} district` : "");
+      return `<div class="tilt-wrap${options.reveal ? " hz-reveal" : ""}"${delay}>
+      <article class="trip-card trip-card--tile tilt-card" data-trip="${esc(trip.id)}">
+        <div class="tilt-photo">${trip.image ? `<img src="${esc(trip.image)}" alt="${esc(trip.name)}${trip.route && trip.route[0] && trip.route[0] !== trip.name ? `, ${esc(trip.route[0])}` : ""}" width="900" height="600" loading="lazy" decoding="async">` : placeholderHtml(trip)}</div>
+        <div class="tilt-shade" aria-hidden="true"></div>
+        <div class="tilt-glow" aria-hidden="true"></div>
+        <div class="tilt-top">
+          <div class="tilt-title"><h3>${esc(trip.name)}</h3>${place ? `<p class="tilt-place">${place}</p>` : ""}${dur ? `<span class="tilt-badge">${esc(dur)}</span>` : ""}</div>
+          <a class="tilt-arrow" href="#trip-${esc(trip.id)}" data-trip-open="${esc(trip.id)}" aria-label="View details for ${esc(trip.name)}">${ICON.arrow}</a>
+        </div>
+        <a class="tilt-cta" href="#trip-${esc(trip.id)}" data-trip-open="${esc(trip.id)}">View details<span class="sr-only"> for ${esc(trip.name)}</span></a>
+      </article>
+    </div>`;
+    }
+    const classes = ["trip-card", options.reveal ? "hz-reveal" : ""].filter(Boolean).join(" ");
     return `<article class="${classes}" data-trip="${esc(trip.id)}"${delay}>
       <div class="trip-media">${mediaHtml(trip)}${badge}</div>
       <div class="trip-body">
@@ -359,6 +378,14 @@
     sync();
   };
 
+  // Eco Retreat: one picture tile for each of the eight retreats (the detailed list is drawn by holidays-hero-eco.js).
+  const renderEcoTiles = () => {
+    const host = $("#eco-tiles");
+    if (!host) return;
+    host.innerHTML = trips.filter((trip) => trip.category === "eco-retreat").map((trip, index) => cardHtml(trip, { tile: true, reveal: true, delay: (index % 4) * 80 })).join("");
+    observeReveals(host);
+  };
+
   // =========================================
   // 06. STICKY TRIP BAR
   // =========================================
@@ -481,7 +508,70 @@
   });
 
   // =========================================
-  // 08. START UP
+  // 08. 3D TILT FOR PICTURE TILES
+  // =========================================
+  // One pointer listener on the page content, so tiles added later (search, filters, "View all") tilt too.
+  // Only a mouse tilts. Phones, tablets, the keyboard and reduced motion get flat cards.
+  // The pointer is measured against the outer wrapper (.tilt-wrap), which never rotates.
+  const tiltQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const tiltState = new Map();
+  let tiltFrame = 0;
+  let tiltCurrent = null;
+
+  const tiltStep = () => {
+    tiltFrame = 0;
+    let moving = false;
+    tiltState.forEach((state, wrap) => {
+      state.current.x += (state.target.x - state.current.x) * 0.12;
+      state.current.y += (state.target.y - state.current.y) * 0.12;
+      const rest = Math.abs(state.target.x - state.current.x) < 0.02 && Math.abs(state.target.y - state.current.y) < 0.02;
+      if (rest && state.leaving) {
+        state.card.style.transform = "";
+        tiltState.delete(wrap);
+        return;
+      }
+      state.card.style.transform = `rotateX(${state.current.y}deg) rotateY(${state.current.x}deg)`;
+      if (!rest) moving = true;
+    });
+    if (moving) tiltFrame = window.requestAnimationFrame(tiltStep);
+  };
+  const tiltWake = () => { if (!tiltFrame) tiltFrame = window.requestAnimationFrame(tiltStep); };
+  const tiltLeave = (wrap) => {
+    const state = tiltState.get(wrap);
+    if (!state) return;
+    state.target.x = 0;
+    state.target.y = 0;
+    state.leaving = true;
+    tiltWake();
+  };
+
+  const tiltRoot = $("#main-content") || document.body;
+  tiltRoot.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || !tiltQuery.matches || reduceMotion) return;
+    const wrap = event.target.closest(".tilt-wrap");
+    if (tiltCurrent && tiltCurrent !== wrap) tiltLeave(tiltCurrent);
+    tiltCurrent = wrap;
+    if (!wrap) return;
+    const rect = wrap.getBoundingClientRect();
+    let state = tiltState.get(wrap);
+    if (!state) {
+      state = { card: wrap.querySelector(".tilt-card"), current: { x: 0, y: 0 }, target: { x: 0, y: 0 }, leaving: false };
+      tiltState.set(wrap, state);
+    }
+    state.leaving = false;
+    state.target.x = ((event.clientX - rect.left) / rect.width - 0.5) * 16;
+    state.target.y = ((event.clientY - rect.top) / rect.height - 0.5) * -16;
+    // The soft light follows the pointer.
+    state.card.style.setProperty("--mx", `${((event.clientX - rect.left) / rect.width) * 100}%`);
+    state.card.style.setProperty("--my", `${((event.clientY - rect.top) / rect.height) * 100}%`);
+    tiltWake();
+  });
+  tiltRoot.addEventListener("pointerleave", () => { if (tiltCurrent) tiltLeave(tiltCurrent); tiltCurrent = null; });
+  // Tiles redrawn by search or filters: forget the ones that no longer exist.
+  document.addEventListener("scroll", () => tiltState.forEach((state, wrap) => { if (!wrap.isConnected) tiltState.delete(wrap); }), { passive: true });
+
+  // =========================================
+  // 09. START UP
   // =========================================
   let pressedAt = null;
   document.addEventListener("pointerdown", (event) => { pressedAt = { x: event.clientX, y: event.clientY }; }, true);
@@ -556,6 +646,7 @@
   buildChips(styleHost, "style", styleOptions);
   buildPlaceChips();
   renderHoneymoon();
+  renderEcoTiles();
   update({ initial: true });
 
   // The cards are drawn by script, so land on the section or trip named in the address once they exist.

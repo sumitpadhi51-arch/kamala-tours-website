@@ -23,10 +23,10 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 | Hero | Destination slideshow | `.hero` | `style.css`, `home-premium.css`, `responsive.css`, `animations.css` | `main.js`, `destinations.js` |
 | Discover | Story card (heading, text, two buttons, figures 41 Tours / 8 Eco Retreats / 3 Offices) over a photo mosaic (Konark, Kashmir, Kerala, Dubai, "Since 2009" tile); the figures count up | `#about-preview` | `home-sections.css` | `home-motion.js` |
 | Destinations | Odisha / India / Abroad tabs. Desktop: a list of 6 places controls one large photo with route, highlights and a "View trip" button. Phones: swipeable photo cards. Details come from `js/holiday-trips.js`. | `#destinations` | `home-sections.css` | `holiday-trips.js`, `home-sections.js` |
-| Holiday experiences | Auto-sliding trip cards and featured packages | `#packages` | `home-sections.css`, `style.css` | `home-sections.js`, `main.js`, `inquiry.js` |
-| Why Kamala | Photo and four points | `#why-kamala` | `home-sections.css`, `home-motion.css` | `home-motion.js` |
+| Holiday experiences | Four panels (Odisha Tour, Corporate Trip, Honeymoon Package, Eco Retreat Odisha): one open, three narrow, with four dots. The featured-packages block was removed from the homepage only (all three packages stay on `holidays.html`) | `#packages` | `home-sections.css` | `home-sections.js`, `inquiry.js` |
+| Why travel with us | Photo ("Puri Beach, Odisha") and four numbered points joined by a line that draws as each appears | `#why-kamala` | `home-sections.css`, `home-motion.css` | `home-motion.js` |
 | Services | Grid of services | `#services` | `home-sections.css`, `home-motion.css` | `main.js`, `home-motion.js` |
-| Testimonials strip | Link to the testimonials page | `#testimonials` | `home-motion.css` | none |
+| Stories from our travellers | One row of approved review cards moving right to left (pause button; swipe on phones), "Write a review" button and "Read all reviews" link. Shows "Be the first to share your story" while no review is approved | `#testimonials`, `#reviews-marquee` | `reviews.css` | `reviews-data.js`, `reviews.js` |
 | Closing call to action | Final invitation | `.home-final-cta` | `style.css`, `home-sections.css`, `home-motion.css` | `home-motion.js` |
 
 ## About (`about.html`)
@@ -41,11 +41,11 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 
 ## Holidays (`holidays.html`)
 
-The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLIDAY_TRIPS`). Styles are in `css/holidays.css` and code in `js/holidays.js`; both load only on this page.
+The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLIDAY_TRIPS`). Styles are in `css/holidays.css` and `css/holidays-hero-eco.css`; code is in `js/holidays.js` and `js/holidays-hero-eco.js`. They load only on this page. `holidays-hero-eco.*` run after `holidays.*` and handle the banner's popular searches and the Eco Retreat section.
 
 | Section name | What it does | HTML id/class | CSS file | JS file |
 |---|---|---|---|---|
-| Page banner | Short heading and the "Search a place or trip" box | `.page-hero-holidays`, `#hz-search` | `style.css`, `holidays.css` | `holidays.js` |
+| Page banner | Heading, trip search, popular-search buttons and three photo panels that jump to Odisha, Domestic and International | `.hz-hero`, `#hz-search`, `.hz-panel`, `[data-popular]` | `holidays-hero-eco.css`, `holidays.css`, `style.css` | `holidays.js` (search, counts), `holidays-hero-eco.js` (popular buttons) |
 | Sticky trip bar | Links with trip counts; highlights the section in view | `#trip-bar` | `holidays.css` | `holidays.js` |
 | Filters and results | Duration, style, "Clear all"; matches from all categories in one grid | `#filter-duration`, `#filter-style`, `#trip-results` | `holidays.css` | `holidays.js` |
 | Odisha | 13 trips plus place chips | `#odisha` | `holidays.css` | `holidays.js` |
@@ -53,15 +53,18 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 | International | 13 trips | `#international` | `holidays.css` | `holidays.js` |
 | Honeymoon | Feature section and a swipeable row of honeymoon-tagged trips | `#honeymoon` | `holidays.css` | `holidays.js`, `inquiry.js` |
 | Corporate | Four options, three steps, WhatsApp button | `#corporate` | `holidays.css` | `inquiry.js` |
-| Eco Retreat | 8 trips | `#eco-retreat` | `holidays.css` | `holidays.js` |
+| Eco Retreat | All 8 retreats, one card each, with a place-name row that jumps to a card and a list of places with distances | `#eco-retreat`, `#eco-index`, `#eco-list` | `holidays-hero-eco.css` | `holidays-hero-eco.js` (cards drawn from `holiday-trips.js`), `inquiry.js` |
+| Eco Retreat tiles | Eight 3D picture tiles above the Eco Retreat list (the same tile design is used in Honeymoon). Only `.tilt-card` rotates (max 8°, mouse only); `.tilt-wrap` holds the grid position, reveal and perspective | `#eco-tiles`, `.tilt-wrap`, `.tilt-card` | `holidays.css` (section 11B) | `holidays.js` (`renderEcoTiles`, section 08 tilt) |
 | Closing call to action | Invitation to inquire | `.closing-cta` | `style.css` | `inquiry.js` |
 | Trip details panel | `<dialog>` with overview, day-by-day, inclusions, WhatsApp and form buttons. Opens from a card or from `holidays.html#trip-<id>` | `#trip-dialog` | `holidays.css` | `holidays.js` |
 
 ### Holidays: common changes
 
 - **Change a price**: in `js/holiday-trips.js` edit the trip's `price`. Set its `priceType` to `"final"` once confirmed (no label is shown). `"demo"` shows "Demo rate"; `"previous-site"` shows "Rate to be confirmed". When every price is final, set `showDemoLabel` to `false`.
+- **Change the places under an Eco Retreat**: in `js/holiday-trips.js`, find the retreat inside the `ecoRetreat({ ... })` list (for example `id: "eco-konark"`). Edit its `places` list, where each item is `["Place name", "distance"]`. The `summary`, `district` and photo caption (`photoNote`) are in the same entry. The place names also feed search and the details panel. Distances come from Odisha Tourism; do not add places or distances that are not confirmed.
+- **Banner popular searches**: the buttons are in `holidays.html` (`data-popular="Puri"`). Use a word that matches a trip name, route or place.
 - **Add or edit a trip**: edit its entry in `js/holiday-trips.js`. Trips with `status: "itinerary"` show the day-by-day plan; `"enquiry"` trips show the summary.
-- **Add a photo**: put a JPEG (about 1200px wide, under 250 KB) in `assets/images/places/`, set the trip's `image`, and add the credit to `photo-credits.html`. Trips with `image: null` show a branded placeholder. Do not reuse one photo on two cards.
+- **Add a photo**: put a JPEG (about 960px wide, under 250 KB) in `assets/images/places/`, set the trip's `image`, and add the credit to `photo-credits.html`. Trips with `image: null` show a branded placeholder. Do not reuse one photo on two cards. Photos are saved locally in `assets/images/places/`; a few banner and trip photos still load from Unsplash.
 - Menu links use the section ids (`#odisha`, `#domestic`, `#international`, `#honeymoon`, `#corporate`, `#eco-retreat`); keep them unchanged.
 - `.holiday-jump` and `.special-tour-*` in `style.css` are no longer used by this page.
 
@@ -79,7 +82,8 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 | Section name | What it does | HTML id/class | CSS file | JS file |
 |---|---|---|---|---|
 | Page banner | Top banner and heading | `.page-hero-testimonials` | `style.css`, `responsive.css` | `animations.js` |
-| Traveller stories | Placeholder until real reviews are added | `.section-pad` | `style.css` | `animations.js` |
+| Reviews | Grid of approved reviews (3, 2 or 1 columns), the empty message, and a link to the reviews on Justdial | `#reviews`, `#reviews-grid` | `reviews.css` | `reviews-data.js`, `reviews.js` |
+| Write a review | Form (name, trip, rating, review, consent) that opens WhatsApp with the review typed in. Nothing is saved on the site | `#write-review`, `#review-form` | `reviews.css` | `reviews.js` |
 | Closing call to action | Invitation to inquire | `.closing-cta` | `style.css` | `inquiry.js` |
 
 ## Contact (`contact.html`)
@@ -100,6 +104,7 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 
 | To change | Go to |
 |---|---|
+| Add or approve a review | `js/reviews-data.js`. Paste the customer's words into `text` and change `approved` to `true`. Reviews with `approved: false` or an empty `text` never show. Home and Testimonials update on their own |
 | Phone numbers | The Footer section of all 7 HTML files, and the Inquiry form section of `contact.html`. Change both the visible number and the `tel:` link. |
 | Email | Same places as phone numbers. Change both the visible address and the `mailto:` link. |
 | WhatsApp number (where messages go) | `js/config.js`, `whatsappNumber` (country code, no `+` or spaces). Also update the number shown in the footers and on `contact.html`. |
@@ -123,6 +128,6 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 | Local photos | `assets/images/places/`, listed in `PHOTOS` in `js/destinations.js`. Add the licence to `photo-credits.html`. |
 | Colours | `css/style.css` (Global styles holds the logo palette for every page). Some colours are typed directly into individual rules. |
 | Fonts | The Google Fonts link at the top of every HTML file, and `--font-...` in `css/style.css` (Global styles). |
+| Auto-advance speed (Explore destinations) | `AUTO_MS` in the "Gentle auto-advance" part of `js/home-sections.js` (5000 = 5 seconds). It pauses on hover, touch and focus, and is off with reduced motion. |
 | Slide speed (Holiday experiences cards) | `SLIDE_MS` in `js/home-sections.js` (4000 = 4 seconds). |
 | Slide speed (hero) | `ROTATION_MS` in `js/main.js`. |
-| Auto-advance speed (Explore destinations) | `AUTO_MS` in the "Gentle auto-advance" part of `js/home-sections.js` (5000 = 5 seconds). It pauses on hover, touch and focus, and is off with reduced motion. |

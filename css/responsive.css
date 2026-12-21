@@ -142,7 +142,7 @@
   .hero-content { justify-content: center; padding-top: 14px; padding-bottom: 0; }
   .hero-kicker { gap: 10px; margin-bottom: 4px; margin-left: 4px; }
   .hero-kicker { flex-wrap: wrap; }
-  .hero-kicker-caption { font-size: .55rem; letter-spacing: .1em; }
+  .hero-kicker-caption { font-size: .75rem; letter-spacing: .08em; }
   .hero-kicker-word { font-size: 2rem; }
   .hero-kicker-rule { width: 30px; }
   .hero-title { margin-bottom: 22px; font-size: clamp(3.4rem, 15vw, 5.4rem); }

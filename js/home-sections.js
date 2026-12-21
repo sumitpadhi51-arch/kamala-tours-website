@@ -279,19 +279,28 @@
 
   // ---- Holiday experience cards ----
   const packageCategory = (name) => data.packageCategories.find((category) => category.name === name);
+  // The first three keep their enquiry link; Eco Retreat Odisha links to its section on the Holidays page.
   const experiences = [
     { name: "Odisha Tour", tag: "Culture & coast", image: packageCategory("Odisha packages")?.image, description: "Explore Konark, Chilika, Bhubaneswar, Puri and Koraput." },
     { name: "Corporate Trip", tag: "Travel together", image: packageCategory("Corporate tours")?.image, description: "Discuss group travel plans, dates and arrangements for your team." },
-    { name: "Honeymoon Package", tag: "A journey for two", image: packageCategory("Honeymoon tours")?.image, description: "Share the destination and travel dates you have in mind." }
+    { name: "Honeymoon Package", tag: "A journey for two", image: packageCategory("Honeymoon tours")?.image, description: "Share the destination and travel dates you have in mind." },
+    { name: "Eco Retreat Odisha", tag: "Nature-led stays", image: "assets/images/places/eco-konark-beach.jpg", description: "Find nature-focused stays across Odisha.", href: "holidays.html#eco-retreat", linkText: "View retreats", label: "View Eco Retreat Odisha stays" }
   ];
   const tripHref = (name) => `contact.html?destination=${encodeURIComponent(name)}#inquiry`;
   const experienceHost = document.querySelector("#home-package-categories");
   if (experienceHost) {
-    experienceHost.innerHTML = experiences.map((experience, index) => `
-      <article class="experience-panel${index === 0 ? " is-open" : ""}" data-card-href="${tripHref(experience.name)}">
+    experienceHost.innerHTML = experiences.map((experience, index) => {
+      const href = experience.href || tripHref(experience.name);
+      return `
+      <article class="experience-panel reveal${index === 0 ? " is-open" : ""}" style="--reveal-delay:${index * 100}ms" data-card-href="${href}">
         <img src="${escapeHtml(experience.image || "")}" alt="${escapeHtml(experience.name)} experience" width="1100" height="850" loading="lazy" decoding="async">
-        <div class="experience-panel-copy"><span>${escapeHtml(experience.tag)}</span><h3>${escapeHtml(experience.name)}</h3><div class="experience-panel-more"><p>${escapeHtml(experience.description)}</p><a class="text-link text-link-light" href="${tripHref(experience.name)}" aria-label="Enquire about ${escapeHtml(experience.name)}">Enquire <span aria-hidden="true">↗</span></a></div></div>
-      </article>`).join("");
+        <div class="experience-panel-copy">
+          <span class="experience-tag">${escapeHtml(experience.tag)}</span>
+          <div class="experience-panel-more"><p>${escapeHtml(experience.description)}</p></div>
+          <div class="experience-panel-row"><h3>${escapeHtml(experience.name)}</h3><a class="text-link text-link-light experience-link" href="${href}" aria-label="${escapeHtml(experience.label || `Enquire about ${experience.name}`)}">${escapeHtml(experience.linkText || "Enquire")} <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>`;
+    }).join("");
 
     // Automatic slides: a row on desktop, a swipe row on phones, none for the 2x2 grid.
     const gridQuery = window.matchMedia("(min-width: 761px) and (max-width: 980px)");

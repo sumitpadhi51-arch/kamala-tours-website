@@ -157,7 +157,7 @@ h1 em, h2 em { color: var(--blue); font-family: var(--font-serif); font-style: i
 .hero-kicker::before { display: none; }
 .hero-kicker-word { display: inline-block; color: #86dcec; font-family: var(--font-script); font-size: clamp(2.1rem, 3.5vw, 3.5rem); font-weight: 400; letter-spacing: .01em; line-height: 1; text-transform: none; text-shadow: 0 6px 24px rgba(3, 14, 26, .55); transform: rotate(-5deg); transform-origin: left bottom; }
 .hero-kicker-rule { width: 42px; height: 1px; background: #ffffff78; }
-.hero-kicker-caption { color: #ffffffd4; font-size: .66rem; font-weight: 600; letter-spacing: .17em; text-shadow: 0 2px 12px rgba(3, 14, 26, .6); text-transform: uppercase; }
+.hero-kicker-caption { color: #fff; font-size: .78rem; font-weight: 700; letter-spacing: .15em; text-shadow: 0 1px 2px rgba(3, 14, 26, .85), 0 2px 14px rgba(3, 14, 26, .75); text-transform: uppercase; }
 
 .hero-title { position: relative; z-index: 2; grid-column: 1; grid-row: 2; align-self: center; justify-self: start; width: fit-content; max-width: 100%; margin: 0; isolation: isolate; font-family: var(--font-script); font-size: clamp(4.4rem, 12vw, 11.6rem); font-weight: 400; letter-spacing: 0; line-height: .86; transform: rotate(-1.8deg); transform-origin: left bottom; }
 .hero-title-wrap { position: relative; display: block; padding-right: 0; }

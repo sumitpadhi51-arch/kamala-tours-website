@@ -1,0 +1,140 @@
+/* reviews.css
+   Traveller reviews: the Home row, the Testimonials grid and the "Write a review" form.
+   Loaded by index.html and testimonials.html only.
+
+   Contents
+     01. HOME SECTION AND MOVING ROW
+     02. REVIEW CARD
+     03. TESTIMONIALS GRID
+     04. WRITE A REVIEW FORM
+     05. SCREEN SIZES AND REDUCED MOTION
+*/
+
+/* =========================================
+   01. HOME SECTION AND MOVING ROW
+========================================= */
+.reviews-section { padding-block: clamp(56px, 6vw, 88px); background: var(--paper); }
+.reviews-section .section-heading { align-items: end; }
+.reviews-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.reviews-empty { margin: 0; padding: 28px 24px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); background: #fff; text-align: center; }
+.reviews-empty[hidden] { display: none; }
+.reviews-marquee { overflow: hidden; padding: 12px 0 16px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.reviews-marquee[hidden] { display: none; }
+.reviews-track { display: flex; width: max-content; }
+.reviews-track .review-card { margin-right: 20px; }
+.reviews-marquee.is-static { -webkit-mask-image: none; mask-image: none; }
+.reviews-marquee.is-static .reviews-track { width: auto; justify-content: center; }
+.reviews-marquee.is-static .review-card:last-child { margin-right: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .reviews-marquee:not(.is-static):not(.is-swipe) .reviews-track { animation: reviews-scroll var(--duration, 60s) linear infinite; }
+  .reviews-marquee:not(.is-static):not(.is-swipe) .reviews-track.is-paused { animation-play-state: paused; }
+}
+@keyframes reviews-scroll { to { transform: translateX(-50%); } }
+.reviews-controls { display: flex; justify-content: flex-end; margin-top: 4px; }
+.reviews-controls[hidden] { display: none; }
+.reviews-pause { display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 1px solid var(--navy); border-radius: 50%; color: var(--navy); background: transparent; cursor: pointer; transition: color .3s ease, background .3s ease; }
+.reviews-pause svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.reviews-pause .icon-play { display: none; fill: currentColor; stroke-width: 1; }
+.reviews-pause[aria-pressed="true"] .icon-pause { display: none; }
+.reviews-pause[aria-pressed="true"] .icon-play { display: block; }
+.reviews-pause:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .reviews-pause:hover { color: #fff; background: var(--navy); }
+}
+
+/* =========================================
+   02. REVIEW CARD
+   Quote mark, text (at most five lines), then name and source at the bottom.
+========================================= */
+.review-card { position: relative; display: flex; flex: 0 0 360px; flex-direction: column; width: 360px; min-width: 0; padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: #fff; transition: translate .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.review-quote { height: 36px; color: var(--blue); font: 700 4rem/1 var(--font-serif); }
+.review-stars { margin: 0 0 8px; color: #c98a00; font-size: 1rem; letter-spacing: .12em; }
+.review-text { display: -webkit-box; margin: 0 0 8px; overflow: hidden; color: var(--ink); font-size: 1rem; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; }
+.review-card.is-expanded .review-text { display: block; overflow: visible; }
+.review-more { align-self: flex-start; min-height: 44px; margin: 0 0 4px; padding: 0; border: 0; color: var(--blue); background: transparent; font: 700 .875rem var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.review-more[hidden] { display: none; }
+.review-more:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.review-foot { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 16px; }
+.review-avatar { display: grid; flex: 0 0 44px; width: 44px; height: 44px; place-items: center; border-radius: 50%; color: #fff; background: var(--navy); font: 700 1.1rem var(--font-display); }
+.review-who { display: grid; min-width: 0; margin: 0; }
+.review-who strong { color: var(--navy); font-size: 1rem; }
+.review-who span { color: var(--muted); font-size: .875rem; }
+@media (hover: hover) and (pointer: fine) {
+  .review-card:hover { translate: 0 -4px; border-color: var(--blue); box-shadow: 0 16px 32px rgba(16, 32, 80, .12); }
+}
+.review-card:focus-within { border-color: var(--blue); }
+
+/* =========================================
+   03. TESTIMONIALS GRID
+========================================= */
+.reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; }
+.reviews-grid[hidden] { display: none; }
+.reviews-grid .review-card { flex: none; width: auto; }
+.reviews-page-links { margin: 28px 0 0; }
+.reviews-page-links a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+/* =========================================
+   04. WRITE A REVIEW FORM
+========================================= */
+.review-write { background: var(--paper); }
+.review-write-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: clamp(40px, 6vw, 80px); }
+.review-write h2 { margin: 0 0 20px; font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.1; }
+.review-write-copy p:not(.eyebrow) { color: var(--muted); }
+.review-form { display: grid; gap: 20px; padding: clamp(24px, 3vw, 36px); border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+.review-field { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.review-field > label, .review-field > legend { padding: 0; color: var(--navy); font-size: 1rem; font-weight: 700; }
+.review-field small { color: var(--muted); font-size: .875rem; font-weight: 500; }
+.review-field input[type="text"], .review-field textarea { width: 100%; min-height: 48px; padding: 12px 16px; border: 1px solid #aebbd0; border-radius: 12px; color: var(--ink); background: #fff; font: 400 1rem/1.5 var(--font-body); }
+.review-field textarea { min-height: 140px; resize: vertical; }
+.review-field input:focus-visible, .review-field textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-color: var(--blue); }
+.review-field [aria-invalid="true"] { border-color: #b3261e; }
+.review-error { min-height: 0; margin: 0; color: #b3261e; font-size: .9375rem; }
+.review-error:empty { display: none; }
+.review-counter { justify-self: end; margin: 0; color: var(--muted); font-size: .875rem; }
+.star-rating .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; border: 0; clip-path: inset(50%); white-space: nowrap; }
+.star-rating { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+.star-rating input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.star-rating label { display: grid; width: 48px; height: 48px; place-items: center; color: #aebbd0; font-size: 2rem; line-height: 1; cursor: pointer; transition: color .3s ease; }
+.star-rating label:hover, .star-rating label:hover ~ label, .star-rating input:checked ~ label { color: #e0a000; }
+.star-rating input:focus-visible + label { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 10px; }
+.review-consent { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; }
+.review-consent input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--navy); }
+.review-consent label { font-size: 1rem; line-height: 1.5; }
+.review-consent .review-error { grid-column: 2; }
+.review-submit { justify-self: start; min-height: 52px; }
+.review-note { margin: 0; color: var(--muted); font-size: .9375rem; }
+.review-status { margin: 0; color: var(--navy); font-size: 1rem; }
+.review-status:empty { display: none; }
+.review-status a { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* =========================================
+   05. SCREEN SIZES AND REDUCED MOTION
+========================================= */
+@media (max-width: 980px) {
+  .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .review-write-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  /* Phones: no automatic movement. Swipe, with the next card partly visible. */
+  .reviews-marquee { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; overscroll-behavior-x: contain; scroll-padding-inline: var(--edge, 16px); }
+  .reviews-marquee::-webkit-scrollbar { display: none; }
+  .reviews-marquee .reviews-track { padding-inline: var(--edge, 16px); }
+  .reviews-marquee .review-card { flex-basis: 84vw; width: 84vw; margin-right: 12px; scroll-snap-align: start; }
+  .reviews-marquee .reviews-track { scroll-snap-type: none; }
+}
+@media (max-width: 650px) {
+  .reviews-section { padding-block: 48px; }
+  .reviews-grid { grid-template-columns: minmax(0, 1fr); }
+  .review-card { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-card, .reviews-pause, .star-rating label { transition: none; }
+  .reviews-marquee { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge, 16px); -webkit-mask-image: none; mask-image: none; }
+  .reviews-marquee .reviews-track { padding-inline: var(--edge, 16px); }
+  .reviews-marquee .review-card { scroll-snap-align: start; }
+}
+
+/* Testimonials page: no text below 12px (the shared eyebrow and breadcrumb are slightly smaller). */
+body[data-page="testimonials"] .eyebrow, body[data-page="testimonials"] .breadcrumb { font-size: .75rem; }
