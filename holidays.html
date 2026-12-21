@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102050">
   <title>Holidays &amp; Tours | Kamala Tours And Event</title>
-  <meta name="description" content="Browse domestic tours, international destinations and Odisha tour packages from Kamala Tours And Event.">
+  <meta name="description" content="Browse Odisha, domestic and international tours, honeymoon and corporate trips, and Eco Retreat stays from Kamala Tours And Event.">
   <meta property="og:title" content="Holidays & Tours | Kamala Tours And Event">
   <meta property="og:description" content="Find a destination for your next journey, from Odisha to farther away.">
   <meta property="og:type" content="website">
@@ -18,12 +18,13 @@
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/chrome.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/holidays.css">
   <script src="js/config.js" defer></script>
-  <script src="js/destinations.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/inquiry.js" defer></script>
-  <script src="js/main.js" defer></script>
   <script src="js/animations.js" defer></script>
+  <script src="js/holiday-trips.js" defer></script>
+  <script src="js/holidays.js" defer></script>
 </head>
 <body data-page="holidays">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -64,108 +65,177 @@
   <main id="main-content">
     <!-- ==================================================
          SECTION 02: PAGE BANNER
-         What it does: Top banner with the Holidays page heading
-         Styles: css/style.css, css/responsive.css, css/animations.css
-         Script: js/animations.js
+         What it does: Top banner with the Holidays heading and the trip search box
+         Styles: css/style.css, css/responsive.css, css/holidays.css
+         Script: js/animations.js (entrance), js/holidays.js (search)
          ================================================== -->
-    <section class="page-hero page-hero-holidays"><div class="page-hero-shade"></div><div class="container page-hero-content"><p class="eyebrow eyebrow-light">Find your kind of elsewhere</p><h1>Choose a place.<br><em>We'll start there.</em></h1><p>Browse destinations and tour ideas, then ask us for package details.</p><div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Holidays</span></div></div></section>
+    <section class="page-hero page-hero-holidays"><div class="page-hero-shade"></div><div class="container page-hero-content">
+      <p class="eyebrow eyebrow-light">Find your kind of elsewhere</p>
+      <h1>Choose a place.<br><em>We'll start there.</em></h1>
+      <p>Search a place or browse the trips below.</p>
+      <form class="hz-search" id="hz-search-form" role="search" autocomplete="off">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></svg>
+        <label class="sr-only" for="hz-search">Search a place or trip</label>
+        <input id="hz-search" type="search" name="q" placeholder="Search a place or trip" enterkeyhint="search" spellcheck="false">
+        <button class="button button-accent" type="submit">Search</button>
+      </form>
+      <p class="hz-search-hint" id="hz-search-hint"></p>
+      <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Holidays</span></div>
+    </div></section>
     <!-- END SECTION 02: PAGE BANNER -->
     <!-- ==================================================
-         SECTION 03: QUICK LINKS
-         What it does: Jump links to the sections below
-         Styles: css/style.css, css/responsive.css
-         Script: js/animations.js
+         SECTION 03: STICKY TRIP BAR
+         What it does: Jump links to each section, with trip counts. Sticks to the top after the banner.
+         Styles: css/holidays.css
+         Script: js/holidays.js (counts and the highlighted link)
          ================================================== -->
-    <div class="holiday-jump"><div class="container"><nav class="holiday-jump-inner" aria-label="Holiday sections"><a href="#domestic">Domestic</a><a href="#international">International</a><a href="#odisha">Odisha Tour</a><a href="#corporate">Corporate Trip</a><a href="#honeymoon">Honeymoon Package</a><a href="#eco-retreat">Eco Retreat Odisha</a></nav></div></div>
-    <!-- END SECTION 03: QUICK LINKS -->
+    <div class="trip-bar" id="trip-bar"><div class="hz-wrap"><nav class="trip-bar-nav" aria-label="Holiday sections">
+      <a href="#odisha">Odisha <span class="trip-bar-count" data-count="odisha"></span></a>
+      <a href="#domestic">Domestic <span class="trip-bar-count" data-count="domestic"></span></a>
+      <a href="#international">International <span class="trip-bar-count" data-count="international"></span></a>
+      <a href="#honeymoon">Honeymoon</a>
+      <a href="#corporate">Corporate</a>
+      <a href="#eco-retreat">Eco Retreat <span class="trip-bar-count" data-count="eco-retreat"></span></a>
+    </nav></div></div>
+    <!-- END SECTION 03: STICKY TRIP BAR -->
     <!-- ==================================================
-         SECTION 04: DOMESTIC TOURS (#domestic)
-         What it does: Cards for places in India
-         Styles: css/style.css, css/responsive.css
-         Script: js/main.js, js/inquiry.js
+         SECTION 04: FILTERS AND SEARCH RESULTS
+         What it does: Duration and style filters, the result count, and one grid of matches while a search or filter is on
+         Styles: css/holidays.css
+         Script: js/holidays.js
          ================================================== -->
-    <section class="section-pad" id="domestic">
-      <div class="container">
-        <div class="section-heading reveal"><div><p class="eyebrow">Across India</p><h2>Domestic <em>tours</em></h2></div><p class="section-lede">From Himalayan landscapes to coastlines, choose a place to begin.</p></div>
-        <div class="tour-grid" id="domestic-tours"></div>
+    <section class="hz-tools" aria-label="Filter trips"><div class="hz-wrap">
+      <div class="hz-filter" role="group" aria-labelledby="filter-duration-label"><span class="hz-filter-label" id="filter-duration-label">Duration</span><div class="hz-chips" id="filter-duration"></div></div>
+      <div class="hz-filter" role="group" aria-labelledby="filter-style-label"><span class="hz-filter-label" id="filter-style-label">Style</span><div class="hz-chips" id="filter-style"></div></div>
+      <div class="hz-status"><p class="hz-count" id="trip-count" role="status" aria-live="polite"></p><button class="hz-link" id="clear-all" type="button" hidden>Clear all</button></div>
+      <noscript><p class="hz-noscript">The trip list needs JavaScript. Please <a href="contact.html#inquiry">send us an inquiry</a> and we will share trip details.</p></noscript>
+    </div></section>
+    <section class="hz-section hz-results" id="trip-results" aria-label="Search results" hidden><div class="hz-wrap">
+      <div class="trip-grid" id="results-grid"></div>
+      <div class="hz-empty" id="results-empty" hidden>
+        <h2>We don't have that one listed yet</h2>
+        <p>That doesn't mean we can't plan it. Tell us where you'd like to go and we'll come back with ideas.</p>
+        <div class="hz-empty-actions"><button class="button button-accent" id="empty-whatsapp" type="button" data-inquiry="custom trip plan">WhatsApp us <span aria-hidden="true">↗</span></button><button class="button hz-btn-ghost" id="empty-clear" type="button">Clear all</button></div>
       </div>
-    </section>
-    <!-- END SECTION 04: DOMESTIC TOURS (#domestic) -->
+    </div></section>
+    <!-- END SECTION 04: FILTERS AND SEARCH RESULTS -->
     <!-- ==================================================
-         SECTION 05: INTERNATIONAL (#international)
-         What it does: Cards for places abroad
-         Styles: css/style.css, css/responsive.css
-         Script: js/main.js, js/inquiry.js
+         SECTION 05: ODISHA (#odisha)
+         What it does: Odisha trips with place chips (Konark, Chilika, Bhubaneswar, Puri, Koraput)
+         Styles: css/holidays.css
+         Script: js/holidays.js, js/inquiry.js
          ================================================== -->
-    <section class="section-pad section-tint" id="international">
-      <div class="container">
-        <div class="section-heading reveal"><div><p class="eyebrow">A little farther</p><h2>International <em>destinations</em></h2></div><p class="section-lede">Tell us which destination is on your mind and ask about your travel options.</p></div>
-        <div class="tour-grid" id="international-tours"></div>
+    <section class="hz-section" id="odisha" aria-labelledby="odisha-title"><div class="hz-wrap">
+      <div class="hz-head reveal"><div><p class="eyebrow">Closer to home</p><h2 id="odisha-title">Odisha <em>tours</em></h2></div><p class="hz-lede">Our speciality: temples, coast, lakes and hill country across Odisha.</p></div>
+      <div class="hz-places-row"><span class="hz-filter-label" id="places-label">Places</span><div class="hz-chips" id="odisha-places" role="group" aria-labelledby="places-label"></div></div>
+      <p class="hz-place-note" id="odisha-place-note" role="status" aria-live="polite"></p>
+      <div class="trip-grid" id="odisha-grid"></div>
+      <div class="trip-more"><button class="hz-more" id="odisha-more" type="button" data-category="odisha" aria-controls="odisha-grid" aria-expanded="false" hidden><span>View all trips</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button></div>
+    </div></section>
+    <!-- END SECTION 05: ODISHA (#odisha) -->
+    <!-- ==================================================
+         SECTION 06: DOMESTIC (#domestic)
+         What it does: Trips within India
+         Styles: css/holidays.css
+         Script: js/holidays.js, js/inquiry.js
+         ================================================== -->
+    <section class="hz-section hz-section--tint" id="domestic" aria-labelledby="domestic-title"><div class="hz-wrap">
+      <div class="hz-head reveal"><div><p class="eyebrow">Across India</p><h2 id="domestic-title">Domestic <em>tours</em></h2></div><p class="hz-lede">From Himalayan landscapes to coastlines, choose a place to begin.</p></div>
+      <div class="trip-grid" id="domestic-grid"></div>
+      <div class="trip-more"><button class="hz-more" id="domestic-more" type="button" data-category="domestic" aria-controls="domestic-grid" aria-expanded="false" hidden><span>View all trips</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button></div>
+    </div></section>
+    <!-- END SECTION 06: DOMESTIC (#domestic) -->
+    <!-- ==================================================
+         SECTION 07: INTERNATIONAL (#international)
+         What it does: Trips abroad
+         Styles: css/holidays.css
+         Script: js/holidays.js, js/inquiry.js
+         ================================================== -->
+    <section class="hz-section" id="international" aria-labelledby="international-title"><div class="hz-wrap">
+      <div class="hz-head reveal"><div><p class="eyebrow">A little farther</p><h2 id="international-title">International <em>tours</em></h2></div><p class="hz-lede">Tell us which destination is on your mind and we'll plan around it.</p></div>
+      <div class="trip-grid" id="international-grid"></div>
+      <div class="trip-more"><button class="hz-more" id="international-more" type="button" data-category="international" aria-controls="international-grid" aria-expanded="false" hidden><span>View all trips</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button></div>
+    </div></section>
+    <!-- END SECTION 07: INTERNATIONAL (#international) -->
+    <!-- ==================================================
+         SECTION 08: HONEYMOON (#honeymoon)
+         What it does: Romantic feature block and a swipeable row of the trips tagged "honeymoon"
+         Styles: css/holidays.css
+         Script: js/holidays.js, js/inquiry.js
+         ================================================== -->
+    <section class="hz-section hz-honeymoon" id="honeymoon" aria-labelledby="honeymoon-title"><div class="hz-wrap">
+      <div class="hz-honey-intro">
+        <div class="hz-honey-copy reveal">
+          <p class="eyebrow eyebrow-light">A journey for two</p>
+          <h2 id="honeymoon-title">Honeymoon <em>holidays</em></h2>
+          <p>Start with a place that feels right for the two of you. Browse the trips below, or share your dates and ideas and we'll shape a plan around them.</p>
+          <button class="button button-light" type="button" data-inquiry="honeymoon tour">Plan a honeymoon <span aria-hidden="true">↗</span></button>
+        </div>
+        <figure class="hz-honey-photo reveal"><img src="assets/images/places/honeymoon.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"></figure>
       </div>
-    </section>
-    <!-- END SECTION 05: INTERNATIONAL (#international) -->
+      <div class="hz-row-head"><h3>Honeymoon trips <span class="hz-row-count" data-count="honeymoon"></span></h3><div class="hz-arrows"><button type="button" id="honeymoon-prev" aria-label="Previous honeymoon trips"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m15 6-6 6 6 6"/></svg></button><button type="button" id="honeymoon-next" aria-label="Next honeymoon trips"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg></button></div></div>
+      <div class="hz-row" id="honeymoon-row" role="group" aria-label="Honeymoon trips, swipe or use the arrows"></div>
+    </div></section>
+    <!-- END SECTION 08: HONEYMOON (#honeymoon) -->
     <!-- ==================================================
-         SECTION 06: ODISHA TOURS (#odisha)
-         What it does: Odisha places and tour packages
-         Styles: css/style.css, css/responsive.css
-         Script: js/main.js, js/inquiry.js
+         SECTION 09: CORPORATE (#corporate)
+         What it does: Four group-travel options, three steps and a WhatsApp button
+         Styles: css/holidays.css
+         Script: js/inquiry.js
          ================================================== -->
-    <section class="section-pad" id="odisha">
-      <div class="container">
-        <div class="section-heading reveal"><div><p class="eyebrow">Closer to home</p><h2>Odisha tour <em>destinations</em></h2></div><p class="section-lede">Explore Konark, Chilika, Bhubaneswar, Puri and Koraput, then browse the existing package ideas.</p></div>
-        <div class="tour-grid" id="odisha-tours"></div>
-        <p class="package-subhead">Odisha tour packages</p>
-        <div class="package-grid package-grid-holidays" id="odisha-packages"></div>
-        <p class="pricing-note">Contact Us For Package Details</p>
-      </div>
-    </section>
-    <!-- END SECTION 06: ODISHA TOURS (#odisha) -->
+    <section class="hz-section hz-section--tint hz-corporate" id="corporate" aria-labelledby="corporate-title"><div class="hz-wrap">
+      <div class="hz-head reveal"><div><p class="eyebrow">Travel together</p><h2 id="corporate-title">Corporate <em>tours</em></h2></div><p class="hz-lede">Planning a journey for a team or a group? Share the basics and we'll prepare a plan.</p></div>
+      <ul class="hz-options">
+        <li class="reveal"><span class="hz-option-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v2h4v-2"/></g></svg></span><h3>Corporate conferences</h3><p>Travel and stay for conferences and business events.</p></li>
+        <li class="reveal" style="--reveal-delay:70ms"><span class="hz-option-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></g></svg></span><h3>MICE groups</h3><p>Meetings, incentives, conferences and exhibitions for larger groups.</p></li>
+        <li class="reveal" style="--reveal-delay:140ms"><span class="hz-option-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 3 9 3 12 0v-5m4-2v7"/></g></svg></span><h3>Study tours</h3><p>Educational journeys for schools, colleges and institutions.</p></li>
+        <li class="reveal" style="--reveal-delay:210ms"><span class="hz-option-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15m6-12v15"/></g></svg></span><h3>Team trips</h3><p>Outings and getaways for teams to spend time together.</p></li>
+      </ul>
+      <ol class="hz-steps">
+        <li class="reveal"><span class="hz-step-n">1</span><h3>Share group size and dates</h3><p>Tell us how many are travelling, when, and where you have in mind.</p></li>
+        <li class="reveal" style="--reveal-delay:90ms"><span class="hz-step-n">2</span><h3>Get a plan</h3><p>We prepare an itinerary and arrangements to suit your group.</p></li>
+        <li class="reveal" style="--reveal-delay:180ms"><span class="hz-step-n">3</span><h3>Confirm</h3><p>Review the plan with us, make changes, and confirm when you are happy.</p></li>
+      </ol>
+      <div class="hz-corp-actions"><button class="button button-dark" type="button" data-inquiry="corporate or group tour">Ask about a group trip <span aria-hidden="true">↗</span></button><a class="button hz-btn-ghost" href="contact.html?destination=Corporate%20or%20group%20tour#inquiry">Send inquiry form</a></div>
+    </div></section>
+    <!-- END SECTION 09: CORPORATE (#corporate) -->
     <!-- ==================================================
-         SECTION 07: ECO RETREAT (#eco-retreat)
-         What it does: Eco Retreat cards
-         Styles: css/style.css, css/responsive.css
-         Script: js/main.js, js/inquiry.js
+         SECTION 10: ECO RETREAT (#eco-retreat)
+         What it does: Eco Retreat stays in Odisha
+         Styles: css/holidays.css
+         Script: js/holidays.js, js/inquiry.js
          ================================================== -->
-    <section class="section-pad section-tint" id="eco-retreat">
-      <div class="container">
-        <div class="section-heading reveal"><div><p class="eyebrow">Nature-led stays</p><h2>Eco Retreat <em>Odisha</em></h2></div><p class="section-lede">Explore retreat ideas in Konark, Sonapur, Talamali, Kolab, Kusumbandha, Satkosia, Daringbadi and Hirakud.</p></div>
-        <div class="tour-grid" id="eco-retreat-tours"></div>
-      </div>
-    </section>
-    <!-- END SECTION 07: ECO RETREAT (#eco-retreat) -->
+    <section class="hz-section" id="eco-retreat" aria-labelledby="eco-title"><div class="hz-wrap">
+      <div class="hz-head reveal"><div><p class="eyebrow">Nature-led stays</p><h2 id="eco-title">Eco Retreat <em>Odisha</em></h2></div><p class="hz-lede">Quiet stays near Odisha's coast, forests, hills and reservoirs.</p></div>
+      <div class="trip-grid" id="eco-retreat-grid"></div>
+      <div class="trip-more"><button class="hz-more" id="eco-retreat-more" type="button" data-category="eco-retreat" aria-controls="eco-retreat-grid" aria-expanded="false" hidden><span>View all trips</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button></div>
+    </div></section>
+    <!-- END SECTION 10: ECO RETREAT (#eco-retreat) -->
     <!-- ==================================================
-         SECTION 08: CORPORATE TOUR (#corporate)
-         What it does: Corporate trip panel
-         Styles: css/style.css, css/responsive.css
-         Script: js/inquiry.js, js/animations.js
-         ================================================== -->
-    <section class="special-tour-section" id="corporate">
-      <div class="special-tour-image special-tour-corporate" role="img" aria-label="Colleagues meeting in a bright conference room" data-parallax="0.09"></div>
-      <div class="special-tour-copy reveal"><p class="eyebrow">Travel together</p><h2>Corporate <em>tour</em></h2><p>Planning a corporate trip or group journey? Share your group size, destination and preferred dates so we can discuss travel arrangements for your team.</p><button class="button button-dark" type="button" data-inquiry="corporate tour">Ask about a group trip <span aria-hidden="true">↗</span></button></div>
-    </section>
-    <!-- END SECTION 08: CORPORATE TOUR (#corporate) -->
-    <!-- ==================================================
-         SECTION 09: HONEYMOON (#honeymoon)
-         What it does: Honeymoon holiday panel
-         Styles: css/style.css, css/responsive.css
-         Script: js/inquiry.js, js/animations.js
-         ================================================== -->
-    <section class="special-tour-section special-tour-reverse" id="honeymoon">
-      <div class="special-tour-image special-tour-honeymoon" role="img" aria-label="Quiet tropical beach at sunset" data-parallax="0.09"></div>
-      <div class="special-tour-copy reveal"><p class="eyebrow">A journey for two</p><h2>Honeymoon <em>holidays</em></h2><p>Start with a place that feels right for the two of you. Share your preferred dates and destination to ask about a romantic holiday plan.</p><button class="button button-dark" type="button" data-inquiry="honeymoon tour">Ask about a honeymoon <span aria-hidden="true">↗</span></button></div>
-    </section>
-    <!-- END SECTION 09: HONEYMOON (#honeymoon) -->
-    <!-- ==================================================
-         SECTION 10: CLOSING CALL TO ACTION
+         SECTION 11: CLOSING CALL TO ACTION
          What it does: Invitation to send an inquiry
          Styles: css/style.css, css/responsive.css
-         Script: js/inquiry.js (WhatsApp button, where present)
+         Script: js/inquiry.js (WhatsApp button)
          ================================================== -->
     <section class="closing-cta"><div class="container closing-inner"><div class="reveal"><p class="eyebrow eyebrow-light">Have another destination in mind?</p><h2>Let's make a plan<br>around your idea.</h2></div><div class="closing-actions reveal"><button class="button button-accent" type="button" data-inquiry="holiday tour">WhatsApp inquiry <span aria-hidden="true">↗</span></button><a class="button button-glass" href="contact.html#inquiry">Send a trip inquiry <span aria-hidden="true">↗</span></a></div></div></section>
-    <!-- END SECTION 10: CLOSING CALL TO ACTION -->
+    <!-- END SECTION 11: CLOSING CALL TO ACTION -->
   </main>
   <!-- ==================================================
-       SECTION 11: FOOTER
+       SECTION 12: TRIP DETAILS PANEL
+       What it does: The pop-up with the full plan for one trip. Opened by holidays.html#trip-<id>.
+       Styles: css/holidays.css
+       Script: js/holidays.js
+       ================================================== -->
+  <dialog class="trip-dialog" id="trip-dialog" aria-labelledby="trip-dialog-title">
+    <div class="trip-dialog-shell">
+      <button class="trip-close" type="button" aria-label="Close trip details"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="trip-dialog-scroll" id="trip-dialog-content"></div>
+      <div class="trip-dialog-bar" id="trip-dialog-bar"></div>
+    </div>
+  </dialog>
+  <!-- END SECTION 12: TRIP DETAILS PANEL -->
+  <!-- ==================================================
+       SECTION 13: FOOTER
        What it does: Logo, page links, services list, contact details and credits
        Styles: css/chrome.css
        Script: js/navigation.js (year)
@@ -179,9 +249,9 @@
     </div>
     <div class="container footer-bottom"><span>© <span data-current-year>2026</span> Kamala Tours And Event</span><span>Made for journeys near and far.</span><span class="footer-credit"><a href="https://swiftrise.in/" target="_blank" rel="noopener noreferrer">Developed By Swiftrise Solution Pvt. Ltd.</a></span></div>
   </footer>
-  <!-- END SECTION 11: FOOTER -->
+  <!-- END SECTION 13: FOOTER -->
   <!-- ==================================================
-       SECTION 12: FLOATING BUTTONS
+       SECTION 14: FLOATING BUTTONS
        What it does: Back-to-top button, WhatsApp button and WhatsApp status message
        Styles: css/chrome.css, css/style.css
        Script: js/animations.js, js/inquiry.js
@@ -189,6 +259,6 @@
   <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 4.8 12.2l1.4 1.4 4.8-4.8V20h2V8.8l4.8 4.8 1.4-1.4L12 5Z"/></svg></button>
   <button class="floating-whatsapp" type="button" data-inquiry="general" aria-label="Send a WhatsApp inquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .14 5.36.14 11.94c0 2.1.55 4.16 1.6 5.98L0 24l6.25-1.64a11.9 11.9 0 0 0 5.83 1.52h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.51-8.46ZM12.09 21.85a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.3c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.9-9.92 9.9Zm5.43-7.41c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5 0 1.48 1.08 2.9 1.23 3.1.15.2 2.12 3.23 5.14 4.53.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35Z"/></svg></button>
   <div class="inquiry-status" id="inquiry-status" role="status" aria-live="polite"></div>
-  <!-- END SECTION 12: FLOATING BUTTONS -->
+  <!-- END SECTION 14: FLOATING BUTTONS -->
 </body>
 </html>

@@ -43,17 +43,29 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 
 ## Holidays (`holidays.html`)
 
+The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLIDAY_TRIPS`). Styles are in `css/holidays.css` and code in `js/holidays.js`; both load only on this page.
+
 | Section name | What it does | HTML id/class | CSS file | JS file |
 |---|---|---|---|---|
-| Page banner | Top banner and heading | `.page-hero-holidays` | `style.css`, `responsive.css` | `animations.js` |
-| Quick links | Jump links | `.holiday-jump` | `style.css` | none |
-| Domestic tours | Places in India | `#domestic` | `style.css` | `main.js` |
-| International | Places abroad | `#international` | `style.css` | `main.js` |
-| Odisha tours | Places and packages | `#odisha` | `style.css` | `main.js`, `inquiry.js` |
-| Eco Retreat | Retreat cards | `#eco-retreat` | `style.css` | `main.js` |
-| Corporate tour | Corporate trip panel | `#corporate` | `style.css` | `inquiry.js` |
-| Honeymoon | Honeymoon panel | `#honeymoon` | `style.css` | `inquiry.js` |
+| Page banner | Short heading and the "Search a place or trip" box | `.page-hero-holidays`, `#hz-search` | `style.css`, `holidays.css` | `holidays.js` |
+| Sticky trip bar | Links with trip counts; highlights the section in view | `#trip-bar` | `holidays.css` | `holidays.js` |
+| Filters and results | Duration, style, "Clear all"; matches from all categories in one grid | `#filter-duration`, `#filter-style`, `#trip-results` | `holidays.css` | `holidays.js` |
+| Odisha | 13 trips plus place chips | `#odisha` | `holidays.css` | `holidays.js` |
+| Domestic | 15 trips | `#domestic` | `holidays.css` | `holidays.js` |
+| International | 13 trips | `#international` | `holidays.css` | `holidays.js` |
+| Honeymoon | Feature section and a swipeable row of honeymoon-tagged trips | `#honeymoon` | `holidays.css` | `holidays.js`, `inquiry.js` |
+| Corporate | Four options, three steps, WhatsApp button | `#corporate` | `holidays.css` | `inquiry.js` |
+| Eco Retreat | 8 trips | `#eco-retreat` | `holidays.css` | `holidays.js` |
 | Closing call to action | Invitation to inquire | `.closing-cta` | `style.css` | `inquiry.js` |
+| Trip details panel | `<dialog>` with overview, day-by-day, inclusions, WhatsApp and form buttons. Opens from a card or from `holidays.html#trip-<id>` | `#trip-dialog` | `holidays.css` | `holidays.js` |
+
+### Holidays: common changes
+
+- **Change a price**: in `js/holiday-trips.js` edit the trip's `price`. Set its `priceType` to `"final"` once confirmed (no label is shown). `"demo"` shows "Demo rate"; `"previous-site"` shows "Rate to be confirmed". When every price is final, set `showDemoLabel` to `false`.
+- **Add or edit a trip**: edit its entry in `js/holiday-trips.js`. Trips with `status: "itinerary"` show the day-by-day plan; `"enquiry"` trips show the summary.
+- **Add a photo**: put a JPEG (about 1200px wide, under 250 KB) in `assets/images/places/`, set the trip's `image`, and add the credit to `photo-credits.html`. Trips with `image: null` show a branded placeholder. Do not reuse one photo on two cards.
+- Menu links use the section ids (`#odisha`, `#domestic`, `#international`, `#honeymoon`, `#corporate`, `#eco-retreat`); keep them unchanged.
+- `.holiday-jump` and `.special-tour-*` in `style.css` are no longer used by this page.
 
 ## Services (`services.html`)
 
@@ -102,8 +114,8 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 |---|---|
 | Destinations | `js/destinations.js` (`domesticTours`, `internationalTours`). The Home mosaic also has its own name lists, `domesticNames` and `internationalNames`, in `js/home-sections.js`. |
 | Holiday cards (Home) | `js/home-sections.js`, the `experiences` list. Their photos come from `packageCategories` and `ecoRetreatTours` in `js/destinations.js`. |
-| Packages | `js/destinations.js` (`featuredPackages` for Home, `odishaPackages` for Holidays). |
-| Eco Retreats | `js/destinations.js` (`ecoRetreatTours`). |
+| Packages | `js/destinations.js` (`featuredPackages` for Home). The Holidays page uses `js/holiday-trips.js`. |
+| Eco Retreats | `js/destinations.js` (`ecoRetreatTours`) for Home; the Holidays page uses `js/holiday-trips.js`. |
 | About page figures | `js/about-data.js`. Experience is counted from 2009. Add only real numbers. |
 | Team photo | Put the photo in `assets/images/` (8:3, about 1600x600), then change the image in the Meet us section of `about.html`. |
 | Odisha places (About gallery) | `odishaTourDestinations` in `js/destinations.js`. |
