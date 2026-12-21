@@ -94,80 +94,143 @@
     schedule();
   };
 
-  // ---- Destinations mosaic ----
-  const domesticNames = ["Leh-Ladakh", "Gangtok / Darjeeling", "Shimla / Manali", "Lakshadweep", "Andaman", "Odisha", "Sikkim", "Ooty / Mysore", "Goa", "Visakhapatnam", "Sundarban"];
-  const internationalNames = ["Singapore", "Phuket", "Vietnam", "Bali", "Dubai", "Maldives / Mini-Maldives", "Thailand", "Bangkok / Pattaya", "Japan", "Europe"];
-  const byName = (items, name) => items.find((item) => item.name === name);
-  const destinationGroups = [
-    { key: "international", title: "International destinations", items: internationalNames.map((name) => byName(data.internationalTours, name)).filter(Boolean) },
-    { key: "domestic", title: "Domestic destinations", items: domesticNames.map((name) => byName(data.domesticTours, name)).filter(Boolean) }
+  // ---- Explore destinations ----
+  // CHANGE PLACES HERE: one short list of trip ids per tab (ids are in js/holiday-trips.js).
+  // An id that is not in that file is skipped. Prices are never shown here (they are still demo rates).
+  const destinationTabs = [
+    { key: "odisha", label: "Odisha", category: "odisha", allLabel: "Odisha", href: "holidays.html#odisha",
+      ids: ["golden-triangle", "puri-konark-satapada", "koraput-tour", "buddhist-tour", "odisha-tour-5-days", "odisha-vizag"] },
+    { key: "india", label: "India", category: "domestic", allLabel: "India", href: "holidays.html#domestic",
+      ids: ["kashmir", "leh-ladakh", "kerala", "rajasthan", "meghalaya", "gangtok-darjeeling"] },
+    { key: "abroad", label: "Abroad", category: "international", allLabel: "international", href: "holidays.html#international",
+      ids: ["dubai", "singapore", "thailand", "mauritius", "maldives", "bali"] }
   ];
 
-  // Span each card so the 12-column grid has no holes: the feature card fills two
-  // rows beside `beside` cards, then the rest split into evenly filled rows.
-  const spans = (count, beside, perRow) => {
-    const rest = count - 1 - beside;
-    const rows = Math.ceil(rest / perRow);
-    const sizes = Array.from({ length: rows }, (_, row) => Math.floor(rest / rows) + (row < rest % rows ? 1 : 0));
-    return sizes.flatMap((size) => Array(size).fill(12 / size));
-  };
-  // Where each destination card goes: its trip on holidays.html (#trip-<id>).
-  // Ids come from js/holiday-trips.js. A place with no trip of its own opens its section.
-  const tripIds = {
-    "Leh-Ladakh": "leh-ladakh", "Gangtok / Darjeeling": "gangtok-darjeeling", "Shimla / Manali": "kullu-manali",
-    "Lakshadweep": "lakshadweep", "Andaman": "andaman", "Sikkim": "sikkim", "Ooty / Mysore": "ooty-mysore",
-    "Goa": "goa", "Visakhapatnam": "visakhapatnam", "Sundarban": "sundarban",
-    "Singapore": "singapore", "Phuket": "phuket", "Vietnam": "vietnam", "Bali": "bali", "Dubai": "dubai",
-    "Maldives / Mini-Maldives": "maldives", "Thailand": "thailand", "Bangkok / Pattaya": "thailand",
-    "Japan": "japan", "Europe": "europe"
-  };
-  const placeHref = (name) => (tripIds[name] ? `holidays.html#trip-${tripIds[name]}` : "holidays.html#odisha");
-  const destinationHost = document.querySelector("#home-destination-groups");
-  if (destinationHost) {
-    destinationHost.innerHTML = destinationGroups.map((group) => {
-      const wide = spans(group.items.length, 4, 4);
-      const medium = spans(group.items.length, 0, 3);
-      return `
-      <div class="destination-mosaic-group" data-destination-group="${group.key}" role="group" aria-label="${group.title}">
-          ${group.items.map((item, index) => `
-            <article class="destination-mosaic-card reveal${index === 0 ? " destination-mosaic-feature" : ""}" data-card-href="${placeHref(item.name)}" style="--span:${index > 4 ? wide[index - 5] : 3};--span-medium:${index ? medium[index - 1] : 12}">
-              <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} destination" width="1000" height="760" loading="lazy" decoding="async">
-              <span class="destination-mosaic-index">${String(index + 1).padStart(2, "0")}</span>
-              <div class="destination-mosaic-copy"><h4>${escapeHtml(item.name)}</h4><p>${escapeHtml(item.description)}</p><a class="destination-mosaic-link" href="${placeHref(item.name)}" aria-label="View ${escapeHtml(item.name)}">View this place <span aria-hidden="true">→</span></a></div>
-            </article>`).join("")}
-      </div>`;
-    }).join("");
+  const explorer = document.querySelector("#dest-explorer");
+  const holidayTrips = window.HOLIDAY_TRIPS?.trips || [];
+  const tabs = destinationTabs.map((tab) => ({
+    ...tab,
+    trips: tab.ids.map((id) => holidayTrips.find((trip) => trip.id === id && trip.image)).filter(Boolean),
+    total: holidayTrips.filter((trip) => trip.category === tab.category).length
+  })).filter((tab) => tab.trips.length);
+
+  if (explorer && tabs.length) {
+    const find = (selector) => explorer.querySelector(selector);
+    const tabBar = find(".dest-tabs");
+    const panel = find(".dest-panel");
+    const list = find(".dest-list");
+    const cards = find(".dest-cards");
+    const viewAll = find(".dest-all");
+    const stage = find(".dest-stage");
+    const info = find(".dest-info");
+
+    const durationOf = (trip) => (trip.days ? `${trip.nights}N / ${trip.days}D` : "Plan on request");
+    const routeOf = (trip) => trip.route.join(" \u2192 ");
+    const altOf = (trip) => `${trip.name}: ${trip.days ? trip.route.slice(0, 4).join(", ") : trip.summary}`;
+    const hrefOf = (trip) => `holidays.html#trip-${trip.id}`;
+    // Plans that are not ready yet show their summary and "Plan on request" instead of days, route and highlights.
+    const detailsOf = (trip) => (trip.days
+      ? `<p class="dest-route">${escapeHtml(routeOf(trip))}</p><ul class="dest-highlights">${trip.highlights.slice(0, 3).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
+      : `<p class="dest-route">${escapeHtml(trip.summary)}</p><p class="dest-request">Plan on request</p>`);
+
+    // Loads a photo; the old one stays on screen until the new one is ready.
+    const preload = (src) => new Promise((resolve) => {
+      const image = new Image();
+      image.onload = image.onerror = () => resolve();
+      image.src = src;
+    });
+
+    let tabIndex = -1;
+    let shownId = "";
+    let request = 0;
+
+    const showTrip = (position, instant = false) => {
+      const trip = tabs[tabIndex].trips[position];
+      list.querySelectorAll(".dest-place").forEach((button, n) => {
+        button.classList.toggle("is-active", n === position);
+        button.setAttribute("aria-pressed", String(n === position));
+      });
+      if (trip.id === shownId) return;
+      shownId = trip.id;
+      const mine = ++request;
+      preload(trip.image).then(() => {
+        if (mine !== request) return;
+        const photo = document.createElement("img");
+        photo.className = "dest-photo";
+        photo.src = trip.image;
+        photo.alt = altOf(trip);
+        photo.width = 1200;
+        photo.height = 800;
+        photo.decoding = "async";
+        const quick = instant || motionQuery.matches;
+        if (quick) photo.classList.add("is-in");
+        stage.insertBefore(photo, info);
+        if (!quick) window.requestAnimationFrame(() => window.requestAnimationFrame(() => photo.classList.add("is-in")));
+        // Once the newest photo is fully in, drop every older one.
+        window.setTimeout(() => {
+          if (mine === request) stage.querySelectorAll(".dest-photo").forEach((old) => { if (old !== photo) old.remove(); });
+        }, quick ? 0 : 520);
+        info.innerHTML = `<div class="dest-info-text"><h3>${escapeHtml(trip.name)}</h3>${detailsOf(trip)}</div>
+          <a class="button button-accent" href="${hrefOf(trip)}" aria-label="View trip: ${escapeHtml(trip.name)}">View trip <span aria-hidden="true">\u2197</span></a>`;
+        info.classList.remove("is-changing");
+        if (!quick) { void info.offsetWidth; info.classList.add("is-changing"); }
+      });
+    };
+
+    const selectTab = (index, instant = false) => {
+      const tab = tabs[index];
+      tabIndex = index;
+      shownId = "";
+      tabBar.querySelectorAll(".dest-tab").forEach((button, n) => {
+        button.setAttribute("aria-selected", String(n === index));
+        button.tabIndex = n === index ? 0 : -1;
+      });
+      panel.setAttribute("aria-labelledby", `dest-tab-${tab.key}`);
+      list.innerHTML = tab.trips.map((trip, n) => `<li><button type="button" class="dest-place" data-position="${n}" aria-pressed="false"><span class="dest-name">${escapeHtml(trip.name)}</span><span class="dest-days">${escapeHtml(durationOf(trip))}</span></button></li>`).join("");
+      cards.innerHTML = tab.trips.map((trip, n) => `
+        <a class="dest-card" href="${hrefOf(trip)}">
+          <img src="${escapeHtml(trip.image)}" alt="${escapeHtml(altOf(trip))}" width="900" height="1100" ${n === 0 ? 'loading="eager"' : 'loading="lazy"'} decoding="async">
+          <span class="dest-badge">${escapeHtml(durationOf(trip))}</span>
+          <span class="dest-card-copy"><strong>${escapeHtml(trip.name)}</strong><span class="dest-route">${escapeHtml(trip.days ? routeOf(trip) : trip.summary)}</span><span class="button button-accent button-small">View trip <span aria-hidden="true">\u2197</span></span></span>
+        </a>`).join("");
+      cards.scrollLeft = 0;
+      viewAll.innerHTML = `View all ${tab.total} ${escapeHtml(tab.allLabel)} trips <span aria-hidden="true">\u2192</span>`;
+      viewAll.href = tab.href;
+      showTrip(0, instant);
+    };
+
+    tabBar.innerHTML = tabs.map((tab, n) => `<button type="button" role="tab" class="dest-tab" id="dest-tab-${tab.key}" aria-controls="dest-panel" aria-selected="false" tabindex="-1" data-tab="${n}">${escapeHtml(tab.label)}</button>`).join("");
+    tabBar.addEventListener("click", (event) => {
+      const button = event.target.closest(".dest-tab");
+      if (button) selectTab(Number(button.dataset.tab));
+    });
+    tabBar.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      let next = tabIndex;
+      if (step) next = (tabIndex + step + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      selectTab(next);
+      tabBar.querySelectorAll(".dest-tab")[next].focus();
+    });
+
+    // Pointing at, focusing or tapping a place makes it the open one. Nothing leaves the page.
+    const pick = (event) => {
+      const button = event.target.closest(".dest-place");
+      if (button) showTrip(Number(button.dataset.position));
+    };
+    list.addEventListener("pointerover", (event) => { if (event.pointerType === "mouse") pick(event); });
+    list.addEventListener("focusin", pick);
+    list.addEventListener("click", pick);
+
+    selectTab(0, true);
+    explorer.classList.add("is-ready");
+    document.querySelector(".dest-fallback")?.setAttribute("hidden", "");
+    // The first photo of every tab loads early; the others load when they are chosen.
+    window.setTimeout(() => tabs.slice(1).forEach((tab) => preload(tab.trips[0].image)), 900);
   }
-
-  // Shows the International or Domestic group.
-  // The destination rows slide by themselves on phones only.
-  document.querySelectorAll("[data-destination-group]").forEach((row) => {
-    autoSlide({
-      row,
-      names: destinationGroups.find((group) => group.key === row.dataset.destinationGroup).items.map((item) => item.name),
-      watch: row,
-      swipes: () => swipeQuery.matches,
-      plays: () => swipeQuery.matches
-    });
-  });
-
-  const showGroup = (selected) => {
-    document.querySelectorAll("[data-destination-filter]").forEach((filter) => {
-      const active = filter.dataset.destinationFilter === selected;
-      filter.classList.toggle("is-active", active);
-      filter.setAttribute("aria-pressed", String(active));
-    });
-    document.querySelectorAll("[data-destination-group]").forEach((group) => {
-      group.hidden = group.dataset.destinationGroup !== selected;
-    });
-    const group = destinationGroups.find((item) => item.key === selected);
-    document.querySelector("#destination-group-title").textContent = group.title;
-    document.querySelector("#destination-count").textContent = `${group.items.length} destinations`;
-  };
-  document.querySelectorAll("[data-destination-filter]").forEach((button) => {
-    button.addEventListener("click", () => showGroup(button.dataset.destinationFilter));
-  });
-  showGroup("international");
 
   // ---- Holiday experience cards ----
   const packageCategory = (name) => data.packageCategories.find((category) => category.name === name);

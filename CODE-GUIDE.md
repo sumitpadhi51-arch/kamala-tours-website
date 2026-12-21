@@ -21,8 +21,8 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 | Section name | What it does | HTML id/class | CSS file | JS file |
 |---|---|---|---|---|
 | Hero | Destination slideshow | `.hero` | `style.css`, `home-premium.css`, `responsive.css`, `animations.css` | `main.js`, `destinations.js` |
-| Discover | Two photos, introduction, tagline ("Domestic and International Tour Operator All Over World"), three facts | `#about-preview` | `home-sections.css` | `home-motion.js` |
-| Destinations | International / Domestic photo mosaic; each card opens its trip on holidays.html; auto-slides on phones | `#destinations` | `home-sections.css` | `home-sections.js`, `inquiry.js` |
+| Discover | Story card (heading, text, two buttons, figures 41 Tours / 8 Eco Retreats / 3 Offices) over a photo mosaic (Konark, Kashmir, Kerala, Dubai, "Since 2009" tile); the figures count up | `#about-preview` | `home-sections.css` | `home-motion.js` |
+| Destinations | Odisha / India / Abroad tabs. Desktop: a list of 6 places controls one large photo with route, highlights and a "View trip" button. Phones: swipeable photo cards. Details come from `js/holiday-trips.js`. | `#destinations` | `home-sections.css` | `holiday-trips.js`, `home-sections.js` |
 | Holiday experiences | Auto-sliding trip cards and featured packages | `#packages` | `home-sections.css`, `style.css` | `home-sections.js`, `main.js`, `inquiry.js` |
 | Why Kamala | Photo and four points | `#why-kamala` | `home-sections.css`, `home-motion.css` | `home-motion.js` |
 | Services | Grid of services | `#services` | `home-sections.css`, `home-motion.css` | `main.js`, `home-motion.js` |
@@ -111,7 +111,7 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 
 | To change | Go to |
 |---|---|
-| Destinations | `js/destinations.js` (`domesticTours`, `internationalTours`). The Home mosaic also has its own name lists, `domesticNames` and `internationalNames`, in `js/home-sections.js`. Where each Home card goes is the `tripIds` list in the same file (the trip id from `js/holiday-trips.js`). |
+| Destinations (Home) | `destinationTabs` at the top of the "Explore destinations" block in `js/home-sections.js`: one list of trip ids per tab (Odisha, India, Abroad). To change a place, swap an id for another trip id from `js/holiday-trips.js`; an id that is not found is skipped. Days, routes, highlights and photos come from that file, so edit them there. Prices are never shown. A trip with `status: "enquiry"` shows its summary and "Plan on request". The "View all N trips" count is worked out from the trips in each category. The Hero and Odisha gallery still use `js/destinations.js`. |
 | Holiday cards (Home) | `js/home-sections.js`, the `experiences` list. Their photos come from `packageCategories` in `js/destinations.js`. |
 | Packages | `js/destinations.js` (`featuredPackages` for Home). The Holidays page uses `js/holiday-trips.js`. |
 | Eco Retreats | `js/holiday-trips.js` (Holidays page). The Home page no longer has an Eco Retreat section. |
@@ -121,9 +121,9 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 | Services | `js/destinations.js` (`services`). The service names also appear in the Header dropdown and Footer of all 7 HTML files. |
 | Hero images (Home) | `js/destinations.js` (`heroDestinations`). The first one is also preloaded at the top of `index.html` and set in `css/style.css` (Home hero). |
 | Banner images (other pages) | `css/style.css`, Inner page banners (`.page-hero-holidays` and so on). The About banner is in `css/about.css`. |
-| Discover photos | The Discover section of `index.html`. |
+| Discover photos and figures | The Discover section of `index.html`. The 41 Tours and 8 Eco Retreats figures must match `js/holiday-trips.js`; update them there if trips change. |
 | Local photos | `assets/images/places/`, listed in `PHOTOS` in `js/destinations.js`. Add the licence to `photo-credits.html`. |
 | Colours | `css/style.css` (Global styles holds the logo palette for every page). Some colours are typed directly into individual rules. |
 | Fonts | The Google Fonts link at the top of every HTML file, and `--font-...` in `css/style.css` (Global styles). |
-| Slide speed (holiday cards, and destinations on phones) | `SLIDE_MS` in `js/home-sections.js` (4000 = 4 seconds). |
+| Slide speed (Holiday experiences cards) | `SLIDE_MS` in `js/home-sections.js` (4000 = 4 seconds). |
 | Slide speed (hero) | `ROTATION_MS` in `js/main.js`. |
