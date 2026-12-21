@@ -1,0 +1,237 @@
+// reviews.js: traveller reviews on Home (a slow row) and Testimonials (a grid), and the "Write a review" form.
+// Reviews come from js/reviews-data.js. Only approved reviews with text are shown.
+// Review text is always inserted with textContent, never innerHTML, and nothing typed in the form is stored.
+
+(() => {
+  "use strict";
+
+  const all = window.REVIEWS_DATA || [];
+  const visible = all.filter((review) => review && review.approved === true && String(review.text || "").trim());
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const phone = window.matchMedia("(max-width: 760px)");
+
+  // ---- One review card ----
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  };
+
+  const buildCard = (review) => {
+    const card = el("article", "review-card");
+    card.append(el("span", "review-quote", "\u201C"));
+    const rating = Number(review.rating);
+    if (rating >= 1 && rating <= 5) {
+      const stars = el("p", "review-stars", "\u2605".repeat(rating) + "\u2606".repeat(5 - rating));
+      stars.setAttribute("aria-label", `${rating} out of 5 stars`);
+      card.append(stars);
+    }
+    const text = el("p", "review-text", String(review.text).trim());
+    card.append(text);
+    const more = el("button", "review-more", "Read more");
+    more.type = "button";
+    more.hidden = true;
+    more.setAttribute("aria-expanded", "false");
+    more.addEventListener("click", () => {
+      const open = card.classList.toggle("is-expanded");
+      more.textContent = open ? "Show less" : "Read more";
+      more.setAttribute("aria-expanded", String(open));
+    });
+    card.append(more);
+    const foot = el("footer", "review-foot");
+    foot.append(el("span", "review-avatar", String(review.name || "?").trim().charAt(0).toUpperCase()));
+    const who = el("p", "review-who");
+    who.append(el("strong", "", String(review.name || "")));
+    const detail = [review.trip, review.source].map((part) => String(part || "").trim()).filter(Boolean).join(" \u00B7 ");
+    if (detail) who.append(el("span", "", detail));
+    foot.append(who);
+    card.append(foot);
+    return card;
+  };
+
+  // Shows "Read more" only on cards whose text is longer than five lines.
+  const markLongCards = (root) => root.querySelectorAll(".review-card:not(.is-expanded)").forEach((card) => {
+    const text = card.querySelector(".review-text");
+    const more = card.querySelector(".review-more");
+    if (text && more) more.hidden = text.scrollHeight <= text.clientHeight + 1;
+  });
+
+  // ---- Home: the row of cards ----
+  const marquee = document.querySelector("#reviews-marquee");
+  const emptyHome = document.querySelector("#reviews-empty");
+  if (marquee) {
+    if (!visible.length) {
+      marquee.hidden = true;
+    } else {
+      if (emptyHome) emptyHome.hidden = true;
+      marquee.hidden = false;
+      const track = el("div", "reviews-track");
+      track.setAttribute("role", "list");
+      const controls = el("div", "reviews-controls container");
+      const pause = el("button", "reviews-pause");
+      pause.type = "button";
+      pause.setAttribute("aria-pressed", "false");
+      pause.setAttribute("aria-label", "Pause moving reviews");
+      pause.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-pause" d="M8 5v14M16 5v14"/><path class="icon-play" d="M8 5l11 7-11 7z"/></svg>';
+      controls.append(pause);
+      marquee.after(controls);
+      let paused = false;
+      let hold = 0;
+
+      const build = () => {
+        track.innerHTML = "";
+        track.style.removeProperty("--duration");
+        marquee.classList.remove("is-static", "is-swipe");
+        visible.forEach((review) => {
+          const item = buildCard(review);
+          item.setAttribute("role", "listitem");
+          track.append(item);
+        });
+        if (!track.isConnected) marquee.append(track);
+        const edge = document.querySelector("#testimonials .container")?.getBoundingClientRect().left || 0;
+        marquee.style.setProperty("--edge", `${Math.round(edge)}px`);
+        const swipe = phone.matches || reduceMotion.matches;
+        controls.hidden = swipe;
+        markLongCards(track);
+        if (swipe) { marquee.classList.add("is-swipe"); return; }
+        const setWidth = track.scrollWidth;
+        if (setWidth <= marquee.clientWidth) { marquee.classList.add("is-static"); controls.hidden = true; return; }
+        // A second copy makes the loop seamless. It is hidden from screen readers and the keyboard.
+        [...track.children].forEach((card) => {
+          const copy = card.cloneNode(true);
+          copy.setAttribute("aria-hidden", "true");
+          copy.setAttribute("inert", "");
+          copy.classList.add("is-clone");
+          copy.querySelectorAll("button").forEach((button) => { button.tabIndex = -1; });
+          track.append(copy);
+        });
+        track.style.setProperty("--duration", `${Math.round(setWidth / 40)}s`);
+      };
+
+      const setPaused = (value) => { track.classList.toggle("is-paused", value); };
+      const applyPause = () => setPaused(paused);
+      pause.addEventListener("click", () => {
+        paused = !paused;
+        pause.setAttribute("aria-pressed", String(paused));
+        pause.setAttribute("aria-label", paused ? "Play moving reviews" : "Pause moving reviews");
+        applyPause();
+      });
+      // Hovering, keyboard focus and touch hold the row still; letting go resumes it (unless paused by the button).
+      marquee.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") setPaused(true); });
+      marquee.addEventListener("pointerleave", () => { if (!marquee.querySelector(":focus-within")) applyPause(); });
+      marquee.addEventListener("focusin", () => setPaused(true));
+      marquee.addEventListener("focusout", () => window.setTimeout(() => { if (!marquee.contains(document.activeElement)) applyPause(); }, 0));
+      marquee.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse") return;
+        window.clearTimeout(hold);
+        setPaused(true);
+      });
+      const release = (event) => { if (event.pointerType !== "mouse") hold = window.setTimeout(applyPause, 2500); };
+      marquee.addEventListener("pointerup", release);
+      marquee.addEventListener("pointercancel", release);
+      marquee.addEventListener("click", (event) => { if (event.target.closest(".review-more")) setPaused(true); });
+
+      build();
+      let resizeTimer = 0;
+      window.addEventListener("resize", () => { window.clearTimeout(resizeTimer); resizeTimer = window.setTimeout(build, 200); });
+      phone.addEventListener?.("change", build);
+      reduceMotion.addEventListener?.("change", build);
+    }
+  }
+
+  // ---- Testimonials: the card grid ----
+  const grid = document.querySelector("#reviews-grid");
+  const emptyPage = document.querySelector("#reviews-grid-empty");
+  if (grid) {
+    if (!visible.length) {
+      grid.hidden = true;
+    } else {
+      if (emptyPage) emptyPage.hidden = true;
+      grid.hidden = false;
+      grid.replaceChildren(...visible.map((review, index) => {
+        const card = buildCard(review);
+        card.classList.add("reveal");
+        card.style.setProperty("--reveal-delay", `${(index % 3) * 100}ms`);
+        return card;
+      }));
+      markLongCards(grid);
+      window.addEventListener("resize", () => markLongCards(grid));
+    }
+  }
+
+  // ---- Write a review: sent through WhatsApp ----
+  const form = document.querySelector("#review-form");
+  if (!form) return;
+  const number = window.SITE_CONFIG?.whatsappNumber || "919090132915";
+  const company = window.SITE_CONFIG?.companyName || "Kamala Tours And Event";
+  const fields = {
+    name: form.elements.name,
+    trip: form.elements.trip,
+    review: form.elements.review,
+    consent: form.elements.consent
+  };
+  const ratingInputs = [...form.querySelectorAll("input[name='rating']")];
+  const counter = form.querySelector("#review-count");
+  const status = form.querySelector("#review-status");
+
+  const showError = (key, message) => {
+    const holder = form.querySelector(`[data-error-for="${key}"]`);
+    if (holder) holder.textContent = message;
+    const control = key === "rating" ? form.querySelector("#review-rating") : fields[key];
+    if (control) control.setAttribute("aria-invalid", message ? "true" : "false");
+  };
+  const checks = {
+    name: () => { const value = fields.name.value.trim(); return value.length >= 2 && value.length <= 60 ? "" : "Please enter your name (2 to 60 characters)."; },
+    trip: () => (fields.trip.value.trim().length <= 80 ? "" : "Please keep this to 80 characters or fewer."),
+    rating: () => (ratingInputs.some((input) => input.checked) ? "" : "Please choose a rating from 1 to 5."),
+    review: () => { const value = fields.review.value.trim(); return value.length >= 20 && value.length <= 600 ? "" : "Please write between 20 and 600 characters."; },
+    consent: () => (fields.consent.checked ? "" : "Please tick the box to confirm.")
+  };
+  const validate = (key) => { const message = checks[key](); showError(key, message); return !message; };
+
+  const updateCounter = () => { counter.textContent = `${fields.review.value.length} / 600`; };
+  fields.review.addEventListener("input", updateCounter);
+  updateCounter();
+  Object.keys(fields).forEach((key) => fields[key].addEventListener("blur", () => validate(key)));
+  ratingInputs.forEach((input) => input.addEventListener("change", () => validate("rating")));
+  fields.consent.addEventListener("change", () => validate("consent"));
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const keys = ["name", "trip", "rating", "review", "consent"];
+    const failed = keys.filter((key) => !validate(key));
+    status.replaceChildren();
+    if (failed.length) {
+      const first = failed[0] === "rating" ? ratingInputs[0] : fields[failed[0]];
+      first.focus();
+      return;
+    }
+    const rating = ratingInputs.find((input) => input.checked).value;
+    const message = [
+      `Hello ${company},`,
+      "",
+      "I would like to share a review.",
+      "",
+      `Name: ${fields.name.value.trim()}`,
+      `Trip or service: ${fields.trip.value.trim() || "Not given"}`,
+      `Rating: ${rating} out of 5`,
+      "Review:",
+      fields.review.value.trim(),
+      "",
+      "I confirm: This is my own experience and I agree to it being published on this website."
+    ].join("\n");
+    const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+    const popup = window.open(url, "_blank");
+    if (popup) {
+      popup.opener = null;
+    } else {
+      // The pop-up was blocked: offer a normal link and keep everything the visitor typed.
+      const link = el("a", "", "Open WhatsApp with my review");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      status.append(el("span", "", "Your browser blocked the WhatsApp tab. "), link);
+    }
+  });
+})();

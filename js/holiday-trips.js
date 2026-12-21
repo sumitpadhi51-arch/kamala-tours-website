@@ -14,6 +14,9 @@
   const day = (title, text, stay = "") => ({ title, text, stay });
   const demo = (price, unit = "per person") => ({ price, unit, priceType: "demo" });
 
+  // Eco Retreat stays share the same shape. `highlights` lets the search and the details panel use the place names.
+  const ecoRetreat = (item) => ({ category: "eco-retreat", status: "enquiry", ...demo(5500, "per night"), highlights: item.places.map(([name]) => name), ...item });
+
   const CAR_INCLUDES = ["Accommodation in your chosen hotel category", "Breakfast", "Sightseeing as per the itinerary", "Transport by car as per the itinerary", "Interstate taxes, permits, parking, tolls and fuel"];
   const CAR_EXCLUDES = ["Air and train fares", "Meals not mentioned in the itinerary", "Monument entry fees", "Tips to the driver", "Anything not listed in the inclusions"];
   const INTL_EXCLUDES = ["Photo and video charges", "Beverages", "Tips and gratuities", "Personal expenses", "Services not included in the itinerary", "Domestic fares within India"];
@@ -49,7 +52,7 @@
     },
     {
       id: "odisha-tour-5-days", category: "odisha", status: "itinerary", name: "Odisha Tour with Chilika", nights: 4, days: 5, ...demo(14000),
-      image: P + "puri.jpg", tags: ["heritage", "nature", "family"],
+      image: P + "puri-beach-sunrise.jpg", tags: ["heritage", "nature", "family"],
       route: ["Bhubaneswar", "Puri", "Konark", "Chilika"],
       summary: "Temples, caves, craft villages and a dolphin-spotting boat ride on Chilika Lake.",
       highlights: ["Chausathi Yogini Temple", "Dhauli rock edicts", "Konark Sun Temple", "Irrawaddy dolphins at Chilika", "Raghurajpur Pattachitra village"],
@@ -64,7 +67,7 @@
     },
     {
       id: "puri-konark-satapada", category: "odisha", status: "itinerary", name: "Puri, Konark & Satapada", nights: 5, days: 6, ...demo(16500),
-      image: P + "chilika.jpg", tags: ["heritage", "nature", "family"],
+      image: P + "chilika-satapada.jpg", tags: ["heritage", "nature", "family"],
       route: ["Puri", "Konark", "Satapada", "Bhubaneswar"],
       summary: "An unhurried stay in Puri with day trips to Konark and Chilika, ending in Bhubaneswar.",
       highlights: ["Puri's local temples", "Konark Sun Temple", "Chandrabhaga beach", "Dolphins at Satapada", "Pipli and Raghurajpur crafts"],
@@ -96,7 +99,7 @@
     },
     {
       id: "koraput-tour", category: "odisha", status: "itinerary", name: "Koraput Tour", nights: 3, days: 4, ...demo(11000),
-      image: P + "koraput.jpg", tags: ["nature", "tribal"],
+      image: P + "koraput-deomali.jpg", tags: ["nature", "tribal"],
       route: ["Koraput", "Nandapur", "Deomali", "Damanjodi", "Gupteswar"],
       summary: "Waterfalls, hill views, temples and tribal heritage around Koraput.",
       highlights: ["Sabara Srikhetra temple", "Kolab reservoir", "Deomali peak", "Rani Duduma waterfall", "Gupteswar temple"],
@@ -110,7 +113,7 @@
     },
     {
       id: "odisha-vizag", category: "odisha", status: "itinerary", name: "Odisha & Vizag", nights: 6, days: 7, ...demo(22500),
-      image: P + "odisha-vizag.jpg", tags: ["heritage", "nature", "family"],
+      image: P + "araku-valley.jpg", tags: ["heritage", "nature", "family"],
       route: ["Puri", "Chilika", "Konark", "Bhubaneswar", "Visakhapatnam", "Araku Valley"],
       summary: "Puri, Chilika and Bhubaneswar, then the coast and hills around Visakhapatnam.",
       highlights: ["Chilika boat cruise", "Konark Sun Temple", "Araku Valley train journey", "Borra Caves", "Simhachalam temple"],
@@ -127,8 +130,8 @@
     },
     { id: "puri-bhubaneswar", category: "odisha", status: "enquiry", name: "Puri & Bhubaneswar", nights: 2, days: 3, ...demo(7000), image: P + "puri-temple.jpg", tags: ["heritage", "short-break"], route: ["Puri", "Bhubaneswar"], summary: "A short temple-and-coast trip between Puri and Bhubaneswar." },
     { id: "odisha-wildlife", category: "odisha", status: "enquiry", name: "Odisha Wildlife Tour", nights: 8, days: 9, ...demo(28000), image: P + "odisha-wildlife.jpg", tags: ["nature", "wildlife"], route: ["Odisha"], summary: "A longer trip for forests and wildlife across Odisha." },
-    { id: "tribal-tour", category: "odisha", status: "enquiry", name: "Tribal Tour of Odisha", nights: 11, days: 12, ...demo(36000), image: null, photoSubject: "tribal village, weekly market or craft scene in southern Odisha", tags: ["tribal"], route: ["Odisha"], summary: "A longer journey through Odisha's tribal regions." },
-    { id: "olive-ridley", category: "odisha", status: "enquiry", name: "Olive Ridley Tour", nights: 5, days: 6, ...demo(18000), image: null, photoSubject: "Olive Ridley turtles on an Odisha beach", tags: ["nature", "wildlife"], route: ["Odisha coast"], summary: "A coastal trip planned around the Olive Ridley turtles." },
+    { id: "tribal-tour", category: "odisha", status: "enquiry", name: "Tribal Tour of Odisha", nights: 11, days: 12, ...demo(36000), image: P + "tribal-dongria-kondh.jpg", tags: ["tribal"], route: ["Odisha"], summary: "A longer journey through Odisha's tribal regions." },
+    { id: "olive-ridley", category: "odisha", status: "enquiry", name: "Olive Ridley Tour", nights: 5, days: 6, ...demo(18000), image: P + "olive-ridley-hatchlings.jpg", tags: ["nature", "wildlife"], route: ["Odisha coast"], summary: "A coastal trip planned around the Olive Ridley turtles." },
     { id: "jagannath-gangasagar", category: "odisha", status: "enquiry", name: "Jagannath Dham with Gangasagar", nights: 5, days: 6, ...demo(19500), image: P + "jagannath-gangasagar.jpg", tags: ["pilgrimage"], route: ["Puri", "Gangasagar"], summary: "A pilgrimage linking Puri's Jagannath Dham and Gangasagar." },
     { id: "odisha-chhattisgarh", category: "odisha", status: "enquiry", name: "Odisha & Chhattisgarh", nights: 13, days: 14, ...demo(42000), image: P + "odisha-chhattisgarh.jpg", tags: ["nature", "tribal"], route: ["Odisha", "Chhattisgarh"], summary: "A two-week journey across Odisha and neighbouring Chhattisgarh." },
 
@@ -169,7 +172,7 @@
     },
     {
       id: "gangtok-darjeeling", category: "domestic", status: "itinerary", name: "Gangtok & Darjeeling", nights: 5, days: 6, price: 23000, unit: "per person + 5% GST", priceType: "previous-site",
-      image: P + "darjeeling.jpg", tags: ["mountains", "honeymoon", "family"],
+      image: P + "darjeeling-batasia-loop.jpg", tags: ["mountains", "honeymoon", "family"],
       route: ["Darjeeling", "Lamahatta", "Gangtok", "Tsomgo Lake"],
       summary: "Tea gardens and Himalayan views in Darjeeling, then Gangtok and Tsomgo Lake.",
       highlights: ["Tiger Hill sunrise (optional)", "Batasia Loop", "Peshok tea gardens", "Tsomgo (Changu) Lake", "Nathula Pass (optional)"],
@@ -269,12 +272,12 @@
       ],
       inclusions: CAR_INCLUDES, exclusions: CAR_EXCLUDES, notes: []
     },
-    { id: "goa", category: "domestic", status: "enquiry", name: "Goa", ...demo(14000), image: U("photo-1519046904884-53103b34b206"), tags: ["beach", "honeymoon"], route: ["Goa"], summary: "A coastal break with time for beaches, markets and quiet evenings." },
+    { id: "goa", category: "domestic", status: "enquiry", name: "Goa", ...demo(14000), image: P + "goa-palolem.jpg", tags: ["beach", "honeymoon"], route: ["Goa"], summary: "A coastal break with time for beaches, markets and quiet evenings." },
     { id: "andaman", category: "domestic", status: "enquiry", name: "Andaman", ...demo(29000), image: P + "andaman.jpg", tags: ["beach", "honeymoon"], route: ["Andaman Islands"], summary: "Clear water, forested islands and long beaches." },
     { id: "lakshadweep", category: "domestic", status: "enquiry", name: "Lakshadweep", ...demo(34000), image: P + "lakshadweep.jpg", tags: ["beach"], route: ["Lakshadweep"], summary: "Quiet coral islands surrounded by clear lagoons." },
     { id: "sikkim", category: "domestic", status: "enquiry", name: "Sikkim", ...demo(22500), image: P + "sikkim.jpg", tags: ["mountains"], route: ["Sikkim"], summary: "Mountain scenery, monasteries and high-altitude lakes." },
     { id: "ooty-mysore", category: "domestic", status: "enquiry", name: "Ooty & Mysore", ...demo(17500), image: P + "ooty.jpg", tags: ["mountains", "family"], route: ["Mysore", "Ooty"], summary: "Mysore's palace city paired with the Nilgiri hills." },
-    { id: "visakhapatnam", category: "domestic", status: "enquiry", name: "Visakhapatnam", ...demo(12000), image: P + "vizag.jpg", tags: ["beach", "family"], route: ["Visakhapatnam"], summary: "Beaches and hill viewpoints on the Andhra coast." },
+    { id: "visakhapatnam", category: "domestic", status: "enquiry", name: "Visakhapatnam", ...demo(12000), image: P + "visakhapatnam-rk-beach.jpg", tags: ["beach", "family"], route: ["Visakhapatnam"], summary: "Beaches and hill viewpoints on the Andhra coast." },
     { id: "sundarban", category: "domestic", status: "enquiry", name: "Sundarban", ...demo(11500), image: P + "sundarban.jpg", tags: ["nature", "wildlife"], route: ["Sundarban"], summary: "Boat journeys through mangrove waterways." },
 
     /* ---------- INTERNATIONAL ---------- */
@@ -352,15 +355,57 @@
     { id: "spain", category: "international", status: "enquiry", name: "Spain", ...demo(148000), image: P + "spain.jpg", tags: ["city", "heritage"], route: ["Spain"], summary: "Architecture, coast and city evenings." },
     { id: "europe", category: "international", status: "enquiry", name: "Europe", ...demo(185000), image: P + "europe.jpg", tags: ["city"], route: ["Multi-country"], summary: "A multi-stop journey built around the countries you choose." },
 
-    /* ---------- ECO RETREATS (demo rate is per night) ---------- */
-    { id: "eco-konark", category: "eco-retreat", status: "enquiry", name: "Konark Eco Retreat", ...demo(5500, "per night"), image: P + "konark-wheel.jpg", tags: ["nature"], route: ["Konark"], summary: "An Eco Retreat stay near Konark." },
-    { id: "eco-sonapur", category: "eco-retreat", status: "enquiry", name: "Sonapur Eco Retreat", ...demo(5500, "per night"), image: P + "gopalpur.jpg", tags: ["nature", "beach"], route: ["Sonapur"], summary: "A coastal retreat at Sonapur." },
-    { id: "eco-talamali", category: "eco-retreat", status: "enquiry", name: "Talamali Eco Retreat", ...demo(5500, "per night"), image: P + "sunabeda.jpg", tags: ["nature"], route: ["Talamali"], summary: "A nature-focused stay around Talamali." },
-    { id: "eco-kolab", category: "eco-retreat", status: "enquiry", name: "Kolab Eco Retreat", ...demo(5500, "per night"), image: P + "kolab.jpg", tags: ["nature"], route: ["Kolab"], summary: "A retreat near the Kolab reservoir." },
-    { id: "eco-kusumbandha", category: "eco-retreat", status: "enquiry", name: "Kusumbandha Eco Retreat", ...demo(5500, "per night"), image: P + "similipal.jpg", tags: ["nature"], route: ["Kusumbandha"], summary: "A quiet nature break at Kusumbandha." },
-    { id: "eco-satkosia", category: "eco-retreat", status: "enquiry", name: "Satkosia Eco Retreat", ...demo(5500, "per night"), image: P + "satkosia.jpg", tags: ["nature"], route: ["Satkosia"], summary: "River and forest landscapes around Satkosia." },
-    { id: "eco-daringbadi", category: "eco-retreat", status: "enquiry", name: "Daringbadi Eco Retreat", ...demo(5500, "per night"), image: P + "daringbadi.jpg", tags: ["nature", "mountains"], route: ["Daringbadi"], summary: "A hill retreat in Daringbadi." },
-    { id: "eco-hirakud", category: "eco-retreat", status: "enquiry", name: "Hirakud Eco Retreat", ...demo(5500, "per night"), image: P + "hirakud.jpg", tags: ["nature"], route: ["Hirakud"], summary: "A stay by the Hirakud reservoir." }
+    /* ---------- ECO RETREATS (demo rate is per night) ----------
+       places: what to visit from each retreat, with the distance listed by Odisha Tourism (bookodisha.com).
+       photoNote: what the photo shows. */
+    ecoRetreat({
+      id: "eco-konark", name: "Konark Eco Retreat", route: ["Konark"], district: "Puri", tags: ["nature", "beach"],
+      image: P + "eco-konark-beach.jpg", photoNote: "Konark beach",
+      summary: "Tented stays on Ramachandi beach, with the Sun Temple a short drive away.",
+      places: [["Ramachandi Temple & Beach", "2.8 km"], ["Chandrabhaga Beach", "3.5 km"], ["Konark Sun Temple", "6 km"], ["Jagannath Dham, Puri", "30 km"], ["Raghurajpur Heritage Village", "35 km"]]
+    }),
+    ecoRetreat({
+      id: "eco-sonapur", name: "Sonapur Eco Retreat", route: ["Sonapur"], district: "Ganjam", tags: ["nature", "beach"],
+      image: P + "eco-sonapur-bahuda.jpg", photoNote: "Bahuda River",
+      summary: "A quiet Blue Flag beach where the Bahuda River meets the Bay of Bengal.",
+      places: [["Sonapur Beach", "At the retreat"], ["Gopalpur-on-Sea", "43 km"], ["Tampara Lake", "48 km"], ["Tara Tarini Temple", "61 km"], ["Rushikulya River Mouth", "61 km"], ["Taptapani Hot Springs", "75 km"]]
+    }),
+    ecoRetreat({
+      id: "eco-talamali", name: "Talamali Eco Retreat", route: ["Talamali"], district: "Koraput", tags: ["nature", "mountains"],
+      image: P + "eco-talamali-deomali.jpg", photoNote: "Deomali hills",
+      summary: "Hill views and cool air in the high country of Koraput, close to Deomali.",
+      places: [["Deomali Hill Peak", "12 km"], ["Galigabadar Waterfall", "15 km"], ["Putsil Valley Viewpoint", "18 km"], ["Sabara Srikhetra Temple", "45 km"], ["Duduma Waterfall", "85 km"]]
+    }),
+    ecoRetreat({
+      id: "eco-kolab", name: "Kolab Eco Retreat", route: ["Kolab"], district: "Koraput", tags: ["nature"],
+      image: P + "kolab.jpg", photoNote: "Kolab dam and garden",
+      summary: "Reservoir views with boating, gardens and Koraput's hills all around.",
+      places: [["Kolab Reservoir & Botanical Garden", "At the retreat"], ["Jeypore Royal Palace", "22 km"], ["Sabara Srikhetra Temple", "43 km"], ["Deomali Hill Peak", "52 km"], ["Gupteswar Cave Shrine", "78 km"]]
+    }),
+    ecoRetreat({
+      id: "eco-kusumbandha", name: "Kusumbandha Eco Retreat", route: ["Kusumbandha"], district: "Mayurbhanj", tags: ["nature", "wildlife"],
+      image: P + "eco-kusumbandha-palpala.jpg", photoNote: "Palpala River, Similipal",
+      summary: "Forest and green valleys beside Similipal, home to tigers and elephants.",
+      places: [["Similipal Tiger Reserve", "10 km"], ["Barehipani Waterfall", "55 km"], ["Joranda Waterfall", "60 km"], ["Kichakeswari Temple, Khiching", "65 km"]]
+    }),
+    ecoRetreat({
+      id: "eco-satkosia", name: "Satkosia Eco Retreat", route: ["Satkosia"], district: "Angul", tags: ["nature", "wildlife"],
+      image: P + "satkosia.jpg", photoNote: "Mahanadi at Satkosia",
+      summary: "The Mahanadi flowing through a deep gorge between forested hills.",
+      places: [["Satkosia Gorge Sanctuary", "2 km"], ["Nilamadhab Temple, Kantilo", "50 km"], ["Tikarapada Crocodile Sanctuary", "57 km"], ["Maniabandha Handloom Village", "64 km"], ["Ansupa Lake", "87 km"]]
+    }),
+    ecoRetreat({
+      id: "eco-daringbadi", name: "Daringbadi Eco Retreat", route: ["Daringbadi"], district: "Kandhamal", tags: ["nature", "mountains"],
+      image: P + "daringbadi.jpg", photoNote: "Daringbadi hills",
+      summary: "Pine forest, coffee gardens and cool hill weather in the Eastern Ghats.",
+      places: [["Hill View Park & Nature Park", "450 m"], ["Coffee & Spice Garden", "3 km"], ["Pine Forest", "3 km"], ["Midubanda Waterfall", "17 km"], ["Lovers Point (Ludubanda)", "18 km"], ["Mandasaru Gorge", "29 km"]]
+    }),
+    ecoRetreat({
+      id: "eco-hirakud", name: "Hirakud Eco Retreat", route: ["Hirakud"], district: "Sambalpur", tags: ["nature"],
+      image: P + "hirakud.jpg", photoNote: "Hirakud reservoir",
+      summary: "Wide reservoir views and sunsets beside one of the longest earthen dams.",
+      places: [["Samaleswari Temple, Sambalpur", "17 km"], ["Hirakud Dam", "19 km"], ["Ghanteswari Temple", "31 km"], ["Leaning Temple of Huma", "44 km"], ["Debrigarh Wildlife Sanctuary", "45 km"]]
+    })
   ];
 
   window.HOLIDAY_TRIPS = {

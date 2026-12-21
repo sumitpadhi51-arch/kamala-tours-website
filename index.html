@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102050">
   <title>Kamala Tours And Event | Thoughtful Journeys, Near and Far</title>
-  <meta name="description" content="Explore domestic, international and Odisha journeys with Kamala Tours And Event. Share your plans and request a tailored travel inquiry.">
+  <meta name="description" content="Explore domestic, international and Odisha journeys with Kamala Tours And Event. Share your plans and request a tailored travel enquiry.">
   <meta property="og:title" content="Kamala Tours And Event | Thoughtful Journeys, Near and Far">
   <meta property="og:description" content="Discover destinations, holidays and travel services with Kamala Tours And Event.">
   <meta property="og:type" content="website">
@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="css/home-premium.css">
   <link rel="stylesheet" href="css/home-sections.css">
   <link rel="stylesheet" href="css/home-motion.css">
+  <link rel="stylesheet" href="css/reviews.css">
   <script src="js/config.js" defer></script>
   <script src="js/destinations.js" defer></script>
   <script src="js/navigation.js" defer></script>
@@ -30,6 +31,8 @@
   <script src="js/holiday-trips.js" defer></script>
   <script src="js/home-sections.js" defer></script>
   <script src="js/home-motion.js" defer></script>
+  <script src="js/reviews-data.js" defer></script>
+  <script src="js/reviews.js" defer></script>
   <script src="js/animations.js" defer></script>
 </head>
 <body data-page="home">
@@ -120,7 +123,7 @@
          Script: js/home-motion.js (figures count up), js/animations.js (fade-up)
          ================================================== -->
     <section class="intro section-pad" id="about-preview" aria-labelledby="discover-title">
-      <div class="discover-wrap">
+      <div class="container discover-wrap">
         <div class="discover-card reveal" style="--reveal-delay:480ms">
           <div class="discover-copy">
             <p class="eyebrow">Discover Kamala Tours And Event</p>
@@ -195,7 +198,7 @@
 
     <!-- ==================================================
          SECTION 05: HOLIDAY EXPERIENCES (#packages)
-         What it does: Auto-sliding trip cards and featured packages
+         What it does: Four holiday panels (one open, the rest narrow) that open in turn
          Styles: css/home-sections.css, css/style.css
          Script: js/home-sections.js, js/main.js, js/inquiry.js
          ================================================== -->
@@ -203,9 +206,6 @@
       <div class="container">
         <div class="section-heading reveal"><div><p class="eyebrow">Holiday experiences</p><h2 id="experiences-title">A trip for the way <em>you travel.</em></h2></div><p class="section-lede">Ask us about the itinerary, availability and package details that fit your plans.</p></div>
         <div class="holiday-experience-grid" id="home-package-categories" aria-label="Holiday experiences"></div>
-        <h3 class="package-subhead reveal">Featured holiday packages</h3>
-        <div class="package-grid" id="home-packages"></div>
-        <p class="pricing-note">Contact Us For Package Details</p>
       </div>
     </section>
 
@@ -217,15 +217,15 @@
          ================================================== -->
     <section class="choose-section section-pad" id="why-kamala" aria-labelledby="why-title">
       <div class="container why-layout">
-        <div class="why-photo media-frame reveal-clip" data-parallax="0.04"><img src="assets/images/places/puri.jpg" alt="A camel dressed in bright orange and yellow cloth standing on Puri beach" width="960" height="760" loading="lazy" decoding="async"><span class="why-photo-label">Travel support, from one place</span></div>
+        <div class="why-photo media-frame reveal-clip" data-parallax="0.04"><img src="assets/images/places/puri.jpg" alt="A camel dressed in bright orange and yellow cloth standing on Puri beach" width="960" height="760" loading="lazy" decoding="async"><span class="why-photo-label">Puri Beach, Odisha</span></div>
         <div class="why-content">
-          <div class="section-heading reveal"><div><p class="eyebrow">Why travel with Kamala Tours And Event</p><h2 id="why-title">Clear guidance.<br><em>More time for the journey.</em></h2></div></div>
+          <div class="section-heading reveal"><div><p class="eyebrow">Why travel with us</p><h2 id="why-title">Clear guidance.<br><em>More time for the journey.</em></h2></div></div>
           <p class="why-intro reveal">Bring your destination ideas, dates and questions. We’ll help you explore the next steps for your trip.</p>
           <div class="why-values">
             <article class="why-value reveal"><span class="why-value-number">01</span><div><h3>Travel assistance</h3><p>Ask for help with the arrangements on your itinerary.</p></div></article>
             <article class="why-value reveal"><span class="why-value-number">02</span><div><h3>Domestic and international options</h3><p>Explore destinations across India and beyond.</p></div></article>
-            <article class="why-value reveal"><span class="why-value-number">03</span><div><h3>Multiple travel services</h3><p>Bring flight, cruise, hotel, train, passport and visa inquiries together.</p></div></article>
-            <article class="why-value reveal"><span class="why-value-number">04</span><div><h3>Personalized travel inquiries</h3><p>Share what matters to you so the conversation can start with your plans.</p></div></article>
+            <article class="why-value reveal"><span class="why-value-number">03</span><div><h3>Multiple travel services</h3><p>Bring flight, cruise, hotel, train, passport and visa enquiries together.</p></div></article>
+            <article class="why-value reveal"><span class="why-value-number">04</span><div><h3>Personalised travel enquiries</h3><p>Share what matters to you so the conversation can start with your plans.</p></div></article>
           </div>
           <a class="text-link reveal" href="contact.html#inquiry">Tell us what you have in mind <span aria-hidden="true">→</span></a>
         </div>
@@ -246,16 +246,20 @@
     </section>
 
     <!-- ==================================================
-         SECTION 08: TESTIMONIALS STRIP (#testimonials)
-         What it does: Short link to the testimonials page
-         Styles: css/home-motion.css
-         Script: none
+         SECTION 08: TRAVELLER REVIEWS (#testimonials)
+         What it does: A slow row of approved traveller reviews, a "Write a review" button and a link to all reviews
+         Styles: css/reviews.css
+         Script: js/reviews-data.js (the reviews), js/reviews.js
          ================================================== -->
-    <section class="testimonial-strip" id="testimonials" aria-labelledby="stories-title">
-      <div class="container testimonial-strip-inner reveal">
-        <div><p class="eyebrow">Notes from the road</p><h2 id="stories-title">Traveller stories are <em>coming soon.</em></h2></div>
-        <a class="text-link" href="testimonials.html">Visit testimonials <span aria-hidden="true">→</span></a>
+    <section class="reviews-section" id="testimonials" aria-labelledby="stories-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow">Notes from the road</p><h2 id="stories-title">Stories from <em>our travellers.</em></h2></div>
+          <div class="reviews-actions"><a class="button button-dark" href="testimonials.html#write-review">Write a review <span aria-hidden="true">↗</span></a><a class="text-link" href="testimonials.html">Read all reviews <span aria-hidden="true">→</span></a></div>
+        </div>
       </div>
+      <div class="reviews-marquee" id="reviews-marquee" hidden></div>
+      <div class="container"><p class="reviews-empty" id="reviews-empty">Travelled with us? Be the first to share your story.</p></div>
     </section>
 
     <!-- ==================================================
@@ -289,7 +293,7 @@
        Script: js/animations.js, js/inquiry.js
        ================================================== -->
   <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 4.8 12.2l1.4 1.4 4.8-4.8V20h2V8.8l4.8 4.8 1.4-1.4L12 5Z"/></svg></button>
-  <button class="floating-whatsapp" type="button" data-inquiry="general" aria-label="Send a WhatsApp inquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .14 5.36.14 11.94c0 2.1.55 4.16 1.6 5.98L0 24l6.25-1.64a11.9 11.9 0 0 0 5.83 1.52h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.51-8.46ZM12.09 21.85a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.3c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.9-9.92 9.9Zm5.43-7.41c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5 0 1.48 1.08 2.9 1.23 3.1.15.2 2.12 3.23 5.14 4.53.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35Z"/></svg></button>
+  <button class="floating-whatsapp" type="button" data-inquiry="general" aria-label="Send a WhatsApp enquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .14 5.36.14 11.94c0 2.1.55 4.16 1.6 5.98L0 24l6.25-1.64a11.9 11.9 0 0 0 5.83 1.52h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.51-8.46ZM12.09 21.85a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.3c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.9-9.92 9.9Zm5.43-7.41c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5 0 1.48 1.08 2.9 1.23 3.1.15.2 2.12 3.23 5.14 4.53.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35Z"/></svg></button>
   <div class="inquiry-status" id="inquiry-status" role="status" aria-live="polite"></div>
 </body>
 </html>

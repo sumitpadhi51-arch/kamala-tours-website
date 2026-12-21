@@ -41,23 +41,28 @@
     revealItems.forEach((item) => revealObserver.observe(item));
   }
 
-  // ---- Header hide and show ----
-  // Header: shown over the hero only. Below the hero it stays hidden, also
-  // when scrolling back up.
-  const hero = document.querySelector("main .hero, main .page-hero") || document.querySelector("main h1");
-  if (siteHeader && hero) {
-    let pastHero = false;
+  // ---- Refresh starts at the top ----
+  // After a refresh the page opens at the hero, not at the old scroll spot or a section named in the address.
+  const navType = (performance.getEntriesByType("navigation")[0] || {}).type;
+  if (navType === "reload") {
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    if (window.location.hash) window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    // "instant" so the page's smooth scrolling cannot be interrupted by the browser restoring its old position.
+    const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    toTop();
+    window.addEventListener("load", () => { toTop(); window.setTimeout(toTop, 150); });
+  }
 
+  // ---- Header hide and show ----
+  // Header: shown at the very top of the page only. After a small scroll it
+  // hides, and stays hidden when scrolling back up until the top is reached.
+  const HIDE_AFTER = 40; // pixels scrolled before the header hides
+  if (siteHeader) {
     // Never hide an open menu or a bar the keyboard is in.
     const busy = () => siteHeader.classList.contains("is-menu-open") || siteHeader.querySelector(":focus-visible");
-    const update = () => siteHeader.classList.toggle("is-hidden", pastHero && !busy());
+    const update = () => siteHeader.classList.toggle("is-hidden", window.scrollY > HIDE_AFTER && !busy());
+    update();
 
-    if (supportsObserver) {
-      new IntersectionObserver(([entry]) => {
-        pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-        update();
-      }, { rootMargin: `-${siteHeader.offsetHeight}px 0px 0px 0px` }).observe(hero);
-    }
     // Hides a bar that was kept open by the menu or the keyboard.
     window.addEventListener("scroll", update, { passive: true });
 
