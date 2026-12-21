@@ -32,29 +32,6 @@
   // ---- Service icons ----
   all("#home-services svg > *").forEach((shape) => shape.setAttribute("pathLength", "1"));
 
-  // Eco Retreat: swipeable row with previous / next buttons.
-  // ---- Eco retreat swipe buttons ----
-  const eco = document.querySelector("#eco-retreat-destinations");
-  if (eco) {
-    const controls = document.createElement("div");
-    controls.className = "row-controls";
-    controls.innerHTML = '<button type="button" data-step="-1" aria-label="Previous retreats">←</button><button type="button" data-step="1" aria-label="More retreats">→</button>';
-    eco.after(controls);
-    eco.setAttribute("tabindex", "0");
-    const sync = () => {
-      const [previous, next] = controls.children;
-      previous.disabled = eco.scrollLeft < 5;
-      next.disabled = eco.scrollLeft > eco.scrollWidth - eco.clientWidth - 5;
-    };
-    controls.addEventListener("click", (event) => {
-      const button = event.target.closest("button");
-      if (button) eco.scrollBy({ left: button.dataset.step * eco.clientWidth * 0.8, behavior: reduce ? "auto" : "smooth" });
-    });
-    eco.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync, { passive: true });
-    sync();
-  }
-
   // ---- Scroll-linked effects: Why Kamala line and closing photo zoom ----
   const values = document.querySelector(".why-values");
   const points = all(".why-value");

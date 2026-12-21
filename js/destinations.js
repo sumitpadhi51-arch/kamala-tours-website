@@ -31,7 +31,8 @@ const PHOTOS = {
   ooty: "assets/images/places/ooty.jpg",
   vizag: "assets/images/places/vizag.jpg",
   europe: "assets/images/places/europe.jpg",
-  houseboat: "assets/images/places/houseboat.jpg"
+  houseboat: "assets/images/places/houseboat.jpg",
+  honeymoon: "assets/images/places/honeymoon.jpg"
 };
 const photo = (key) => PHOTOS[key];
 
@@ -52,8 +53,8 @@ window.TRAVEL_DATA = {
     { name: "Domestic packages", tag: "Across India", href: "holidays.html#domestic", image: imageUrl("photo-1598091383021-15ddea10925d", 700) },
     { name: "International packages", tag: "Beyond borders", href: "holidays.html#international", image: imageUrl("photo-1476514525535-07fb3b4ae5f1", 700) },
     { name: "Odisha packages", tag: "Closer to home", href: "holidays.html#odisha", image: photo("bhubaneswar") },
-    { name: "Corporate tours", tag: "Travel together", href: "holidays.html#corporate", image: imageUrl("photo-1542744173-8e7e53415bb0", 700) },
-    { name: "Honeymoon tours", tag: "A journey for two", href: "holidays.html#honeymoon", image: photo("houseboat") }
+    { name: "Corporate tours", tag: "Travel together", href: "holidays.html#corporate", image: photo("andaman") },
+    { name: "Honeymoon tours", tag: "A journey for two", href: "holidays.html#honeymoon", image: photo("honeymoon") }
   ],
   homeDestinationGroups: [
     { title: "Domestic destinations", href: "holidays.html#domestic", items: [
