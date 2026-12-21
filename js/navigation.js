@@ -63,11 +63,7 @@
       toggle?.setAttribute("aria-expanded", "false");
     });
     toggle?.addEventListener("click", () => {
-      if (window.matchMedia("(min-width: 901px)").matches) {
-        // On desktop the Holiday label is also a link to the Holidays page; the menu still opens on hover.
-        if (toggle.dataset.nav === "holidays") window.location.href = "holidays.html";
-        return;
-      }
+      if (window.matchMedia("(min-width: 901px)").matches && !dropdown.querySelector(".nav-dropdown-link")) return;
       dropdown.classList.remove("is-dismissed");
       const willOpen = !dropdown.classList.contains("is-open");
       closeDropdowns(dropdown);
@@ -91,7 +87,8 @@
         menuButton?.focus();
       } else if (activeDropdown) {
         const toggle = activeDropdown.querySelector(".dropdown-toggle");
-        toggle?.focus();
+        const focusTarget = (toggle && toggle.offsetParent !== null) ? toggle : (activeDropdown.querySelector(".nav-dropdown-link") || toggle);
+        focusTarget?.focus();
         activeDropdown.classList.add("is-dismissed");
         toggle?.setAttribute("aria-expanded", "false");
       }

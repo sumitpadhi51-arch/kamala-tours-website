@@ -286,7 +286,7 @@
     if (!grid) return;
     const list = categoryTrips(category);
     const shown = expanded[category] ? list : list.slice(0, PER_CATEGORY);
-    grid.innerHTML = shown.map((trip, index) => cardHtml(trip, { reveal: initial, delay: (index % 3) * 90 })).join("");
+    grid.innerHTML = shown.map((trip, index) => cardHtml(trip, { tile: true, reveal: initial, delay: (index % 3) * 90 })).join("");
     if (initial) observeReveals(grid);
     if (more) {
       more.hidden = list.length <= PER_CATEGORY;
@@ -297,7 +297,7 @@
 
   const renderResults = () => {
     const list = filteredTrips();
-    resultsGrid.innerHTML = list.map((trip) => cardHtml(trip, { showCat: true })).join("");
+    resultsGrid.innerHTML = list.map((trip) => cardHtml(trip, { tile: true, showCat: true })).join("");
     resultsGrid.hidden = list.length === 0;
     resultsEmpty.hidden = list.length !== 0;
     if (!list.length && emptyWhatsApp) {
