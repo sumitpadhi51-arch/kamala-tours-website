@@ -97,7 +97,6 @@ body[data-page="home"] .hero-title-wrap { animation: hero-title-float 5.4s ease-
 /* =========================================
    05. LATER ADJUSTMENTS
 ========================================= */
-body[data-page="home"] .eco-retreat-section { background:linear-gradient(135deg,#eaf3fb,#f1f5f9 56%,#e5eff8); }
 
 @media (max-width:650px) {
 

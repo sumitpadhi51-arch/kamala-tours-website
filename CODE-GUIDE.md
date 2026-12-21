@@ -21,12 +21,11 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 | Section name | What it does | HTML id/class | CSS file | JS file |
 |---|---|---|---|---|
 | Hero | Destination slideshow | `.hero` | `style.css`, `home-premium.css`, `responsive.css`, `animations.css` | `main.js`, `destinations.js` |
-| Discover | Two photos, introduction, three facts | `#about-preview` | `home-sections.css` | `home-motion.js` |
-| Destinations | International / Domestic photo mosaic; auto-slides on phones | `#destinations` | `home-sections.css` | `home-sections.js`, `inquiry.js` |
+| Discover | Two photos, introduction, tagline ("Domestic and International Tour Operator All Over World"), three facts | `#about-preview` | `home-sections.css` | `home-motion.js` |
+| Destinations | International / Domestic photo mosaic; each card opens its trip on holidays.html; auto-slides on phones | `#destinations` | `home-sections.css` | `home-sections.js`, `inquiry.js` |
 | Holiday experiences | Auto-sliding trip cards and featured packages | `#packages` | `home-sections.css`, `style.css` | `home-sections.js`, `main.js`, `inquiry.js` |
 | Why Kamala | Photo and four points | `#why-kamala` | `home-sections.css`, `home-motion.css` | `home-motion.js` |
 | Services | Grid of services | `#services` | `home-sections.css`, `home-motion.css` | `main.js`, `home-motion.js` |
-| Eco Retreat | Swipe row of retreats | `#eco-retreat` | `home-sections.css`, `home-motion.css` | `home-sections.js`, `home-motion.js` |
 | Testimonials strip | Link to the testimonials page | `#testimonials` | `home-motion.css` | none |
 | Closing call to action | Final invitation | `.home-final-cta` | `style.css`, `home-sections.css`, `home-motion.css` | `home-motion.js` |
 
@@ -112,10 +111,10 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 
 | To change | Go to |
 |---|---|
-| Destinations | `js/destinations.js` (`domesticTours`, `internationalTours`). The Home mosaic also has its own name lists, `domesticNames` and `internationalNames`, in `js/home-sections.js`. |
-| Holiday cards (Home) | `js/home-sections.js`, the `experiences` list. Their photos come from `packageCategories` and `ecoRetreatTours` in `js/destinations.js`. |
+| Destinations | `js/destinations.js` (`domesticTours`, `internationalTours`). The Home mosaic also has its own name lists, `domesticNames` and `internationalNames`, in `js/home-sections.js`. Where each Home card goes is the `tripIds` list in the same file (the trip id from `js/holiday-trips.js`). |
+| Holiday cards (Home) | `js/home-sections.js`, the `experiences` list. Their photos come from `packageCategories` in `js/destinations.js`. |
 | Packages | `js/destinations.js` (`featuredPackages` for Home). The Holidays page uses `js/holiday-trips.js`. |
-| Eco Retreats | `js/destinations.js` (`ecoRetreatTours`) for Home; the Holidays page uses `js/holiday-trips.js`. |
+| Eco Retreats | `js/holiday-trips.js` (Holidays page). The Home page no longer has an Eco Retreat section. |
 | About page figures | `js/about-data.js`. Experience is counted from 2009. Add only real numbers. |
 | Team photo | Put the photo in `assets/images/` (8:3, about 1600x600), then change the image in the Meet us section of `about.html`. |
 | Odisha places (About gallery) | `odishaTourDestinations` in `js/destinations.js`. |

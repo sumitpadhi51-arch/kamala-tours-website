@@ -1,4 +1,4 @@
-// home-sections.js: builds the homepage destinations, holiday cards and eco retreat cards.
+// home-sections.js: builds the homepage destinations and holiday experience cards.
 // Used by index.html only.
 
 (() => {
@@ -111,6 +111,17 @@
     const sizes = Array.from({ length: rows }, (_, row) => Math.floor(rest / rows) + (row < rest % rows ? 1 : 0));
     return sizes.flatMap((size) => Array(size).fill(12 / size));
   };
+  // Where each destination card goes: its trip on holidays.html (#trip-<id>).
+  // Ids come from js/holiday-trips.js. A place with no trip of its own opens its section.
+  const tripIds = {
+    "Leh-Ladakh": "leh-ladakh", "Gangtok / Darjeeling": "gangtok-darjeeling", "Shimla / Manali": "kullu-manali",
+    "Lakshadweep": "lakshadweep", "Andaman": "andaman", "Sikkim": "sikkim", "Ooty / Mysore": "ooty-mysore",
+    "Goa": "goa", "Visakhapatnam": "visakhapatnam", "Sundarban": "sundarban",
+    "Singapore": "singapore", "Phuket": "phuket", "Vietnam": "vietnam", "Bali": "bali", "Dubai": "dubai",
+    "Maldives / Mini-Maldives": "maldives", "Thailand": "thailand", "Bangkok / Pattaya": "thailand",
+    "Japan": "japan", "Europe": "europe"
+  };
+  const placeHref = (name) => (tripIds[name] ? `holidays.html#trip-${tripIds[name]}` : "holidays.html#odisha");
   const destinationHost = document.querySelector("#home-destination-groups");
   if (destinationHost) {
     destinationHost.innerHTML = destinationGroups.map((group) => {
@@ -119,10 +130,10 @@
       return `
       <div class="destination-mosaic-group" data-destination-group="${group.key}" role="group" aria-label="${group.title}">
           ${group.items.map((item, index) => `
-            <article class="destination-mosaic-card reveal${index === 0 ? " destination-mosaic-feature" : ""}" data-inquiry="${escapeHtml(item.inquiry)}" style="--span:${index > 4 ? wide[index - 5] : 3};--span-medium:${index ? medium[index - 1] : 12}">
+            <article class="destination-mosaic-card reveal${index === 0 ? " destination-mosaic-feature" : ""}" data-card-href="${placeHref(item.name)}" style="--span:${index > 4 ? wide[index - 5] : 3};--span-medium:${index ? medium[index - 1] : 12}">
               <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} destination" width="1000" height="760" loading="lazy" decoding="async">
               <span class="destination-mosaic-index">${String(index + 1).padStart(2, "0")}</span>
-              <div class="destination-mosaic-copy"><h4>${escapeHtml(item.name)}</h4><p>${escapeHtml(item.description)}</p><button class="destination-mosaic-link" type="button" aria-label="Ask about this place: ${escapeHtml(item.name)}">Ask about this place <span aria-hidden="true">→</span></button></div>
+              <div class="destination-mosaic-copy"><h4>${escapeHtml(item.name)}</h4><p>${escapeHtml(item.description)}</p><a class="destination-mosaic-link" href="${placeHref(item.name)}" aria-label="View ${escapeHtml(item.name)}">View this place <span aria-hidden="true">→</span></a></div>
             </article>`).join("")}
       </div>`;
     }).join("");
@@ -160,12 +171,10 @@
 
   // ---- Holiday experience cards ----
   const packageCategory = (name) => data.packageCategories.find((category) => category.name === name);
-  const ecoLeadImage = data.ecoRetreatTours.find((place) => place.name === "Satkosia")?.image;
   const experiences = [
     { name: "Odisha Tour", tag: "Culture & coast", image: packageCategory("Odisha packages")?.image, description: "Explore Konark, Chilika, Bhubaneswar, Puri and Koraput." },
     { name: "Corporate Trip", tag: "Travel together", image: packageCategory("Corporate tours")?.image, description: "Discuss group travel plans, dates and arrangements for your team." },
-    { name: "Honeymoon Package", tag: "A journey for two", image: packageCategory("Honeymoon tours")?.image, description: "Share the destination and travel dates you have in mind." },
-    { name: "Eco Retreat Odisha", tag: "Nature & retreat", image: ecoLeadImage, description: "Find nature-focused escapes among Odisha’s retreat destinations." }
+    { name: "Honeymoon Package", tag: "A journey for two", image: packageCategory("Honeymoon tours")?.image, description: "Share the destination and travel dates you have in mind." }
   ];
   const tripHref = (name) => `contact.html?destination=${encodeURIComponent(name)}#inquiry`;
   const experienceHost = document.querySelector("#home-package-categories");
@@ -185,15 +194,5 @@
       swipes: () => swipeQuery.matches,
       plays: () => !gridQuery.matches
     });
-  }
-
-  // ---- Eco retreat cards ----
-  const ecoHost = document.querySelector("#eco-retreat-destinations");
-  if (ecoHost) {
-    ecoHost.innerHTML = data.ecoRetreatTours.map((place, index) => `
-      <article class="eco-destination reveal${index === 0 ? " eco-destination-first" : ""}" data-card-href="${tripHref(place.inquiry)}">
-        <img src="${escapeHtml(place.image)}" alt="${escapeHtml(place.name)} in Odisha" width="720" height="560" loading="lazy" decoding="async">
-        <div><span>${String(index + 1).padStart(2, "0")}</span><h3>${escapeHtml(place.name)}</h3><a href="${tripHref(place.inquiry)}" aria-label="Ask about this destination: ${escapeHtml(place.inquiry)}">Ask about this destination <span aria-hidden="true">↗</span></a></div>
-      </article>`).join("");
   }
 })();

@@ -4,13 +4,14 @@
    Contents
      01. WHY KAMALA
      02. SERVICES
-     03. ECO RETREAT
-     04. CLOSING CALL TO ACTION
-     05. SCREEN SIZES FOR SECTIONS 01-04
+     03. CLOSING CALL TO ACTION
+     04. SCREEN SIZES FOR SECTIONS 01-03
      06. DISCOVER
      07. DESTINATIONS
      08. HOLIDAY EXPERIENCES
      09. SCREEN SIZES FOR SECTIONS 06-08
+     10. DISCOVER TAGLINE
+     11. SECTION SPACING
 */
 
 /* =========================================
@@ -51,21 +52,6 @@ body[data-page="home"] .service-grid-home .service-card .text-link { color:var(-
 /* =========================================
    03. ECO RETREAT
 ========================================= */
-body[data-page="home"] .eco-retreat-section { background:linear-gradient(135deg,#eaf3fb,#f1f5f9 56%,#e5eff8); }
-body[data-page="home"] .eco-retreat-heading { display:grid; grid-template-columns:.8fr 1.2fr; align-items:center; gap:clamp(40px,8vw,110px); margin-bottom:36px; }
-body[data-page="home"] .eco-retreat-heading > div > p:not(.eyebrow) { max-width:46ch; color:var(--muted); }
-body[data-page="home"] .eco-retreat-heading .button { margin-top:12px; }
-body[data-page="home"] .eco-retreat-feature { height:clamp(300px,36vw,470px); border-radius:2px; }
-body[data-page="home"] .eco-retreat-feature img { width:100%; height:100%; object-fit:cover; }
-body[data-page="home"] .eco-retreat-destinations { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
-body[data-page="home"] .eco-destination { position:relative; min-height:clamp(150px,16vw,215px); overflow:hidden; color:#fff; background:#081838; }
-body[data-page="home"] .eco-destination > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .7s ease; }
-body[data-page="home"] .eco-destination:hover > img { transform:scale(1.06); }
-body[data-page="home"] .eco-destination::after { position:absolute; inset:0; background:linear-gradient(180deg,transparent,rgba(5,24,26,.76)); content:""; }
-body[data-page="home"] .eco-destination > div { position:absolute; z-index:1; right:13px; bottom:12px; left:15px; }
-body[data-page="home"] .eco-destination > div > span { color:var(--brand-sky); font-size:.62rem; }
-body[data-page="home"] .eco-destination h3 { margin:0; color:#fff; font:500 1.23rem/1.2 var(--font-serif); }
-body[data-page="home"] .eco-destination a { display:inline-block; margin-top:5px; padding:6px 0; color:var(--brand-sky); font:600 .66rem var(--font-body); }
 
 /* =========================================
    04. CLOSING CALL TO ACTION
@@ -82,14 +68,11 @@ body[data-page="home"] .final-cta-copy { max-width:54ch; margin:16px 0 0; color:
   
   
   body[data-page="home"] .service-grid-home { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  body[data-page="home"] .eco-retreat-heading { grid-template-columns:.9fr 1.1fr; }
-  body[data-page="home"] .eco-retreat-destinations { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 @media (max-width:760px) {
-  body[data-page="home"] .why-layout, body[data-page="home"] .eco-retreat-heading { grid-template-columns:1fr; }
+  body[data-page="home"] .why-layout { grid-template-columns:1fr; }
   
   body[data-page="home"] .why-photo { min-height:420px; }
-  body[data-page="home"] .eco-retreat-feature { height:330px; }
   
   
   
@@ -106,13 +89,8 @@ body[data-page="home"] .final-cta-copy { max-width:54ch; margin:16px 0 0; color:
   
   body[data-page="home"] .why-values { grid-template-columns:1fr; }
   body[data-page="home"] .why-value { padding:16px 0; }
-  body[data-page="home"] .eco-retreat-destinations { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-  body[data-page="home"] .eco-destination { min-height:160px; }
   body[data-page="home"] .closing-inner { display:block; }
   body[data-page="home"] .closing-actions { justify-content:flex-start; margin-top:22px; }
-}
-@media (prefers-reduced-motion:reduce) {
-  body[data-page="home"] .eco-destination > img { transition:none; }
 }
 
 /* =========================================
@@ -187,10 +165,9 @@ body[data-page="home"] .experience-panel-more > * { min-height:0; overflow:hidde
 body[data-page="home"] .experience-panel-more p { grid-row:1; width:min(34ch,100%); margin:8px 0 0; color:#eef2f8; font-size:.86rem; }
 body[data-page="home"] .experience-panel-more { grid-template-columns:minmax(0,1fr); }
 body[data-page="home"] .experience-panel-more .text-link { justify-self:start; border:0; color:#9bd8ff; background:transparent; }
-body[data-page="home"] .experience-panel > img, body[data-page="home"] .eco-destination > img { transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+body[data-page="home"] .experience-panel > img { transition:transform .7s cubic-bezier(.2,.7,.2,1); }
 body[data-page="home"] .experience-panel:hover > img { transform:scale(1.05); }
-body[data-page="home"] .experience-panel:hover, body[data-page="home"] .eco-destination:hover { box-shadow:0 14px 34px rgba(0,0,0,.3); }
-body[data-page="home"] .eco-destination:focus-within { outline:3px solid var(--blue); outline-offset:-3px; }
+body[data-page="home"] .experience-panel:hover { box-shadow:0 14px 34px rgba(0,0,0,.3); }
 body[data-page="home"] .slide-controls { display:flex; justify-content:center; align-items:center; gap:4px; margin-top:12px; }
 body[data-page="home"] .slide-controls button { display:grid; width:28px; height:28px; place-items:center; padding:0; border:0; border-radius:50%; color:#9bd8ff; background:transparent; font-size:.66rem; cursor:pointer; }
 body[data-page="home"] .slide-dot::before { width:9px; height:9px; border-radius:50%; background:#6f83ab; content:""; transition:background .25s ease,transform .25s ease; }
@@ -248,4 +225,32 @@ body[data-page="home"] .packages-section .pricing-note { margin-top:18px; color:
 @media (prefers-reduced-motion:reduce) {
   body[data-page="home"] .destination-mosaic-group { animation:none; }
   body[data-page="home"] .destination-mosaic-card > img, body[data-page="home"] .experience-panel, body[data-page="home"] .experience-panel-more { transition:none; }
+}
+
+/* =========================================
+   10. DISCOVER TAGLINE
+========================================= */
+body[data-page="home"] .discover-tagline { display:inline-block; margin:6px 0 0; padding-left:14px; border-left:3px solid var(--brand-red); color:var(--navy); font:800 clamp(1rem,1.5vw,1.2rem)/1.35 var(--font-display); letter-spacing:.01em; }
+body[data-page="home"] .destination-mosaic-link { display:inline-block; text-decoration:none; }
+
+/* =========================================
+   11. SECTION SPACING
+   One vertical rhythm for every section below the hero.
+========================================= */
+body[data-page="home"] .intro,
+body[data-page="home"] .home-destinations,
+body[data-page="home"] .packages-section,
+body[data-page="home"] .choose-section,
+body[data-page="home"] .services-preview { padding-block:clamp(64px,7vw,104px); }
+body[data-page="home"] .testimonial-strip { padding-block:clamp(40px,4.5vw,56px); }
+@media (max-width:760px) {
+  body[data-page="home"] .intro,
+  body[data-page="home"] .home-destinations,
+  body[data-page="home"] .packages-section,
+  body[data-page="home"] .choose-section,
+  body[data-page="home"] .services-preview { padding-block:56px; }
+}
+@media (min-width:761px) and (max-width:980px) {
+  /* Three holiday cards in two columns: the first one spans both. */
+  body[data-page="home"] .experience-panel:first-child { grid-column:span 2; }
 }
