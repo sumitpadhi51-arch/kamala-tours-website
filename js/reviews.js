@@ -68,15 +68,6 @@
       marquee.hidden = false;
       const track = el("div", "reviews-track");
       track.setAttribute("role", "list");
-      const controls = el("div", "reviews-controls container");
-      const pause = el("button", "reviews-pause");
-      pause.type = "button";
-      pause.setAttribute("aria-pressed", "false");
-      pause.setAttribute("aria-label", "Pause moving reviews");
-      pause.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-pause" d="M8 5v14M16 5v14"/><path class="icon-play" d="M8 5l11 7-11 7z"/></svg>';
-      controls.append(pause);
-      marquee.after(controls);
-      let paused = false;
       let hold = 0;
 
       const build = () => {
@@ -92,11 +83,10 @@
         const edge = document.querySelector("#testimonials .container")?.getBoundingClientRect().left || 0;
         marquee.style.setProperty("--edge", `${Math.round(edge)}px`);
         const swipe = reduceMotion.matches;
-        controls.hidden = swipe;
         markLongCards(track);
         if (swipe) { marquee.classList.add("is-swipe"); return; }
         const setWidth = track.scrollWidth;
-        if (setWidth <= marquee.clientWidth) { marquee.classList.add("is-static"); controls.hidden = true; return; }
+        if (setWidth <= marquee.clientWidth) { marquee.classList.add("is-static"); return; }
         // A second copy makes the loop seamless. It is hidden from screen readers and the keyboard.
         [...track.children].forEach((card) => {
           const copy = card.cloneNode(true);
@@ -110,14 +100,8 @@
       };
 
       const setPaused = (value) => { track.classList.toggle("is-paused", value); };
-      const applyPause = () => setPaused(paused);
-      pause.addEventListener("click", () => {
-        paused = !paused;
-        pause.setAttribute("aria-pressed", String(paused));
-        pause.setAttribute("aria-label", paused ? "Play moving reviews" : "Pause moving reviews");
-        applyPause();
-      });
-      // Hovering, keyboard focus and touch hold the row still; letting go resumes it (unless paused by the button).
+      const applyPause = () => setPaused(false);
+      // Hovering a card, keyboard focus and touch hold the row still; letting go resumes it.
       marquee.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") setPaused(true); });
       marquee.addEventListener("pointerleave", () => { if (!marquee.querySelector(":focus-within")) applyPause(); });
       marquee.addEventListener("focusin", () => setPaused(true));
