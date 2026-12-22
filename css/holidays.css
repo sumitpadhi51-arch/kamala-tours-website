@@ -246,7 +246,7 @@ body[data-page="holidays"] .page-hero-content > .hz-search-hint { min-height: 1.
 .trip-dialog-bar { display: flex; flex: 0 0 auto; gap: 12px; padding: 14px 32px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: white; box-shadow: 0 -10px 30px rgba(16, 32, 80, .08); }
 .trip-dialog-bar .button { flex: 1; }
 /* The WhatsApp message notice, moved inside the panel while it is open */
-.trip-dialog .inquiry-status { z-index: 5; right: 20px; bottom: 96px; }
+.trip-dialog .inquiry-status { z-index: 5; right: 20px; bottom: 100px; }
 
 /* =========================================
    11. MOTION
