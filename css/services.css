@@ -1,0 +1,198 @@
+/* services.css
+   Services page only. Every rule starts with body[data-page="services"].
+
+   Contents
+     01. SHARED (scroll offset, icons, labels, buttons)
+     02. BANNER BUTTONS AND BREADCRUMB
+     03. QUICK SERVICE BAR
+     04. BOOKING CARDS
+     05. DOCUMENT PANELS
+     06. HOW IT WORKS
+     07. PLANNING NOTE PHOTO
+     08. FAQ
+     09. CLOSING SECTION
+     10. FORM DIALOG
+     11. PHONES AND MOTION
+*/
+
+/* =========================================
+   01. SHARED
+========================================= */
+body[data-page="services"] { --svc-offset: calc(var(--header-h, 112px) + 16px); }
+/* Menu and quick-bar jumps stop below the header so the whole card shows. */
+body[data-page="services"] #bookings, body[data-page="services"] #documents, body[data-page="services"] #faq, body[data-page="services"] #how-it-works,
+body[data-page="services"] .svc-card, body[data-page="services"] .doc-panel { scroll-margin-top: var(--svc-offset); }
+body[data-page="services"] .svc-icon { display: grid; width: 46px; height: 46px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: var(--brand-blue); background: #fff; box-shadow: 0 6px 16px rgba(6, 20, 36, .22); }
+body[data-page="services"] .svc-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body[data-page="services"] .svc-lede { margin: 0 0 14px; font-size: 1rem; line-height: 1.6; }
+body[data-page="services"] .svc-label { margin: 0 0 8px; font-size: .9375rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+body[data-page="services"] .svc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: auto; }
+body[data-page="services"] .svc-actions .button { min-height: 48px; font-size: .9375rem; }
+body[data-page="services"] .svc-formlink { min-height: 44px; padding: 0 2px; border: 0; color: var(--brand-blue); background: transparent; font-size: .9375rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+body[data-page="services"] .svc-formlink:hover { color: var(--navy); }
+body[data-page="services"] .svc-formlink-light { color: #cfe9f8; }
+body[data-page="services"] .svc-formlink-light:hover { color: #fff; }
+body[data-page="services"] .section-lede { font-size: 1rem; }
+
+/* One steady rhythm between sections: the same space above and below each one. */
+body[data-page="services"] .svc-section, body[data-page="services"] .service-steps, body[data-page="services"] .svc-faq { padding-block: clamp(52px, 6.5vw, 84px); }
+body[data-page="services"] .section-heading { align-items: end; margin-bottom: clamp(24px, 3vw, 36px); }
+body[data-page="services"] .section-heading h2 { margin: 0; }
+body[data-page="services"] .section-heading .eyebrow { margin-bottom: 12px; }
+body[data-page="services"] .section-lede { max-width: 420px; margin: 0; }
+body[data-page="services"] .closing-cta { padding-block: clamp(52px, 6.5vw, 84px); }
+
+/* =========================================
+   02. BANNER BUTTONS AND BREADCRUMB
+========================================= */
+body[data-page="services"] .svc-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+body[data-page="services"] .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #cfe9f8; font-size: .9375rem; }
+body[data-page="services"] .breadcrumb a { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .45); text-underline-offset: 4px; }
+body[data-page="services"] .breadcrumb a:hover { text-decoration-color: #fff; }
+
+/* =========================================
+   03. QUICK SERVICE BAR
+========================================= */
+body[data-page="services"] .svc-bar { position: relative; z-index: 2; border-bottom: 1px solid rgba(16, 32, 80, .1); background: #fff; box-shadow: 0 8px 24px rgba(16, 32, 80, .06); }
+body[data-page="services"] .svc-bar-track { display: flex; justify-content: center; gap: 8px; padding-block: 10px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+body[data-page="services"] .svc-bar-track::-webkit-scrollbar { display: none; }
+body[data-page="services"] .svc-bar a { display: inline-flex; min-height: 48px; flex: 0 0 auto; align-items: center; gap: 9px; padding: 0 18px; border-radius: 999px; color: var(--navy); font-size: .9375rem; font-weight: 700; white-space: nowrap; transition: color .25s ease, background .25s ease; }
+body[data-page="services"] .svc-bar a svg { width: 20px; height: 20px; fill: none; stroke: var(--brand-blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke .25s ease; }
+body[data-page="services"] .svc-bar a:hover, body[data-page="services"] .svc-bar a:focus-visible { color: #fff; background: var(--navy); }
+body[data-page="services"] .svc-bar a:hover svg, body[data-page="services"] .svc-bar a:focus-visible svg { stroke: #fff; }
+
+/* =========================================
+   04. BOOKING CARDS
+========================================= */
+body[data-page="services"] .svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+body[data-page="services"] .svc-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 6px 20px rgba(16, 32, 80, .1); transition: box-shadow .3s ease, transform .3s ease; }
+body[data-page="services"] .svc-card:hover { box-shadow: 0 22px 46px rgba(16, 32, 80, .18); transform: translateY(-4px); }
+body[data-page="services"] .svc-media { position: relative; overflow: hidden; aspect-ratio: 16 / 8; background: #dfe6ea; }
+body[data-page="services"] .svc-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+body[data-page="services"] .svc-card:hover .svc-media img { transform: scale(1.06); }
+body[data-page="services"] .svc-card .svc-icon { position: absolute; top: 14px; left: 14px; }
+body[data-page="services"] .svc-body { display: flex; flex: 1; flex-direction: column; padding: 24px 26px 22px; }
+body[data-page="services"] .svc-body h3 { margin: 0 0 8px; font-size: 1.4rem; }
+body[data-page="services"] .svc-lede { color: var(--muted); }
+body[data-page="services"] .svc-label { color: var(--blue); }
+body[data-page="services"] .svc-points { display: grid; gap: 7px; margin: 0 0 16px; padding: 0; list-style: none; }
+body[data-page="services"] .svc-points li { position: relative; padding-left: 26px; color: var(--ink); font-size: .9375rem; line-height: 1.45; }
+body[data-page="services"] .svc-points li::before { position: absolute; top: .3em; left: 2px; width: 12px; height: 7px; border-bottom: 2px solid var(--brand-blue); border-left: 2px solid var(--brand-blue); content: ""; rotate: -45deg; }
+body[data-page="services"] .svc-send { margin: 0 0 18px; padding: 11px 14px; border-radius: 10px; color: var(--ink); background: #eef5fd; font-size: .9375rem; line-height: 1.5; }
+
+/* =========================================
+   05. DOCUMENT PANELS
+========================================= */
+body[data-page="services"] .svc-docs { background: #eef3f9; }
+body[data-page="services"] .doc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+body[data-page="services"] .doc-panel { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border-radius: 18px; color: #fff; background: linear-gradient(160deg, var(--navy), var(--navy-deep)); box-shadow: 0 18px 44px rgba(16, 32, 80, .22); }
+body[data-page="services"] .doc-media { position: relative; overflow: hidden; aspect-ratio: 16 / 7; background: #0c1a3c; }
+body[data-page="services"] .doc-media img { width: 100%; height: 100%; object-fit: cover; opacity: .92; transition: transform .6s ease; }
+body[data-page="services"] .doc-panel:hover .doc-media img { transform: scale(1.05); }
+body[data-page="services"] .doc-media::after { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 24, 56, .85), rgba(8, 24, 56, 0) 60%); content: ""; }
+body[data-page="services"] .doc-body { position: relative; display: flex; flex: 1; flex-direction: column; padding: 0 clamp(22px, 3.5vw, 36px) clamp(22px, 3.5vw, 32px); }
+body[data-page="services"] .doc-body .svc-icon { z-index: 1; margin-top: -23px; margin-bottom: 14px; }
+body[data-page="services"] .doc-body h3 { margin: 0 0 8px; color: #fff; font-size: 1.6rem; }
+body[data-page="services"] .doc-panel .svc-lede { color: #d6e2ee; }
+body[data-page="services"] .doc-panel .svc-label { color: #9fddf6; }
+body[data-page="services"] .doc-checklist { display: grid; gap: 9px; margin: 0 0 22px; padding: 0; list-style: none; }
+body[data-page="services"] .doc-checklist li { position: relative; padding-left: 28px; color: #fff; font-size: .9375rem; line-height: 1.5; }
+body[data-page="services"] .doc-checklist li::before { position: absolute; top: .35em; left: 2px; width: 12px; height: 7px; border-bottom: 2px solid var(--brand-sky); border-left: 2px solid var(--brand-sky); content: ""; rotate: -45deg; }
+body[data-page="services"] .doc-note { max-width: 760px; margin: 22px 0 0; color: var(--muted); font-size: .9375rem; line-height: 1.6; }
+
+/* =========================================
+   06. HOW IT WORKS
+========================================= */
+body[data-page="services"] .service-steps { color: #fff; background: var(--navy); }
+body[data-page="services"] .service-steps .section-heading h2 { color: #fff; }
+body[data-page="services"] .service-steps-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; border-top: 1px solid rgba(0, 160, 248, .45); list-style: none; counter-reset: step; }
+body[data-page="services"] .service-steps-list li { position: relative; padding: 28px 30px 8px 0; counter-increment: step; }
+body[data-page="services"] .service-steps-list li::before { display: block; margin-bottom: 12px; color: var(--brand-sky); font-family: var(--font-serif, "Playfair Display", serif); font-size: 2.4rem; content: "0" counter(step); }
+body[data-page="services"] .service-steps-list h3 { margin: 0 0 8px; color: #fff; font-size: 1.25rem; }
+body[data-page="services"] .service-steps-list p { margin: 0; color: #d0dce8; font-size: 1rem; line-height: 1.65; }
+
+/* =========================================
+   07. PLANNING NOTE PHOTO
+   The banner uses an airplane wing, so this section has its own photo (Taj Mahal, see photo-credits.html).
+========================================= */
+/* The photo sits on an oversized layer that the scroll effect slides up and down. This keeps it from
+   repeating or showing the colour behind it (the old rule moved a photo that had no spare room). */
+body[data-page="services"] .services-editorial { background: var(--cream); }
+body[data-page="services"] .services-editorial-image { position: relative; min-height: 460px; overflow: hidden; background: #cfe0ee; }
+body[data-page="services"] .services-editorial-image::before { position: absolute; inset: -32px 0; background: url("../assets/images/services/plan-taj-mahal.jpg") center / cover no-repeat; content: ""; transform: translateY(var(--parallax-y, 0px)); will-change: transform; }
+body[data-page="services"] .services-editorial-copy { max-width: 640px; padding: clamp(40px, 6vw, 72px) clamp(28px, 5vw, 80px); }
+body[data-page="services"] .services-editorial-copy h2 { margin-bottom: 14px; }
+
+/* =========================================
+   08. FAQ
+========================================= */
+body[data-page="services"] .faq-list { max-width: 860px; border-top: 1px solid rgba(16, 32, 80, .14); }
+body[data-page="services"] .faq-item { border-bottom: 1px solid rgba(16, 32, 80, .14); }
+body[data-page="services"] .faq-item summary { display: flex; min-height: 56px; align-items: center; justify-content: space-between; gap: 18px; padding: 10px 4px; color: var(--navy); font-size: 1.0625rem; font-weight: 700; line-height: 1.4; cursor: pointer; list-style: none; }
+body[data-page="services"] .faq-item summary::-webkit-details-marker { display: none; }
+body[data-page="services"] .faq-item summary::after { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: var(--brand-blue); background: #eaf3ff; font-size: 1.25rem; font-weight: 600; line-height: 1; content: "+"; transition: rotate .25s ease, background .25s ease; }
+body[data-page="services"] .faq-item[open] summary::after { rotate: 45deg; background: #d6e9ff; }
+body[data-page="services"] .faq-item summary:hover { color: var(--brand-blue); }
+body[data-page="services"] .faq-item p { margin: 0; padding: 0 44px 20px 4px; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+body[data-page="services"] .faq-item p a { color: var(--brand-blue); text-decoration: underline; text-underline-offset: 3px; }
+
+/* =========================================
+   09. CLOSING SECTION
+========================================= */
+body[data-page="services"] .closing-inner h2 { max-width: 16ch; font-size: clamp(2rem, 4.2vw, 3.4rem); }
+body[data-page="services"] .closing-actions .button { min-height: 52px; }
+
+/* =========================================
+   10. FORM DIALOG (opened from "Use a form instead")
+========================================= */
+body[data-page="services"] .service-dialog { width: min(640px, calc(100vw - 32px)); max-height: calc(100svh - 32px); padding: 0; border: 0; border-radius: 14px; color: var(--ink); background: #fff; box-shadow: 0 40px 90px rgba(6, 20, 36, .45); overflow: auto; }
+body[data-page="services"] .service-dialog::backdrop { background: rgba(6, 20, 36, .62); backdrop-filter: blur(3px); }
+body[data-page="services"] .service-form { position: relative; padding: clamp(26px, 5vw, 44px); }
+body[data-page="services"] .service-form h2 { margin: 0 0 24px; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+body[data-page="services"] .service-dialog-close { position: absolute; top: 14px; right: 14px; display: grid; width: 44px; height: 44px; place-items: center; border: 0; border-radius: 50%; color: var(--navy); background: transparent; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+body[data-page="services"] .service-dialog-close:hover { background: #eef3f8; }
+body[data-page="services"]:has(.service-dialog[open]) { overflow: hidden; }
+
+/* =========================================
+   11. PHONES AND MOTION
+========================================= */
+@media (max-width: 900px) {
+  body[data-page="services"] .svc-grid, body[data-page="services"] .doc-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  body[data-page="services"] .svc-bar-track { justify-content: flex-start; }
+  body[data-page="services"] .service-steps-list { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="services"] .service-steps-list li { padding: 18px 0 4px; }
+  body[data-page="services"] .service-steps-list li::before { display: inline-block; margin: 0 12px 0 0; font-size: 1.8rem; }
+  body[data-page="services"] .service-steps-list h3 { display: inline; }
+  body[data-page="services"] .service-steps-list p { margin-top: 6px; }
+}
+@media (max-width: 760px) {
+  body[data-page="services"] .services-editorial-image { min-height: 320px; }
+}
+/* Compact cards on phones: shorter photo, tighter spacing, points as small chips. */
+@media (max-width: 640px) {
+  body[data-page="services"] .svc-media { aspect-ratio: 16 / 6; }
+  body[data-page="services"] .doc-media { aspect-ratio: 16 / 5; }
+  body[data-page="services"] .svc-body { padding: 18px 18px 16px; }
+  body[data-page="services"] .svc-body h3 { font-size: 1.25rem; }
+  body[data-page="services"] .svc-lede { margin-bottom: 10px; }
+  body[data-page="services"] .svc-label { margin-bottom: 6px; }
+  body[data-page="services"] .svc-points { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  body[data-page="services"] .svc-points li { padding: 5px 11px; border-radius: 999px; background: #eef5fd; }
+  body[data-page="services"] .svc-points li::before { display: none; }
+  body[data-page="services"] .svc-send { margin-bottom: 14px; padding: 9px 12px; }
+  body[data-page="services"] .svc-actions { gap: 2px 18px; }
+  body[data-page="services"] .svc-actions .button { width: 100%; }
+  body[data-page="services"] .doc-body { padding: 0 18px 18px; }
+  body[data-page="services"] .doc-checklist { gap: 6px; margin-bottom: 16px; }
+  body[data-page="services"] .section-heading { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 22px; }
+  body[data-page="services"] .services-editorial-image { min-height: 240px; }
+  body[data-page="services"] .services-editorial-copy { padding: 32px 20px 40px; }
+  body[data-page="services"] .svc-hero-actions .button { flex: 1 1 150px; }
+  body[data-page="services"] .faq-item p { padding-right: 4px; }
+  body[data-page="services"] .closing-actions { width: 100%; justify-content: stretch; }
+  body[data-page="services"] .closing-actions .button { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="services"] .svc-card, body[data-page="services"] .svc-media img, body[data-page="services"] .doc-media img, body[data-page="services"] .svc-bar a, body[data-page="services"] .faq-item summary::after { transition: none; }
+  body[data-page="services"] .svc-card:hover, body[data-page="services"] .svc-card:hover .svc-media img, body[data-page="services"] .doc-panel:hover .doc-media img { transform: none; }
+}
