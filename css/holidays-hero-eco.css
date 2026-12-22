@@ -3,7 +3,7 @@
 
    Contents
      01. BANNER
-     02. ECO RETREAT
+     02. ECO RETREAT PHOTO CROP
      03. SCREEN SIZES
 */
 
@@ -45,38 +45,14 @@ body[data-page="holidays"] .hz-hero h1 { margin-bottom: 18px; font-size: clamp(2
 .hz-panel-text strong { color: white; font: 700 1.2rem/1.25 var(--font-display); letter-spacing: -.02em; }
 
 /* =========================================
-   02. ECO RETREAT
+   02. ECO RETREAT PHOTO CROP
 ========================================= */
-.eco-index { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 28px; }
-.eco-index a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; color: var(--navy); background: white; font-size: .84rem; font-weight: 600; transition: border-color .2s ease; }
-.eco-index a:hover { border-color: var(--navy); }
-.eco-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
-.eco-card { display: grid; min-width: 0; grid-template-columns: 36% minmax(0, 1fr); overflow: hidden; border: 1px solid rgba(16, 43, 78, .1); border-radius: var(--radius); background: white; scroll-margin-top: calc(var(--hz-bar-h) + 20px); }
-.eco-card .eco-photo { height: 100%; aspect-ratio: auto; }
-.eco-photo-note { position: absolute; right: 0; bottom: 0; left: 0; padding: 26px 14px 11px; color: white; background: linear-gradient(0deg, rgba(6, 16, 40, .8), transparent); font-size: .74rem; line-height: 1.35; }
-.eco-body { display: flex; min-width: 0; flex-direction: column; padding: 22px 22px 20px; }
-.eco-card h3 { margin-bottom: 2px; font-size: 1.28rem; letter-spacing: -.03em; }
-.eco-district { margin: 0 0 10px; color: var(--blue); font-size: .8rem; font-weight: 600; }
-.eco-summary { margin: 0 0 16px; color: var(--muted); font-size: .86rem; line-height: 1.55; }
-.eco-card h4 { margin: 0 0 4px; color: var(--navy); font: 700 .84rem/1.4 var(--font-body); }
-.eco-places { margin: 0 0 18px; padding: 0; list-style: none; }
-.eco-places li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: .84rem; line-height: 1.4; }
-.eco-places li:last-child { border-bottom: 0; }
-.eco-km { flex: 0 0 auto; color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.eco-body .trip-foot { margin-top: auto; }
-.eco-body .trip-wa svg { fill: currentColor; }
-.eco-source { margin: 22px 0 0; color: var(--muted); font-size: .8rem; }
 /* This photo has a camera date printed along its lower edge, so it is cropped from the top. */
 img[src$="kolab.jpg"] { object-position: center top; }
-.eco-card img[src$="kolab.jpg"] { object-position: 30% top; transform: scale(1.12); transform-origin: 50% 0; }
 
 /* =========================================
    03. SCREEN SIZES
 ========================================= */
-@media (max-width: 1100px) {
-  .eco-list { grid-template-columns: 1fr; }
-}
-
 @media (min-width: 901px) and (max-width: 1180px) {
   .hz-popular button:last-child { display: none; }
 }
@@ -93,18 +69,12 @@ img[src$="kolab.jpg"] { object-position: center top; }
   .hz-hero-lead { margin-bottom: 20px; font-size: .96rem; }
   .hz-popular { flex-wrap: nowrap; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scrollbar-width: none; }
   .hz-popular::-webkit-scrollbar { display: none; }
-  .hz-popular > *, .eco-index > * { flex: 0 0 auto; }
+  .hz-popular > * { flex: 0 0 auto; }
   .hz-panels { height: 190px; gap: 8px; }
   .hz-panel { border-radius: 16px; }
   .hz-panel:hover, .hz-panel:focus-visible { flex-grow: 1; }
   .hz-panel-text { right: 10px; bottom: 12px; left: 12px; font-size: .76rem; }
   .hz-panel-text strong { font-size: .98rem; }
-  .eco-index { flex-wrap: nowrap; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scrollbar-width: none; }
-  .eco-index::-webkit-scrollbar { display: none; }
-  .eco-list { gap: 18px; }
-  .eco-card { grid-template-columns: minmax(0, 1fr); }
-  .eco-card .eco-photo { height: auto; aspect-ratio: 16 / 9; }
-  .eco-body { padding: 18px 18px 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -41,7 +41,7 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 
 ## Holidays (`holidays.html`)
 
-The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLIDAY_TRIPS`). Styles are in `css/holidays.css` and `css/holidays-hero-eco.css`; code is in `js/holidays.js` and `js/holidays-hero-eco.js`. They load only on this page. `holidays-hero-eco.*` run after `holidays.*` and handle the banner's popular searches and the Eco Retreat section.
+The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLIDAY_TRIPS`). Styles are in `css/holidays.css` and `css/holidays-hero-eco.css`; code is in `js/holidays.js` and `js/holidays-hero-eco.js`. They load only on this page. `holidays-hero-eco.*` run after `holidays.*` and handle the banner's popular searches and section jumps.
 
 | Section name | What it does | HTML id/class | CSS file | JS file |
 |---|---|---|---|---|
@@ -53,8 +53,7 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 | International | 13 trips | `#international` | `holidays.css` | `holidays.js` |
 | Honeymoon | Feature section and a swipeable row of honeymoon-tagged trips | `#honeymoon` | `holidays.css` | `holidays.js`, `inquiry.js` |
 | Corporate | Four options, three steps, WhatsApp button | `#corporate` | `holidays.css` | `inquiry.js` |
-| Eco Retreat | All 8 retreats, one card each, with a place-name row that jumps to a card and a list of places with distances | `#eco-retreat`, `#eco-index`, `#eco-list` | `holidays-hero-eco.css` | `holidays-hero-eco.js` (cards drawn from `holiday-trips.js`), `inquiry.js` |
-| Eco Retreat tiles | Eight 3D picture tiles above the Eco Retreat list (the same tile design is used in Honeymoon). Only `.tilt-card` rotates (max 8°, mouse only); `.tilt-wrap` holds the grid position, reveal and perspective | `#eco-tiles`, `.tilt-wrap`, `.tilt-card` | `holidays.css` (section 11B) | `holidays.js` (`renderEcoTiles`, section 08 tilt) |
+| Eco Retreat tiles | Eight 3D picture tiles in the Eco Retreat section, `#eco-retreat` (the same tile design is used in Honeymoon). Only `.tilt-card` rotates (max 8°, mouse only); `.tilt-wrap` holds the grid position, reveal and perspective | `#eco-tiles`, `.tilt-wrap`, `.tilt-card` | `holidays.css` (section 11B) | `holidays.js` (`renderEcoTiles`, section 08 tilt) |
 | Closing call to action | Invitation to inquire | `.closing-cta` | `style.css` | `inquiry.js` |
 | Trip details panel | `<dialog>` with overview, day-by-day, inclusions, WhatsApp and form buttons. Opens from a card or from `holidays.html#trip-<id>` | `#trip-dialog` | `holidays.css` | `holidays.js` |
 
@@ -64,10 +63,9 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 ### Holidays: section backgrounds
 
 - `css/holidays-backgrounds.css` (loaded last, on `holidays.html` only) draws the scene behind each section. It has a numbered contents list, one block per section.
-- Artwork is in `assets/images/backgrounds/`: Konark wheel and waves (Odisha), mountain ridges (Domestic), dotted world map with arcs from Bhubaneswar (International), stars (Honeymoon), grid tile (Corporate), contour lines, hills and tents (Eco Retreat). All are plain SVG; keep each under 40 KB.
+- Artwork is in `assets/images/backgrounds/`: Konark wheel and waves (Odisha), mountain ridges (Domestic), dotted world map with arcs from Bhubaneswar (International), stars (Honeymoon), grid tile (Corporate), contour lines (Eco Retreat). All are plain SVG; keep each under 40 KB.
 - The moon glow and section colours are gradients in the CSS, not files.
 - To change a background, edit its SVG or its block in the CSS. To remove one, delete its block (Corporate's navy steps panel is in block 06). To remove them all, delete the `<link>` in `holidays.html`.
-- `<div class="eco-band">` in `holidays.html` wraps the Eco Retreat place links, list and source note so they can have their own pale blue band.
 - Small blue text needs a background no darker than `#e6f1fc` behind it.
 
 ### Holidays: Honeymoon reveal and rose petals
@@ -81,8 +79,10 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 
 ### Holidays: common changes
 
+- **Change the spacing**: block 14 at the end of `css/holidays.css` sets one scale for every section (`--hz-pad` for top and bottom, `--hz-gap` between blocks, `--hz-art` extra room for the Odisha waves and Domestic mountains).
+
 - **Change a price**: in `js/holiday-trips.js` edit the trip's `price`. Set its `priceType` to `"final"` once confirmed (no label is shown). `"demo"` shows "Demo rate"; `"previous-site"` shows "Rate to be confirmed". When every price is final, set `showDemoLabel` to `false`.
-- **Change the places under an Eco Retreat**: in `js/holiday-trips.js`, find the retreat inside the `ecoRetreat({ ... })` list (for example `id: "eco-konark"`). Edit its `places` list, where each item is `["Place name", "distance"]`. The `summary`, `district` and photo caption (`photoNote`) are in the same entry. The place names also feed search and the details panel. Distances come from Odisha Tourism; do not add places or distances that are not confirmed.
+- **Change an Eco Retreat's places**: in `js/holiday-trips.js`, find the retreat inside the `ecoRetreat({ ... })` list (for example `id: "eco-konark"`). Edit its `places` list, where each item is `["Place name", "distance"]`. The `summary`, `district` and photo caption (`photoNote`) are in the same entry. The places are no longer listed on the page; the names still feed search. Distances come from Odisha Tourism; do not add places or distances that are not confirmed.
 - **Banner popular searches**: the buttons are in `holidays.html` (`data-popular="Puri"`). Use a word that matches a trip name, route or place.
 - **Add or edit a trip**: edit its entry in `js/holiday-trips.js`. Trips with `status: "itinerary"` show the day-by-day plan; `"enquiry"` trips show the summary.
 - **Add a photo**: put a JPEG (about 960px wide, under 250 KB) in `assets/images/places/`, set the trip's `image`, and add the credit to `photo-credits.html`. Trips with `image: null` show a branded placeholder. Do not reuse one photo on two cards. Photos are saved locally in `assets/images/places/`; a few banner and trip photos still load from Unsplash.

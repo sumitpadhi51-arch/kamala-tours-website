@@ -9,7 +9,7 @@
    04. International: dotted world map
    05. Honeymoon: stars and moon glow
    06. Corporate: fine grid and navy steps panel
-   07. Eco Retreat: contour lines, then hills and tents
+   07. Eco Retreat: contour lines
    08. Phones (650px and below)
 
    To remove one background, delete its numbered block.
@@ -22,13 +22,13 @@
 :is(#odisha, #domestic, #international, #honeymoon, #corporate, #eco-retreat) > .hz-wrap { position: relative; z-index: 1; }
 
 /* 02. Odisha */
-#odisha { padding-bottom: 150px; background: linear-gradient(180deg, #fbfcfe 0%, #fbfcfe 45%, #e8f2fd 100%); }
+#odisha { background: linear-gradient(180deg, #fbfcfe 0%, #fbfcfe 45%, #e8f2fd 100%); }
 #odisha::before { content: ""; top: -215px; right: -225px; width: 600px; height: 600px; background: url("../assets/images/backgrounds/konark-wheel.svg") center / contain no-repeat; opacity: .075; }
-#odisha::after { content: ""; right: 0; bottom: -1px; left: 0; height: 130px; background: url("../assets/images/backgrounds/odisha-waves.svg") center bottom / 100% 100% no-repeat; }
+#odisha::after { content: ""; right: 0; bottom: -1px; left: 0; height: calc(var(--hz-pad) + 16px); background: url("../assets/images/backgrounds/odisha-waves.svg") center bottom / 100% 100% no-repeat; }
 
 /* 03. Domestic */
-#domestic { padding-bottom: 270px; background: linear-gradient(180deg, #e6f1fc 0%, #edf5fd 55%, #f8fbff 100%); }
-#domestic::after { content: ""; right: 0; bottom: -1px; left: 0; height: 250px; background: url("../assets/images/backgrounds/domestic-ridges.svg") center bottom / 100% 100% no-repeat; }
+#domestic { background: linear-gradient(180deg, #e6f1fc 0%, #edf5fd 55%, #f8fbff 100%); }
+#domestic::after { content: ""; right: 0; bottom: -1px; left: 0; height: calc(var(--hz-pad) + 24px); background: url("../assets/images/backgrounds/domestic-ridges.svg") center bottom / 100% 100% no-repeat; }
 
 /* 04. International: the white wash keeps the dots away from the heading */
 #international { background: #fbfcfe; }
@@ -46,32 +46,17 @@
 #corporate .hz-steps p { color: #d2deea; }
 #corporate .hz-step-n { color: #102050; background: #fff; }
 
-/* 07. Eco Retreat: contours behind the tiles, then a pale blue band for the lists */
+/* 07. Eco Retreat: contours behind the tiles */
 #eco-retreat { background: #fbfcfe; }
 #eco-retreat::before { content: ""; top: -60px; right: -150px; width: 640px; height: 620px; background: url("../assets/images/backgrounds/contours.svg") center / contain no-repeat; }
-.eco-band { position: relative; margin-bottom: calc(-1 * clamp(52px, 6vw, 88px)); padding: 52px 0 180px; }
-.eco-band::before, .eco-band::after { content: ""; position: absolute; z-index: -1; right: calc(50% - 50vw); left: calc(50% - 50vw); pointer-events: none; }
-.eco-band::before { top: 0; bottom: 0; border-radius: clamp(24px, 4vw, 56px) clamp(24px, 4vw, 56px) 0 0; background: #e6f1fc; }
-.eco-band::after { bottom: 0; height: 150px; background:
-  url("../assets/images/backgrounds/eco-tents.svg") right 8% bottom 30px / 560px auto no-repeat,
-  url("../assets/images/backgrounds/eco-hills.svg") center bottom / 100% 100% no-repeat; }
 
 /* 08. Phones: same colours, smaller and fainter art, kept clear of paragraph text */
 @media (max-width: 650px) {
-  #odisha { padding-bottom: 80px; }
   #odisha::before { top: -92px; right: -80px; width: 210px; height: 210px; opacity: .06; }
-  #odisha::after { height: 68px; }
-  #domestic { padding-bottom: 120px; }
-  #domestic::after { height: 100px; }
-  #international { padding-top: 164px; }
-  #international::before { top: 8px; width: 100%; background: url("../assets/images/backgrounds/world-map.svg") center top / 100% auto no-repeat; }
+  #international::before { top: 4px; right: 8px; left: auto; width: 200px; translate: none; background: url("../assets/images/backgrounds/world-map.svg") center top / 100% auto no-repeat; opacity: .8; }
   #honeymoon::before { height: 380px; opacity: .45; }
   #honeymoon::after { top: -130px; right: -130px; width: 320px; height: 320px; opacity: .7; }
   #honeymoon .hz-honey-copy { position: relative; }
   #corporate::before { opacity: .6; }
   #eco-retreat::before { top: -100px; right: -130px; width: 280px; height: 270px; opacity: .7; }
-  .eco-band { margin-bottom: -44px; padding: 32px 0 110px; }
-  .eco-band::after { height: 90px; background:
-    url("../assets/images/backgrounds/eco-tents.svg") right 16px bottom 18px / 280px auto no-repeat,
-    url("../assets/images/backgrounds/eco-hills.svg") center bottom / 100% 100% no-repeat; }
 }
