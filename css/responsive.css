@@ -104,7 +104,7 @@
   .contact-grid { grid-template-columns: 1fr; gap: 44px; }
   .contact-aside { position: static; }
   .office-grid { grid-template-columns: 1fr 1fr; }
-  .office-card:last-child { grid-column: 1 / -1; }
+  .office-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .special-tour-section, .special-tour-reverse { grid-template-columns: 1fr; }
   .special-tour-reverse .special-tour-image { order: 0; }
   .special-tour-image { min-height: 330px; }

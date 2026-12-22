@@ -380,7 +380,7 @@ h1 em, h2 em { color: var(--blue); font-family: var(--font-serif); font-style: i
 .form-message.is-error { padding: 11px 13px; border: 1px solid #f0c7c4; color: #a31d22; background: #fff5f4; }
 .form-message.is-success { padding: 11px 13px; border: 1px solid #c9e5d6; color: #176644; background: #f4fbf7; }
 .form-message a, .inquiry-status a { text-decoration: underline; text-underline-offset: 2px; }
-.office-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.office-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .office-card { position: relative; min-height: 260px; overflow: hidden; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, border-color .35s ease; }
 .office-card::before { position: absolute; top: -55px; right: -55px; width: 150px; height: 150px; border: 1px solid var(--sand); border-radius: 50%; content: ""; opacity: .55; }
 .office-card:hover { transform: translateY(-5px); border-color: #cfd8de; box-shadow: 0 20px 42px rgba(16, 43, 78, .09); }
@@ -407,3 +407,12 @@ h1 em, h2 em { color: var(--blue); font-family: var(--font-serif); font-style: i
 
 /* Puri temple photo is tall: keep the tower and flag in view when cropped */
 img[src$="puri-temple.jpg"] { object-position: 50% 36% !important; }
+
+/* =========================================
+   Capital Letters: the first letter of every word on every page is a capital.
+   Set once on body so it is inherited; inputs keep what the visitor types, and email addresses stay as written.
+   Anything with its own text-transform (for example the small uppercase labels) keeps it.
+========================================= */
+body { text-transform: capitalize; }
+button { text-transform: inherit; }
+a[href^="mailto:"] { text-transform: none; }
