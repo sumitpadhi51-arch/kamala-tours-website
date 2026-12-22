@@ -61,6 +61,24 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 - **Banner film**: `js/holiday-flight.js` and `css/holiday-flight.css` (section 08) draw the flight film across the whole banner. It loops through Kashmir, Dubai and Singapore with no pause button; visitors who turn on "reduce motion" see a still arrival photo.
 - **View details panel**: content comes from `detailsHtml` in `js/holidays.js`; its look is in `css/holiday-details.css` and the photo tilt in `js/holiday-details.js`.
 
+### Holidays: section backgrounds
+
+- `css/holidays-backgrounds.css` (loaded last, on `holidays.html` only) draws the scene behind each section. It has a numbered contents list, one block per section.
+- Artwork is in `assets/images/backgrounds/`: Konark wheel and waves (Odisha), mountain ridges (Domestic), dotted world map with arcs from Bhubaneswar (International), stars (Honeymoon), grid tile (Corporate), contour lines, hills and tents (Eco Retreat). All are plain SVG; keep each under 40 KB.
+- The moon glow and section colours are gradients in the CSS, not files.
+- To change a background, edit its SVG or its block in the CSS. To remove one, delete its block (Corporate's navy steps panel is in block 06). To remove them all, delete the `<link>` in `holidays.html`.
+- `<div class="eco-band">` in `holidays.html` wraps the Eco Retreat place links, list and source note so they can have their own pale blue band.
+- Small blue text needs a background no darker than `#e6f1fc` behind it.
+
+### Holidays: Honeymoon reveal and rose petals
+
+- `js/holiday-honeymoon.js` and `css/holiday-honeymoon.css` (on `holidays.html` only). The photo opens from the centre, the text rises in, once per page load. Rose petals then fall in a loop while the section is on screen, and start again on each visit. The trip cards are not touched.
+- The script tag must stay above `js/animations.js`: it removes `.reveal` inside the Honeymoon intro so nothing animates twice.
+- Petal count: `const PETALS = { desktop: 14, phone: 7 };` at the top of the script. Set both to `0` to turn the petals off and keep the reveal.
+- To turn off the reveal and petals together, delete the script tag in `holidays.html`.
+- The honeymoon trip row also scrolls by itself, one card every 3s (`STEP_EVERY`), and waits while it is hovered, focused or being swiped. To turn that off, delete the "Auto scroll" block at the end of the script.
+- With "reduce motion" on, or without the script, everything shows immediately.
+
 ### Holidays: common changes
 
 - **Change a price**: in `js/holiday-trips.js` edit the trip's `price`. Set its `priceType` to `"final"` once confirmed (no label is shown). `"demo"` shows "Demo rate"; `"previous-site"` shows "Rate to be confirmed". When every price is final, set `showDemoLabel` to `false`.
