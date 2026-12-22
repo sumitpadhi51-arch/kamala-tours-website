@@ -12,6 +12,6 @@ window.ABOUT_DATA = {
     { value: new Date().getFullYear() - 2009, suffix: "+", label: "Years of experience" },
     { value: 500, suffix: "+", label: "Happy travellers" },
     { value: 50, suffix: "+", label: "Trips arranged" },
-    { value: 3, suffix: "", label: "Offices" }
+    { value: 2, suffix: "", label: "Offices" }
   ]
 };

@@ -21,7 +21,7 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 | Section name | What it does | HTML id/class | CSS file | JS file |
 |---|---|---|---|---|
 | Hero | Destination slideshow | `.hero` | `style.css`, `home-premium.css`, `responsive.css`, `animations.css` | `main.js`, `destinations.js` |
-| Discover | Story card (heading, text, two buttons, figures 41 Tours / 8 Eco Retreats / 3 Offices) over a photo mosaic (Konark, Kashmir, Kerala, Dubai, "Since 2009" tile); the figures count up | `#about-preview` | `home-sections.css` | `home-motion.js` |
+| Discover | Story card (heading, text, two buttons, figures 41 Tours / 8 Eco Retreats / 2 Offices) over a photo mosaic (Konark, Kashmir, Kerala, Dubai, "Since 2009" tile); the figures count up | `#about-preview` | `home-sections.css` | `home-motion.js` |
 | Destinations | Odisha / India / Abroad tabs. Desktop: a list of 6 places controls one large photo with route, highlights and a "View trip" button. Phones: swipeable photo cards. Details come from `js/holiday-trips.js`. | `#destinations` | `home-sections.css` | `holiday-trips.js`, `home-sections.js` |
 | Holiday experiences | Four panels (Odisha Tour, Corporate Trip, Honeymoon Package, Eco Retreat Odisha): one open, three narrow, with four dots. The featured-packages block was removed from the homepage only (all three packages stay on `holidays.html`) | `#packages` | `home-sections.css` | `home-sections.js`, `inquiry.js` |
 | Why travel with us | Photo ("Puri Beach, Odisha") and four numbered points joined by a line that draws as each appears | `#why-kamala` | `home-sections.css`, `home-motion.css` | `home-motion.js` |
@@ -36,7 +36,7 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 | Page banner | Heading, two buttons (Explore holidays, Plan your trip), Konark photo, plane that flies again and again, moving strip of place names (skips "Maldives" and "Darjeeling-Gangtok") | `.about-hero`, `.about-ticker` | `about.css` | `about.js` |
 | Who we are | Circle photos, text, three cards (guidance, mission, vision), four figures | `#who-we-are` | `about.css` | `about.js`, `about-data.js` |
 | How it works | Three steps joined by a line that draws itself | `#how-it-works` | `about.css` | `animations.js` |
-| Meet us | Light section: a map with all three offices pinned and three equal office cards; choosing an office (or "Show on map") flies the map to it, "All offices" zooms back out | `#meet-us`, `#office-map` | `about.css` | `about.js`, `config.js` |
+| Meet us | Light section: a map with both offices pinned and two equal office cards; choosing an office (or "Show on map") flies the map to it, "All offices" zooms back out | `#meet-us`, `#office-map` | `about.css` | `about.js`, `config.js` |
 | Closing call to action | Invitation to inquire | `.closing-cta` | `style.css` | `inquiry.js` |
 
 ## Holidays (`holidays.html`)
