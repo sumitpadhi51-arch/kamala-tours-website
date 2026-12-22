@@ -289,6 +289,34 @@ body[data-page="home"] .why-value:focus-within .why-value-number { scale:1.08; b
   body[data-page="home"] .why-layout { grid-template-columns:minmax(0,1fr); }
   body[data-page="home"] .why-photo { min-height:0; aspect-ratio:16 / 10; }
 }
+/* Sticky photo (desktop): the photo stays in view while the four points scroll past and light up. */
+@media (min-width:901px) {
+  body[data-page="home"] .why-layout { --why-gap:clamp(56px,14vh,140px); align-items:start; }
+  body[data-page="home"] .why-photo { position:sticky; top:calc(var(--header-h) + 16px); height:min(560px,calc(100svh - var(--header-h) - 48px)); min-height:380px; }
+  body[data-page="home"] .why-content { justify-content:flex-start; padding-bottom:clamp(80px,26vh,260px); }   /* keeps the photo pinned while the last point is read */
+  body[data-page="home"] .why-values { gap:var(--why-gap); }
+  body[data-page="home"] .why-value:not(:last-child)::after { height:calc(100% - 44px + var(--why-gap)); }
+}
+
+/* Sticky photo, enhanced: the photo changes with the point being read, drifts in slowly as you scroll,
+   the line fills with the scroll, and points that are not being read are dimmed. js/home-motion.js sets the classes and variables. */
+body[data-page="home"] .why-slides { position:absolute; inset:0; transform:scale(var(--why-zoom,1)); transform-origin:50% 50%; will-change:transform; }
+body[data-page="home"] .why-photo.reveal-clip .why-slide { opacity:0; transition:opacity .9s ease, clip-path .7s cubic-bezier(.2,.7,.2,1); }
+body[data-page="home"] .why-photo.reveal-clip .why-slide.is-active { opacity:1; }
+body[data-page="home"] .why-photo-count { display:none; position:absolute; z-index:1; top:16px; left:16px; padding:7px 12px; border-radius:999px; color:#fff; background:rgba(8,24,56,.72); font:700 .8125rem/1 var(--font-body); letter-spacing:.08em; backdrop-filter:blur(6px); }
+body[data-page="home"] .why-photo-label { z-index:1; transition:opacity .2s ease; }
+body[data-page="home"] .why-photo-label.is-swapping { opacity:0; }
+@media (min-width:901px) {
+  body[data-page="home"] .why-photo-count { display:block; }
+  html.home-motion body[data-page="home"] .why-value > div { transition:opacity .45s ease; }
+  html.home-motion body[data-page="home"] .why-value:not(.is-active) > div { opacity:.42; }
+  html.home-motion body[data-page="home"] .why-value.is-active .why-value-number { scale:1.12; }
+  html.home-motion body[data-page="home"] .why-value.is-active h3 { color:var(--brand-blue); }
+  html.home-motion body[data-page="home"] .why-value:not(:last-child)::after { transform:scaleY(var(--fill,0)); transition:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  body[data-page="home"] .why-photo.reveal-clip .why-slide, body[data-page="home"] .why-photo-label { transition:none; }
+}
 @media (prefers-reduced-motion:reduce) {
   body[data-page="home"] .why-value-number, body[data-page="home"] .why-value h3, body[data-page="home"] .why-value::after { transition:none; }
 }
@@ -334,6 +362,30 @@ body[data-page="home"] .service-grid-home .service-card .text-link:focus-visible
 }
 @media (prefers-reduced-motion:reduce) {
   body[data-page="home"] .service-grid-home .service-icon, body[data-page="home"] .service-grid-home .service-card .text-link span { transition:none; }
+}
+/* 06b. Services hover: a soft wash slides in, a line sweeps along the bottom, the icon lifts and glows, the text eases right. */
+body[data-page="home"] .service-grid-home .service-card { position:relative; isolation:isolate; }
+body[data-page="home"] .service-grid-home .service-card::before { position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(0,160,248,.16),rgba(0,160,248,0) 85%); opacity:0; content:""; transform:translateX(-14px); transition:opacity .45s ease, transform .6s cubic-bezier(.2,.7,.2,1); pointer-events:none; }
+body[data-page="home"] .service-grid-home .service-card::after { position:absolute; right:0; bottom:-1px; left:0; height:2px; background:linear-gradient(90deg,var(--brand-sky),var(--brand-blue)); content:""; transform:scaleX(0); transform-origin:left; transition:transform .6s cubic-bezier(.2,.7,.2,1); pointer-events:none; }
+body[data-page="home"] .service-grid-home .service-card-media, body[data-page="home"] .service-grid-home .service-card-body { transition:translate .5s cubic-bezier(.2,.7,.2,1); }
+body[data-page="home"] .service-grid-home .service-icon { transition:color .3s ease, background .3s ease, border-color .3s ease, scale .45s cubic-bezier(.2,.9,.3,1.4), box-shadow .45s ease; }
+body[data-page="home"] .service-grid-home .service-icon svg { transition:transform .55s cubic-bezier(.2,.9,.3,1.3); }
+body[data-page="home"] .service-grid-home .service-card h3 { transition:color .3s ease; }
+body[data-page="home"] .service-grid-home .service-card:hover::before, body[data-page="home"] .service-grid-home .service-card:focus-within::before { opacity:1; transform:none; }
+body[data-page="home"] .service-grid-home .service-card:hover::after, body[data-page="home"] .service-grid-home .service-card:focus-within::after { transform:scaleX(1); }
+body[data-page="home"] .service-grid-home .service-card:hover .service-card-media, body[data-page="home"] .service-grid-home .service-card:focus-within .service-card-media, body[data-page="home"] .service-grid-home .service-card:hover .service-card-body, body[data-page="home"] .service-grid-home .service-card:focus-within .service-card-body { translate:8px 0; }
+body[data-page="home"] .service-grid-home .service-card:hover .service-icon, body[data-page="home"] .service-grid-home .service-card:focus-within .service-icon { scale:1.08; box-shadow:0 0 0 7px rgba(0,160,248,.16), 0 10px 26px rgba(0,104,224,.45); }
+body[data-page="home"] .service-grid-home .service-card:hover .service-icon svg, body[data-page="home"] .service-grid-home .service-card:focus-within .service-icon svg { transform:rotate(-10deg) scale(1.12); }
+body[data-page="home"] .service-grid-home .service-card:hover h3, body[data-page="home"] .service-grid-home .service-card:focus-within h3 { color:#bfe8ff; }
+@media (hover:hover) and (pointer:fine) {
+  body[data-page="home"] .service-grid-home .service-card:hover .text-link span { translate:8px 0; }
+}
+@media (max-width:760px) {
+  body[data-page="home"] .service-grid-home .service-card:hover .service-card-media, body[data-page="home"] .service-grid-home .service-card:focus-within .service-card-media, body[data-page="home"] .service-grid-home .service-card:hover .service-card-body, body[data-page="home"] .service-grid-home .service-card:focus-within .service-card-body { translate:0 0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  body[data-page="home"] .service-grid-home .service-card::before, body[data-page="home"] .service-grid-home .service-card::after, body[data-page="home"] .service-grid-home .service-card-media, body[data-page="home"] .service-grid-home .service-card-body, body[data-page="home"] .service-grid-home .service-icon svg, body[data-page="home"] .service-grid-home .service-card h3 { transition:none; }
+  body[data-page="home"] .service-grid-home .service-card:hover .service-card-media, body[data-page="home"] .service-grid-home .service-card:hover .service-card-body, body[data-page="home"] .service-grid-home .service-card:hover .service-icon, body[data-page="home"] .service-grid-home .service-card:hover .service-icon svg { translate:0 0; scale:1; transform:none; }
 }
 
 /* =========================================

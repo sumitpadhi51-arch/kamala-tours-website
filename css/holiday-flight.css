@@ -1,0 +1,186 @@
+/* holiday-flight.css
+   The Holidays banner: a 10-second flight film that plays by itself (and loops), with the trip ticket as its first scene.
+   Loaded on holidays.html only, after holidays-hero-eco.css.
+   01 Banner layout   02 Ticket   03 Trip choices   04 Film window   05 Arrival panel   06 Screen sizes   07 Reduced motion
+*/
+
+/* =========================================
+   01. BANNER LAYOUT
+   The ticket takes the right side of the banner. The three photo panels are not shown while the ticket is there.
+========================================= */
+body[data-page="holidays"] .hz-panels { display: none; }
+body[data-page="holidays"] .hz-hero-grid { position: relative; grid-template-columns: minmax(0, 560px); }
+
+.hf-stage { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 560px; }
+
+@media (min-width: 1100px) {
+  /* The banner keeps room for the ticket, so the section links below it still land in the right place. */
+  body[data-page="holidays"] .hz-hero-grid { min-height: calc(var(--header-h) + 460px); }
+  .hf-stage { position: absolute; z-index: 2; top: var(--header-h); right: 0; bottom: 24px; justify-content: center; width: min(560px, 100% - 620px); }
+}
+@media (max-width: 1099px) {
+  body[data-page="holidays"] .hz-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hf-stage { margin-top: 28px; }
+}
+
+/* Faint departure-board rows behind the ticket only. */
+.hf-board { position: absolute; z-index: 0; inset: -8% -10%; display: grid; align-content: space-between; overflow: hidden; color: rgba(255, 255, 255, .07); font: 700 .8rem/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .22em; text-transform: uppercase; white-space: nowrap; pointer-events: none; -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 78%); mask-image: radial-gradient(ellipse at center, #000 45%, transparent 78%); }
+.hf-board span { display: block; }
+
+/* =========================================
+   02. TICKET
+   Wrappers: .hf-angle (resting angle) > .hf-tilt (mouse tilt) > .hf-flip (flip when the trip changes) > .hf-ticket.
+   Each wrapper owns one transform, so none of them fight each other.
+========================================= */
+.hf-angle { position: relative; z-index: 1; width: 100%; transform: rotate(-3deg); }
+.hf-tilt { width: 100%; perspective: 900px; transform-style: preserve-3d; will-change: transform; }
+.hf-flip { width: 100%; }
+/* Once the film is running it shows the ticket itself; the static ticket stays in the page as its source. */
+.hf-stage.is-film .hf-angle { display: none; }
+
+.hf-ticket { --paper: #f7f3ea; --sep: 0px; position: relative; display: flex; width: 100%; aspect-ratio: 2.4 / 1; container-type: inline-size; color: var(--brand-navy); font-family: var(--font-body); filter: drop-shadow(0 30px 30px rgba(2, 10, 34, .45)); }
+.hf-main { position: relative; display: grid; flex: 0 0 78%; grid-template-columns: minmax(0, 1fr) 38%; grid-template-rows: minmax(0, 1fr) auto; gap: 2cqw 3cqw; padding: 3.4cqw 3.4cqw 2.6cqw 3.6cqw; border-radius: 14px 0 0 14px; background: var(--paper);
+  -webkit-mask: radial-gradient(circle 9px at 100% 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 100% 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 9px at 100% 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 100% 100%, transparent 97%, #000) bottom / 100% 51% no-repeat; }
+.hf-left { display: flex; min-width: 0; flex-direction: column; justify-content: space-between; gap: 1.6cqw; }
+.hf-head { display: flex; align-items: center; gap: 2cqw; }
+.hf-logo { width: auto; height: clamp(26px, 8cqw, 40px); margin: -6px 0; object-fit: contain; }
+.hf-pass { color: #51617a; font-size: .75rem; font-weight: 700; letter-spacing: .2em; }
+.hf-place { margin: 0; color: var(--brand-navy); font: 800 clamp(1.25rem, 5.2cqw, 1.9rem)/1.05 var(--font-display); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.hf-route { display: flex; align-items: center; gap: 6px; margin: 1.2cqw 0 0; color: #33425c; font-size: clamp(.75rem, 2.5cqw, .9rem); font-weight: 600; }
+.hf-route svg { flex: none; width: 16px; height: 16px; color: var(--brand-blue); transform: rotate(90deg); }
+.hf-photo { position: relative; min-height: 0; overflow: hidden; border-radius: 8px; background: #d8dee9; }
+.hf-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hf-meta { display: flex; grid-column: 1 / -1; align-items: baseline; justify-content: space-between; gap: max(10px, 2cqw); padding-top: 1.6cqw; border-top: 1px solid rgba(16, 32, 80, .14); }
+.hf-meta div { display: flex; min-width: 0; align-items: baseline; gap: 6px; }
+.hf-meta dt { color: #51617a; font-size: clamp(.6rem, 2.1cqw, .75rem); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.hf-meta dd { margin: 0; color: var(--brand-navy); font-size: clamp(.75rem, 2.6cqw, .9rem); font-weight: 700; white-space: nowrap; }
+
+.hf-stub { position: relative; display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: space-between; min-width: 0; padding: 3.4cqw 2cqw; border-radius: 0 14px 14px 0; color: #fff; background: var(--brand-blue); text-align: center; transform: translateX(var(--sep));
+  -webkit-mask: radial-gradient(circle 9px at 0 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 0 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 9px at 0 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 0 100%, transparent 97%, #000) bottom / 100% 51% no-repeat; }
+.hf-stub::before { position: absolute; top: 14px; bottom: 14px; left: 0; border-left: 2px dashed rgba(16, 32, 80, .35); content: ""; }
+.hf-stub-time { display: grid; gap: 0; font: 800 clamp(1.4rem, 7cqw, 2.3rem)/1 var(--font-display); letter-spacing: -.04em; }
+.hf-stub-time small { display: block; margin-top: 2px; font-size: .75rem; font-weight: 700; letter-spacing: .14em; opacity: .9; }
+.hf-stub-label { font-size: .75rem; font-weight: 700; letter-spacing: .16em; }
+.hf-bars { display: flex; align-items: stretch; justify-content: center; gap: 3px; width: 100%; height: 18%; min-height: 14px; }
+.hf-bars i { display: block; width: 3px; background: rgba(255, 255, 255, .85); }
+.hf-bars i:nth-child(3n) { width: 6px; }
+.hf-bars i:nth-child(4n+1) { width: 2px; opacity: .7; }
+
+/* =========================================
+   03. TRIP CHOICES
+========================================= */
+.hf-controls { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 14px; width: 100%; margin-top: 20px; }
+.hf-pills { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; background: rgba(255, 255, 255, .12); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.hf-pill { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 16px 0 8px; border: 0; border-radius: 999px; color: #fff; background: transparent; font: 600 .9rem var(--font-body); cursor: pointer; transition: background .3s ease, color .3s ease; }
+.hf-pill img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.hf-pill[aria-pressed="true"] { color: var(--brand-navy); background: #fff; }
+.hf-pill:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .hf-pill[aria-pressed="false"]:hover { background: rgba(255, 255, 255, .18); } }
+.hf-pill:active { scale: .98; }
+
+/* =========================================
+   04. FILM WINDOW
+   One clock in js/holiday-flight.js sets every value below, frame by frame.
+   The film sits in the banner as a rounded screen (a non-modal <dialog>) under the trip choices' row.
+========================================= */
+.hf-film { position: relative; z-index: 1; display: block; box-sizing: border-box; width: 100%; max-width: none; height: auto; max-height: none; margin: 0; padding: 0; overflow: hidden; container-type: inline-size; aspect-ratio: 560 / 390; border: 1px solid rgba(255, 255, 255, .18); border-radius: 20px; color: #fff; background: #06123a; box-shadow: 0 30px 60px rgba(2, 10, 34, .45); font-family: var(--font-body); }
+.hf-film:not([open]) { display: none; }
+.hf-scene { position: absolute; inset: 0; overflow: hidden; }
+.hf-scene[hidden] { display: none; }
+.hf-s1 { background: radial-gradient(ellipse at 50% 40%, #12306f, #071536 70%); }
+.hf-s1-board { position: absolute; inset: 0; display: grid; align-content: space-evenly; padding: 0 20px; color: rgba(255, 255, 255, .07); font: 700 .75rem/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+.hf-s1-stack { position: absolute; top: 50%; left: 50%; width: min(440px, 84%); margin: 0; transform-origin: 50% 50%; will-change: transform, opacity; }
+.hf-s1-stack .hf-ticket { filter: drop-shadow(0 22px 24px rgba(2, 10, 34, .5)); }
+.hf-s1-plane { position: absolute; top: 50%; left: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; color: #fff; opacity: 0; will-change: transform, opacity; }
+.hf-s1-plane svg, .hf-s3-wing svg { width: 100%; height: 100%; }
+.hf-s2 canvas, .hf-s3 canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hf-s3 canvas { will-change: transform, opacity; }
+.hf-s2 canvas { transform-origin: 50% 50%; will-change: transform, opacity; }
+.hf-note { position: absolute; right: 0; bottom: 12px; left: 0; margin: 0; color: #cfe0ff; font-size: .75rem; letter-spacing: .14em; text-align: center; text-transform: uppercase; }
+
+.hf-s3 { background: #102050; }
+.hf-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #5fa2ea 0%, #a9d0f6 55%, #e3f0fd 100%); }
+.hf-film.hf-nophoto .hf-sky { background: #102050; }
+.hf-photo-full { position: absolute; inset: 0; opacity: 0; transform-origin: 50% 50%; will-change: transform, opacity; }
+.hf-skyfade { position: absolute; inset: 0; background: linear-gradient(180deg, #7fb4ec 0%, rgba(168, 208, 246, .9) 30%, rgba(227, 240, 253, 0) 62%); will-change: opacity; pointer-events: none; }
+.hf-film.hf-nophoto .hf-skyfade { display: none; }
+.hf-photo-full img { width: 100%; height: 100%; object-fit: cover; }
+.hf-clouds { position: absolute; left: 0; width: 220%; height: 34%; will-change: transform, opacity; }
+.hf-clouds i { position: absolute; display: block; height: 100%; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255, 255, 255, .95), rgba(255, 255, 255, .55) 45%, rgba(255, 255, 255, 0) 70%); }
+.hf-s3-wing { position: absolute; color: #dfe5ee; will-change: transform, opacity; }
+.hf-s3-wing svg { width: 100%; height: auto; }
+.hf-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(6, 12, 30, .35)); pointer-events: none; }
+
+.hf-caption { position: absolute; z-index: 3; left: 20px; bottom: 20px; max-width: calc(100% - 300px); opacity: 0; text-shadow: 0 1px 3px rgba(2, 10, 34, .85), 0 2px 22px rgba(2, 10, 34, .8); will-change: transform, opacity; }
+.hf-caption::before { content: ""; position: absolute; z-index: -1; inset: -40px -60px -28px -44px; background: radial-gradient(ellipse at 40% 60%, rgba(2, 10, 34, .62), rgba(2, 10, 34, 0) 70%); pointer-events: none; }
+.hf-caption p { margin: 0 0 4px; font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.hf-caption h3 { margin: 0; font: 800 clamp(1.5rem, 6cqw, 2.1rem)/1.05 var(--font-display); letter-spacing: -.03em; }
+
+/* The one control: Pause or Play (44px high). The thin line shows how far the film has played. */
+.hf-bar { position: absolute; z-index: 6; top: 0; right: 0; left: 0; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 12px 12px 8px; background: linear-gradient(180deg, rgba(4, 10, 30, .5), transparent); }
+.hf-bar[hidden] { display: none; }
+.hf-btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, .4); border-radius: 999px; color: #fff; background: rgba(8, 18, 46, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font: 600 .875rem var(--font-body); cursor: pointer; transition: background .3s ease; }
+.hf-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hf-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.hf-btn:active { scale: .98; }
+@media (hover: hover) and (pointer: fine) { .hf-btn:hover { background: rgba(255, 255, 255, .22); } }
+.hf-progress { position: absolute; z-index: 7; top: 0; right: 0; left: 0; height: 3px; background: rgba(255, 255, 255, .2); }
+.hf-progress i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
+
+/* =========================================
+   05. ARRIVAL PANEL
+   Glass panel at the bottom right with the duration, the route and two buttons.
+========================================= */
+.hf-panel { position: absolute; z-index: 5; right: 14px; bottom: 14px; display: flex; width: 252px; max-height: calc(100% - 28px); flex-direction: column; gap: 12px; overflow-y: auto; padding: 16px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 16px; color: #fff; background: rgba(8, 18, 46, .74); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; visibility: hidden; will-change: transform, opacity; }
+.hf-panel.is-on { visibility: visible; }
+.hf-panel dl { display: grid; gap: 8px; margin: 0; }
+.hf-panel dt { color: #b9cdf0; font-size: .6875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.hf-panel dd { margin: 2px 0 0; color: #fff; font-size: .875rem; line-height: 1.4; }
+.hf-actions { display: grid; gap: 8px; }
+.hf-actions .button { width: 100%; min-height: 44px; justify-content: center; padding-inline: 12px; font-size: .875rem; }
+.hf-actions .hf-light { color: var(--brand-navy); background: #fff; }
+
+/* =========================================
+   06. SCREEN SIZES
+   The film is as wide as its banner column, so these follow the film's own width.
+========================================= */
+@container (max-width: 520px) {
+  .hf-panel { right: 10px; bottom: 10px; left: 10px; width: auto; padding: 12px; gap: 10px; }
+  .hf-panel dl { grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; }
+  .hf-panel dl > div { display: contents; }
+  .hf-panel dt { align-self: center; }
+  .hf-panel dd { margin: 0; font-size: .8125rem; }
+  .hf-actions { grid-template-columns: 1fr 1fr; }
+  .hf-actions .button { padding-inline: 8px; font-size: .8125rem; }
+  .hf-caption { right: 16px; left: 16px; max-width: none; bottom: calc(var(--hf-sheet, 150px) + 22px); }
+  .hf-caption h3 { font-size: 1.6rem; }
+}
+@media (max-width: 520px) {
+  .hf-film { aspect-ratio: 4 / 5; }
+  .hf-angle { transform: none; }
+  .hf-tilt, .hf-flip { perspective: none; }
+  .hf-ticket { flex-direction: column; aspect-ratio: auto; max-height: 300px; }
+  .hf-main { flex: 0 0 auto; grid-template-columns: minmax(0, 1fr) 36%; padding: 16px; border-radius: 14px 14px 0 0; -webkit-mask: radial-gradient(circle 9px at 0 100%, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 100%, transparent 97%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle 9px at 0 100%, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 100%, transparent 97%, #000) right / 51% 100% no-repeat; }
+  .hf-photo { min-height: 96px; }
+  .hf-stub { flex: 0 0 auto; flex-direction: row; gap: 12px; padding: 12px 16px; border-radius: 0 0 14px 14px; text-align: left; transform: translateY(var(--sep));
+    -webkit-mask: radial-gradient(circle 9px at 0 0, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 0, transparent 97%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle 9px at 0 0, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 0, transparent 97%, #000) right / 51% 100% no-repeat; }
+  .hf-stub::before { top: 0; right: 14px; bottom: auto; left: 14px; border-left: 0; border-top: 2px dashed rgba(16, 32, 80, .35); }
+  .hf-stub-time { grid-auto-flow: column; align-items: baseline; gap: 6px; font-size: 1.5rem; }
+  .hf-stub-time small { margin: 0; }
+  .hf-bars { width: 76px; height: 22px; }
+  .hf-controls { gap: 10px; }
+  .hf-pills { max-width: 100%; }
+  .hf-pill { padding: 0 12px 0 6px; font-size: .875rem; }
+  .hf-s1-stack { width: 86%; }
+  .hf-s1-stack .hf-ticket { max-height: none; }
+}
+
+/* =========================================
+   07. REDUCED MOTION
+   The film does not play: the arrival is shown straight away (see js/holiday-flight.js).
+========================================= */
+@media (prefers-reduced-motion: reduce) {
+  .hf-pill, .hf-btn { transition: none; }
+}
