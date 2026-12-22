@@ -154,8 +154,6 @@ body[data-page="home"] .site-footer .footer-logo img{
 body[data-page="home"] .footer-social{ margin-top: 16px; }
 body[data-page="home"] .footer-social a{ width: 44px; height: 44px; }
 body[data-page="home"] .footer-social svg{ width: 19px; height: 19px; }
-body[data-page="home"] .footer-photo-credits a{ display: inline-flex; align-items: center; min-height: 44px; color: #b7c3cf; text-decoration: underline; text-decoration-color: #ffffff30; text-underline-offset: 3px; }
-body[data-page="home"] .footer-photo-credits a:hover, body[data-page="home"] .footer-photo-credits a:focus-visible{ color: #fff; }
 body[data-page="home"] .footer-bottom{ align-items: center; }
 
 /* =========================================

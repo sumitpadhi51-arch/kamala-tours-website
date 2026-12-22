@@ -305,8 +305,6 @@ body[data-page="about"] .button:active { scale: .98; }
 .footer-social { margin-top: 16px; }
 .footer-social a { width: 44px; height: 44px; }
 .footer-social svg { width: 19px; height: 19px; }
-.footer-photo-credits a { display: inline-flex; align-items: center; min-height: 44px; color: #b7c3cf; text-decoration: underline; text-decoration-color: #ffffff30; text-underline-offset: 3px; }
-.footer-photo-credits a:hover, .footer-photo-credits a:focus-visible { color: #fff; }
 .footer-bottom { align-items: center; }
 
 /* =========================================
