@@ -43,7 +43,7 @@
     foot.append(el("span", "review-avatar", String(review.name || "?").trim().charAt(0).toUpperCase()));
     const who = el("p", "review-who");
     who.append(el("strong", "", String(review.name || "")));
-    const detail = [review.trip, review.source].map((part) => String(part || "").trim()).filter(Boolean).join(" \u00B7 ");
+    const detail = [review.trip].map((part) => String(part || "").trim()).filter(Boolean).join(" \u00B7 ");
     if (detail) who.append(el("span", "", detail));
     foot.append(who);
     card.append(foot);
