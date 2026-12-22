@@ -133,12 +133,12 @@ The page is plain HTML. Its styles are in `css/services.css` (every rule starts 
 
 ## Polish layer (end of `css/reviews.css`, `css/about.css` and `js/animations.js`; Home and About only)
 
-The polish code has no files of its own. It sits at the end of the files below, under a "POLISH LAYER" comment, so it is read last and overrides the rules above it. In `css/reviews.css` (Home) every rule starts with `body[data-page="home"]`, so Testimonials is not affected. `css/about.css` loads on About only. The script at the end of `js/animations.js` returns at once on any page that is not Home or About. To undo one part, delete its numbered block; to undo everything, delete the three "POLISH LAYER" blocks (the extra head tags, footer icons and Photo Credits link in the HTML stay unless removed too).
+The polish code has no files of its own. It sits at the end of the files below, under a "POLISH LAYER" comment, so it is read last and overrides the rules above it. In `css/reviews.css` (Home) every rule starts with `body[data-page="home"]`, so Testimonials is not affected. `css/about.css` loads on About only. The script at the end of `js/animations.js` returns at once on any page that is not Home or About. To undo one part, delete its numbered block; to undo everything, delete the three "POLISH LAYER" blocks (the extra head tags, footer icons in the HTML stay unless removed too).
 
 | Part | What it does | Where |
 |---|---|---|
 | Logo edge | Soft white edge on the footer logo, and on the header logo while the header is see-through | CSS block 01 (both files) |
-| Footer | Facebook and Instagram icons (same links as the header, filled by `navigation.js`), quiet "Photo Credits" link | HTML footer, CSS block 02 |
+| Footer | Facebook and Instagram icons (same links as the header, filled by `navigation.js`) | HTML footer, CSS block 02 |
 | Readable grey | Inactive "Why Travel With Us" steps and other light-grey text raised to at least 4.5:1 | CSS block 03 |
 | Phone tap targets | Footer links, text links and the developer credit are 44px tall on phones | CSS block 04 |
 | Reveals | Start 15% of the screen early, run about 0.55s, show at once if already on screen; long delays capped at 240ms | script block 01, CSS block 05 |
