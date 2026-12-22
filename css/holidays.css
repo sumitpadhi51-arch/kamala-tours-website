@@ -383,3 +383,13 @@ html.hz-motion .hz-reveal.is-in { animation: hz-rise .7s cubic-bezier(.2, .7, .2
   .hz-row-item { flex-basis: 78vw; }
   .hz-honey-photo { border-radius: 16px; }
 }
+
+/* =========================================
+   13. EVEN SPACING
+   The closing banner and the filter row follow the same spacing and side edges as the sections between them.
+========================================= */
+body[data-page="holidays"] .hz-tools { padding-top: clamp(28px, 3vw, 44px); }
+body[data-page="holidays"] .closing-cta { padding-block: clamp(44px, 6vw, 86.4px); }
+@media (max-width: 760px) {
+  body[data-page="holidays"] .closing-cta > .container { width: calc(100% - 40px); }
+}

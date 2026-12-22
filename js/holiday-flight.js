@@ -240,7 +240,8 @@
     // Focus point of the scenes: right of the heading on wide screens, below the search on narrow ones.
     film.wide = window.matchMedia("(min-width: 900px), (min-width: 640px) and (max-height: 500px)").matches;
     film.fx = film.wide ? film.W * 0.72 : film.W / 2;
-    film.fy = film.wide ? film.H * 0.48 : film.H - Math.min(330, film.H * 0.34);
+    // On phones the film is its own band above the heading, so the scenes sit near its middle.
+    film.fy = film.wide ? film.H * 0.48 : film.W <= 700 ? film.H * 0.53 : film.H - Math.min(330, film.H * 0.34);
     dialog.style.setProperty("--fx", `${film.fx}px`);
     dialog.style.setProperty("--fy", `${film.fy}px`);
     film.dpr = Math.min(window.devicePixelRatio || 1, smallDevice.matches ? 1.5 : 2);
