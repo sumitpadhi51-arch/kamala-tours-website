@@ -393,3 +393,27 @@ body[data-page="holidays"] .closing-cta { padding-block: clamp(44px, 6vw, 86.4px
 @media (max-width: 760px) {
   body[data-page="holidays"] .closing-cta > .container { width: calc(100% - 40px); }
 }
+
+/* =========================================
+   14. ONE SPACING SCALE FOR EVERY SECTION
+   --hz-pad: top and bottom of a section. --hz-gap: between blocks inside it. Change them here only.
+   Odisha and Domestic add --hz-art at the bottom for the waves and mountains.
+========================================= */
+body[data-page="holidays"] { --hz-pad: clamp(52px, 6vw, 88px); --hz-gap: 34px; --hz-art: 32px; }
+body[data-page="holidays"] main .hz-section { padding-block: var(--hz-pad); }
+body[data-page="holidays"] main #odisha { padding-top: var(--hz-pad); }
+body[data-page="holidays"] main :is(#odisha, #domestic) { padding-bottom: calc(var(--hz-pad) + var(--hz-art)); }
+body[data-page="holidays"] main .closing-cta { padding-block: var(--hz-pad); }
+body[data-page="holidays"] main .hz-section .hz-head { margin-bottom: var(--hz-gap); }
+body[data-page="holidays"] main .hz-honey-intro { margin-bottom: var(--hz-gap); }
+body[data-page="holidays"] main :is(.hz-options, .hz-steps) { margin-bottom: var(--hz-gap); }
+body[data-page="holidays"] main #eco-tiles { margin-bottom: 0; }
+/* The card row keeps room for its shadows without adding to the section's bottom space. */
+body[data-page="holidays"] main #honeymoon-row { margin-bottom: -28px; }
+@media (max-width: 650px) {
+  body[data-page="holidays"] { --hz-pad: 48px; --hz-gap: 24px; --hz-art: 28px; }
+}
+/* Every intro paragraph starts on the same line down the page, however short it is. */
+@media (min-width: 768px) {
+  body[data-page="holidays"] main .hz-section .hz-head .hz-lede { flex: 0 0 400px; max-width: 400px; }
+}
