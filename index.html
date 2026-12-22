@@ -212,13 +212,21 @@
 
     <!-- ==================================================
          SECTION 06: WHY KAMALA (#why-kamala)
-         What it does: Photo and four points that light up on scroll
+         What it does: Sticky photo that changes with each point as you scroll past, a line that fills with the scroll, and four points that light up
          Styles: css/home-sections.css, css/home-motion.css
          Script: js/home-motion.js
          ================================================== -->
     <section class="choose-section section-pad" id="why-kamala" aria-labelledby="why-title">
       <div class="container why-layout">
-        <div class="why-photo media-frame reveal-clip" data-parallax="0.04"><img src="assets/images/places/puri.jpg" alt="A camel dressed in bright orange and yellow cloth standing on Puri beach" width="960" height="760" loading="lazy" decoding="async"><span class="why-photo-label">Puri Beach, Odisha</span></div>
+        <div class="why-photo media-frame reveal-clip">
+          <div class="why-slides">
+            <img class="why-slide is-active" src="assets/images/places/puri.jpg" alt="A camel dressed in bright orange and yellow cloth standing on Puri beach" data-label="Puri Beach, Odisha" width="960" height="760" loading="lazy" decoding="async">
+            <img class="why-slide" src="assets/images/places/switzerland.jpg" alt="" data-label="Switzerland" width="1200" height="801" loading="lazy" decoding="async">
+            <img class="why-slide" src="assets/images/places/houseboat.jpg" alt="" data-label="Houseboat on the backwaters" width="960" height="640" loading="lazy" decoding="async">
+            <img class="why-slide" src="assets/images/places/konark.jpg" alt="" data-label="Konark Sun Temple, Odisha" width="960" height="687" loading="lazy" decoding="async">
+          </div>
+          <span class="why-photo-count" aria-hidden="true">01 / 04</span><span class="why-photo-label">Puri Beach, Odisha</span>
+        </div>
         <div class="why-content">
           <div class="section-heading reveal"><div><p class="eyebrow">Why travel with us</p><h2 id="why-title">Clear guidance.<br><em>More time for the journey.</em></h2></div></div>
           <p class="why-intro reveal">Bring your destination ideas, dates and questions. We’ll help you explore the next steps for your trip.</p>

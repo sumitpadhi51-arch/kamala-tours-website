@@ -64,10 +64,64 @@
   const desktop = window.matchMedia("(min-width: 981px)");
   let ticking = false;
 
+  // ---- Why travel with us (desktop): sticky photo that follows the point being read ----
+  // The photo changes with the active point, drifts in slowly with the scroll, and the line fills as you read down.
+  const whyLayout = document.querySelector(".why-layout");
+  const whyPhoto = document.querySelector(".why-photo");
+  const whySlides = all(".why-slide");
+  const whyLabel = document.querySelector(".why-photo-label");
+  const whyCount = document.querySelector(".why-photo-count");
+  const stickyMode = window.matchMedia("(min-width: 901px)");
+  const clamp01 = (value) => Math.max(0, Math.min(1, value));
+  let whyActive = -1;
+  let whyPreloaded = false;
+  let labelTimer = 0;
+
+  const setWhyActive = (index) => {
+    if (index === whyActive) return;
+    whyActive = index;
+    points.forEach((point, i) => point.classList.toggle("is-active", i === index));
+    whySlides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
+    const text = whySlides[index] ? whySlides[index].dataset.label : "";
+    if (whyCount) whyCount.textContent = `${String(index + 1).padStart(2, "0")} / ${String(points.length).padStart(2, "0")}`;
+    if (whyLabel && text) {
+      whyLabel.classList.add("is-swapping");
+      window.clearTimeout(labelTimer);
+      labelTimer = window.setTimeout(() => { whyLabel.textContent = text; whyLabel.classList.remove("is-swapping"); }, 200);
+    }
+  };
+
+  const updateWhy = (vh) => {
+    if (!whyLayout || !whyPhoto || !whySlides.length) return;
+    if (!stickyMode.matches) {
+      // One column: the photo is not pinned, so it stays on its first picture.
+      if (whyActive !== -1) { setWhyActive(0); whyActive = -1; whyPhoto.style.removeProperty("--why-zoom"); points.forEach((point) => { point.classList.remove("is-active"); point.style.removeProperty("--fill"); }); }
+      return;
+    }
+    const box = whyLayout.getBoundingClientRect();
+    if (box.top > vh * 1.6 || box.bottom < -vh * 0.6) return;
+    if (!whyPreloaded) { whyPreloaded = true; whySlides.forEach((slide) => { slide.loading = "eager"; }); }
+    const photoH = whyPhoto.offsetHeight;
+    const pin = parseFloat(getComputedStyle(whyPhoto).top) || 0;
+    const progress = clamp01((pin - box.top) / Math.max(1, box.height - photoH));
+    whyPhoto.style.setProperty("--why-zoom", (1 + 0.08 * progress).toFixed(4));
+    // The reading line sits in the middle of the pinned photo.
+    const line = pin + photoH * 0.5;
+    const centres = points.map((point) => point.getBoundingClientRect().top + 22);
+    let best = 0;
+    centres.forEach((centre, i) => { if (Math.abs(centre - line) < Math.abs(centres[best] - line)) best = i; });
+    setWhyActive(best);
+    points.forEach((point, i) => {
+      point.classList.toggle("is-lit", centres[i] <= line + 4);
+      if (i < points.length - 1) point.style.setProperty("--fill", clamp01((line - centres[i]) / (centres[i + 1] - centres[i])).toFixed(3));
+    });
+  };
+
   const update = () => {
     ticking = false;
     const vh = window.innerHeight;
     lightPoints((point) => point.getBoundingClientRect().top < vh * 0.78);
+    updateWhy(vh);
     if (cta) {
       if (desktop.matches) {
         const box = cta.getBoundingClientRect();
