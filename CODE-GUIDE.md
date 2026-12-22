@@ -91,12 +91,22 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 
 ## Services (`services.html`)
 
+The page is plain HTML. Its styles are in `css/services.css` (every rule starts with `body[data-page="services"]`) and its buttons are in `js/services-page.js`. It no longer uses `main.js` or `data.services`; the Home page still does.
+
 | Section name | What it does | HTML id/class | CSS file | JS file |
 |---|---|---|---|---|
-| Page banner | Top banner and heading | `.page-hero-services` | `style.css`, `responsive.css` | `animations.js` |
-| Service list | All service cards | `#all-services` | `style.css` | `main.js`, `inquiry.js` |
-| Planning note | Photo beside text | `.services-editorial` | `style.css` | none |
-| Closing call to action | Invitation to inquire | `.closing-cta` | `style.css` | `inquiry.js` |
+| Page banner | Heading, "WhatsApp us" and "View services" buttons, Home / Services breadcrumb | `.page-hero-services` | `style.css`, `services.css` | `animations.js`, `inquiry.js` |
+| Quick service bar | Icon links to each service; scrolls sideways on phones | `#service-bar` | `services.css` | none |
+| Bookings | Flight, Train, Hotel, Cruise cards (ids `service-flight-booking` and so on) | `#bookings`, `.svc-card` | `services.css` | `services-page.js` |
+| Documents | Passport and Visa panels, "Tell us" checklist, note about requirements | `#documents`, `.doc-panel` | `services.css` | `services-page.js` |
+| How it works | Three steps | `#how-it-works` | `services.css` | none |
+| Planning note | Taj Mahal photo beside text | `.services-editorial` | `style.css`, `services.css` | none |
+| FAQ | Six questions (details/summary) | `#faq` | `services.css` | none |
+| Closing call to action | WhatsApp, call and inquiry links | `.closing-cta` | `style.css`, `services.css` | `inquiry.js` |
+
+- **WhatsApp messages and forms**: the `SERVICES` list at the top of `js/services-page.js` holds each service's questions. The "Ask about ..." button sends a message with blanks; "Use a form instead" opens a form with the same questions. Do not add passport or Aadhaar number fields.
+- **Menu and footer links** use the card ids (`#service-flight-booking`, `#service-train-booking`, `#service-hotel-booking`, `#service-cruise-booking`, `#service-passport-assistance`, `#service-visa-assistance`). Keep them unchanged.
+- **Photos**: Train, Passport and the planning note are local files in `assets/images/services/` (credits on `photo-credits.html`). Flight, Hotel, Cruise and Visa load from Unsplash.
 
 ## Testimonials (`testimonials.html`)
 
@@ -142,7 +152,7 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 | Eco Retreats | `js/holiday-trips.js` (Holidays page). The Home page no longer has an Eco Retreat section. |
 | About page figures | `js/about-data.js`. Experience is counted from 2009. Add only real numbers. |
 | Office map | `offices` in `js/config.js`: city, address, `mapQuery` (used by "Get directions") and `lat` / `lng` (where the pin sits on the About map). Bhubaneswar and Cuttack are area-level for now: replace them with exact coordinates (right-click the spot in Google Maps and copy the numbers). The map is Leaflet with OpenStreetMap tiles, built in `js/about.js`. |
-| Services | `js/destinations.js` (`services`). The service names also appear in the Header dropdown and Footer of all 7 HTML files. |
+| Services (Home) | `js/destinations.js` (`services`). The services page has its own text in `services.html`. The service names also appear in the Header dropdown and Footer of all 7 HTML files. |
 | Hero images (Home) | `js/destinations.js` (`heroDestinations`). The first one is also preloaded at the top of `index.html` and set in `css/style.css` (Home hero). |
 | Banner images (other pages) | `css/style.css`, Inner page banners (`.page-hero-holidays` and so on). The About banner is in `css/about.css`. |
 | Discover photos and figures | The Discover section of `index.html`. The 41 Tours and 8 Eco Retreats figures must match `js/holiday-trips.js`; update them there if trips change. |
