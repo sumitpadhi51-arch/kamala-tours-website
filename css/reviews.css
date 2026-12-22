@@ -131,3 +131,154 @@ body[data-page="home"] .reviews-section .section-heading { margin-bottom: calc(c
 
 /* Testimonials page: no text below 12px (the shared eyebrow and breadcrumb are slightly smaller). */
 body[data-page="testimonials"] .eyebrow, body[data-page="testimonials"] .breadcrumb { font-size: .75rem; }
+
+/* #############################################
+   POLISH LAYER (Home): added last on purpose so it overrides the rules above.
+   Its script is the "Polish layer" at the end of js/animations.js.
+   ############################################# */
+
+/* =========================================
+   01. LOGO EDGE
+   The navy lettering needs a soft white edge on dark blue.
+========================================= */
+body[data-page="home"] .site-header:not(.is-solid):not(.is-menu-open) .brand img{
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, .95)) drop-shadow(0 0 3px rgba(255, 255, 255, .6)) drop-shadow(0 3px 10px rgba(3, 14, 26, .3));
+}
+body[data-page="home"] .site-footer .footer-logo img{
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, .95)) drop-shadow(0 0 4px rgba(255, 255, 255, .6)) drop-shadow(0 0 12px rgba(255, 255, 255, .26)) drop-shadow(0 6px 16px rgba(0, 0, 0, .35));
+}
+
+/* =========================================
+   02. FOOTER SOCIAL ICONS AND PHOTO CREDITS LINK
+========================================= */
+body[data-page="home"] .footer-social{ margin-top: 16px; }
+body[data-page="home"] .footer-social a{ width: 44px; height: 44px; }
+body[data-page="home"] .footer-social svg{ width: 19px; height: 19px; }
+body[data-page="home"] .footer-photo-credits a{ display: inline-flex; align-items: center; min-height: 44px; color: #b7c3cf; text-decoration: underline; text-decoration-color: #ffffff30; text-underline-offset: 3px; }
+body[data-page="home"] .footer-photo-credits a:hover, body[data-page="home"] .footer-photo-credits a:focus-visible{ color: #fff; }
+body[data-page="home"] .footer-bottom{ align-items: center; }
+
+/* =========================================
+   03. READABLE GREY TEXT
+   Quiet items stay quieter than the active one but pass WCAG AA (4.5:1).
+========================================= */
+html.home-motion body[data-page="home"] .why-value:not(.is-active) > div{ opacity: 1; }
+html.home-motion body[data-page="home"] .why-value:not(.is-active) h3{ color: #3f4f6e; }
+html.home-motion body[data-page="home"] .why-value:not(.is-active) p{ color: #586a82; }
+
+/* =========================================
+   04. PHONE TAP TARGETS (44px)
+   Padding and height only: the text stays the same size.
+========================================= */
+@media (max-width: 760px) {
+  body[data-page="home"] .footer-column{ gap: 0; }
+  body[data-page="home"] .footer-column a{ display: flex; align-items: center; min-height: 44px; }
+  body[data-page="home"] .footer-column.footer-contact p{ padding-block: 6px; }
+  body[data-page="home"] .text-link{ display: inline-flex; align-items: center; min-height: 44px; }
+  body[data-page="home"] .primary-navigation .nav-social a{ width: 44px; height: 44px; }
+}
+
+/* 04b. Phone tap target for the developer credit link in the footer bottom row */
+@media (max-width: 760px) {
+  body[data-page="home"] .footer-credit a{ display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* =========================================
+   05. REVEALS: EARLIER AND QUICKER
+   the polish script at the end of js/animations.js adds .is-visible earlier and tags the plain fade-ups with data-p-fast.
+   Items already on screen at load get .p-now for a moment, so they appear with no wait.
+========================================= */
+body[data-page="home"] .reveal[data-p-fast]{ transition-duration: .55s, .55s; }
+body[data-page="home"] .reveal-text{ transition-duration: .5s; }
+body[data-page="home"] .reveal-text > span{ transition-duration: .6s, .6s; }
+body[data-page="home"] .reveal-clip img, body[data-page="home"] [data-parallax] img{ transition-duration: .6s, .6s; }
+html.motion-ready body[data-page="home"]  .reveal.p-now, html.motion-ready body[data-page="home"]  .reveal-text.p-now, html.motion-ready body[data-page="home"]  .reveal-text.p-now > span, html.motion-ready body[data-page="home"]  .reveal-clip.p-now img{ transition: none; }
+
+/* =========================================
+   06. PHOTOS: PLACEHOLDER COLOUR AND FADE-IN
+========================================= */
+body[data-page="home"] .p-loading{ background-color: #15275a; }
+body[data-page="home"] img.p-wait{ opacity: 0; }
+body[data-page="home"] img.p-ready{ animation: p-photo-in .6s ease; }
+@keyframes p-photo-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* =========================================
+   07. SCROLL PROGRESS BAR
+   3px, above the header, never blocks a click.
+========================================= */
+body[data-page="home"] .p-progress{ position: fixed; z-index: 2000; inset: 0 0 auto; height: 3px; pointer-events: none; }
+body[data-page="home"] .p-progress span{ display: block; width: 100%; height: 100%; background: var(--brand-blue, #0068e0); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
+
+/* =========================================
+   08. GENTLE PARALLAX (desktop; the polish script at the end of js/animations.js sets --p-par-y, at most 20px)
+========================================= */
+@media (min-width: 1024px) {
+  body[data-page="home"] .p-par{ scale: 1.08; translate: 0 var(--p-par-y, 0px); will-change: translate; }
+}
+
+/* =========================================
+   09. EDGE FADES
+========================================= */
+body[data-page="home"] .reviews-marquee:not(.is-static){ -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+body[data-page="home"] .reviews-marquee.is-swipe{ -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); }
+body[data-page="home"] .about-ticker{ position: relative; }
+body[data-page="home"] .about-ticker::before, body[data-page="home"] .about-ticker::after{ position: absolute; z-index: 1; top: 0; bottom: 0; width: clamp(48px, 9vw, 150px); content: ""; pointer-events: none; }
+body[data-page="home"] .about-ticker::before{ left: 0; background: linear-gradient(90deg, var(--navy-deep), transparent); }
+body[data-page="home"] .about-ticker::after{ right: 0; background: linear-gradient(270deg, var(--navy-deep), transparent); }
+
+/* =========================================
+   20. REDUCED MOTION (shared)
+   The polish script already skips its motion for these visitors; this is the safety net.
+========================================= */
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .p-progress{ display: none; }
+  body[data-page="home"] img.p-wait{ opacity: 1; }
+  body[data-page="home"] img.p-ready{ animation: none; }
+  body[data-page="home"] .p-par{ scale: none; translate: none; }
+}
+
+
+/* =========================================
+   10. HOME: HERO TITLE ON PHONES
+   The place name fades up instead of being wiped in letter by letter, so it is never half drawn,
+   and the title keeps clear space below it.
+========================================= */
+@keyframes p-title-in { from { opacity: 0; transform: translateY(.12em); } to { opacity: 1; transform: none; } }
+@media (max-width: 650px) {
+  body[data-page="home"] .hero-destination.is-changing { animation: p-title-in .7s cubic-bezier(.16, .84, .3, 1) both; }
+  body[data-page="home"] .hero-title { margin-bottom: max(30px, .3em); }
+}
+
+/* =========================================
+   11. HOME: HOLIDAY EXPERIENCES
+   Lighter tint so the places can be seen; the dots hide when all four cards fit on screen.
+========================================= */
+body[data-page="home"] .experience-panel::after { background: linear-gradient(180deg, rgba(7, 16, 34, 0) 28%, rgba(7, 16, 34, .42) 62%, rgba(7, 16, 34, .82)); }
+@media (min-width: 981px) {
+  body[data-page="home"] #packages .slide-controls { display: none; }
+}
+
+/* =========================================
+   12. HOME: WHY TRAVEL WITH US (shorter on desktop; same content and steps)
+========================================= */
+@media (min-width: 901px) {
+  body[data-page="home"] .why-layout { --why-gap: clamp(32px, 7vh, 80px); }
+  body[data-page="home"] .why-content { padding-bottom: clamp(96px, 18vh, 180px); }
+  body[data-page="home"] .choose-section { padding-block: clamp(48px, 5vw, 72px); }
+  body[data-page="home"] .why-content .section-heading { margin-bottom: 14px; }
+  body[data-page="home"] .why-intro { margin-bottom: 20px; }
+}
+
+/* =========================================
+   13. HOME: LIGHT SECTION TEXTURE
+   Existing artwork at low opacity behind "Why Travel With Us" and "Stories From Our Travellers" only.
+========================================= */
+body[data-page="home"] .choose-section, body[data-page="home"] .reviews-section { position: relative; isolation: isolate; }
+body[data-page="home"] .choose-section::before, body[data-page="home"] .reviews-section::before { position: absolute; z-index: -1; inset: 0; content: ""; pointer-events: none; background-repeat: no-repeat; opacity: .7; }
+body[data-page="home"] .choose-section::before { background-image: url("../assets/images/backgrounds/contours.svg"); background-position: 100% 50%; background-size: min(760px, 90%) auto; }
+body[data-page="home"] .reviews-section::before { background-image: url("../assets/images/backgrounds/world-map.svg"); background-position: 50% 50%; background-size: min(1100px, 130%) auto; }
+
+/* 20b. Reduced motion (Home): no hero title animation */
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .hero-destination.is-changing { animation: none; }
+}

@@ -282,3 +282,158 @@ body[data-page="about"] .button:active { scale: .98; }
 @media (prefers-reduced-motion: reduce) {
   .about-circles img, .about-ticker-row span, .office-pin svg, .about-map-all { transition: none; }
 }
+
+/* #############################################
+   POLISH LAYER (About): added last on purpose so it overrides the rules above.
+   Its script is the "Polish layer" at the end of js/animations.js.
+   ############################################# */
+
+/* =========================================
+   01. LOGO EDGE
+   The navy lettering needs a soft white edge on dark blue.
+========================================= */
+.site-header:not(.is-solid):not(.is-menu-open) .brand img {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, .95)) drop-shadow(0 0 3px rgba(255, 255, 255, .6)) drop-shadow(0 3px 10px rgba(3, 14, 26, .3));
+}
+.site-footer .footer-logo img {
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, .95)) drop-shadow(0 0 4px rgba(255, 255, 255, .6)) drop-shadow(0 0 12px rgba(255, 255, 255, .26)) drop-shadow(0 6px 16px rgba(0, 0, 0, .35));
+}
+
+/* =========================================
+   02. FOOTER SOCIAL ICONS AND PHOTO CREDITS LINK
+========================================= */
+.footer-social { margin-top: 16px; }
+.footer-social a { width: 44px; height: 44px; }
+.footer-social svg { width: 19px; height: 19px; }
+.footer-photo-credits a { display: inline-flex; align-items: center; min-height: 44px; color: #b7c3cf; text-decoration: underline; text-decoration-color: #ffffff30; text-underline-offset: 3px; }
+.footer-photo-credits a:hover, .footer-photo-credits a:focus-visible { color: #fff; }
+.footer-bottom { align-items: center; }
+
+/* =========================================
+   03. READABLE GREY TEXT
+   Quiet items stay quieter than the active one but pass WCAG AA (4.5:1).
+========================================= */
+html.home-motion body[data-page="home"] .why-value:not(.is-active) > div { opacity: 1; }
+html.home-motion body[data-page="home"] .why-value:not(.is-active) h3 { color: #3f4f6e; }
+html.home-motion body[data-page="home"] .why-value:not(.is-active) p { color: #586a82; }
+
+/* =========================================
+   04. PHONE TAP TARGETS (44px)
+   Padding and height only: the text stays the same size.
+========================================= */
+@media (max-width: 760px) {
+  .footer-column { gap: 0; }
+  .footer-column a { display: flex; align-items: center; min-height: 44px; }
+  .footer-column.footer-contact p { padding-block: 6px; }
+  .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .primary-navigation .nav-social a { width: 44px; height: 44px; }
+}
+
+/* 04b. Phone tap target for the developer credit link in the footer bottom row */
+@media (max-width: 760px) {
+  .footer-credit a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* =========================================
+   05. REVEALS: EARLIER AND QUICKER
+   the polish script at the end of js/animations.js adds .is-visible earlier and tags the plain fade-ups with data-p-fast.
+   Items already on screen at load get .p-now for a moment, so they appear with no wait.
+========================================= */
+.reveal[data-p-fast] { transition-duration: .55s, .55s; }
+.reveal-text { transition-duration: .5s; }
+.reveal-text > span { transition-duration: .6s, .6s; }
+.reveal-clip img, [data-parallax] img { transition-duration: .6s, .6s; }
+.motion-ready .reveal.p-now, .motion-ready .reveal-text.p-now, .motion-ready .reveal-text.p-now > span, .motion-ready .reveal-clip.p-now img { transition: none; }
+
+/* =========================================
+   06. PHOTOS: PLACEHOLDER COLOUR AND FADE-IN
+========================================= */
+.p-loading { background-color: #15275a; }
+img.p-wait { opacity: 0; }
+img.p-ready { animation: p-photo-in .6s ease; }
+@keyframes p-photo-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* =========================================
+   07. SCROLL PROGRESS BAR
+   3px, above the header, never blocks a click.
+========================================= */
+.p-progress { position: fixed; z-index: 2000; inset: 0 0 auto; height: 3px; pointer-events: none; }
+.p-progress span { display: block; width: 100%; height: 100%; background: var(--brand-blue, #0068e0); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
+
+/* =========================================
+   08. GENTLE PARALLAX (desktop; the polish script at the end of js/animations.js sets --p-par-y, at most 20px)
+========================================= */
+@media (min-width: 1024px) {
+  .p-par { scale: 1.08; translate: 0 var(--p-par-y, 0px); will-change: translate; }
+}
+
+/* =========================================
+   09. EDGE FADES
+========================================= */
+.reviews-marquee:not(.is-static) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.reviews-marquee.is-swipe { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); }
+.about-ticker { position: relative; }
+.about-ticker::before, .about-ticker::after { position: absolute; z-index: 1; top: 0; bottom: 0; width: clamp(48px, 9vw, 150px); content: ""; pointer-events: none; }
+.about-ticker::before { left: 0; background: linear-gradient(90deg, var(--navy-deep), transparent); }
+.about-ticker::after { right: 0; background: linear-gradient(270deg, var(--navy-deep), transparent); }
+
+/* =========================================
+   20. REDUCED MOTION (shared)
+   The polish script already skips its motion for these visitors; this is the safety net.
+========================================= */
+@media (prefers-reduced-motion: reduce) {
+  .p-progress { display: none; }
+  img.p-wait { opacity: 1; }
+  img.p-ready { animation: none; }
+  .p-par { scale: none; translate: none; }
+}
+
+
+/* =========================================
+   14. ABOUT: HERO PHOTO
+   (The photo itself is swapped in about.html. Nothing else is needed here.)
+========================================= */
+
+/* =========================================
+   15. ABOUT: DESTINATION TICKER (calmer)
+   Slower, smaller, lighter. It already pauses on hover; :focus-within adds keyboard focus
+   (the strip is decorative and has nothing to focus, so it never traps a keyboard user).
+========================================= */
+body[data-page="about"] .about-ticker { padding-block: 14px; }
+body[data-page="about"] .about-ticker-row { animation-duration: 120s; }
+body[data-page="about"] .about-ticker-row span { gap: 24px; padding-right: 24px; color: rgba(255, 255, 255, .8); font: 400 1rem var(--font-serif); }
+body[data-page="about"] .about-ticker:hover .about-ticker-row, body[data-page="about"] .about-ticker:focus-within .about-ticker-row { animation-play-state: paused; }
+
+/* =========================================
+   16. ABOUT: FIGURES
+   The figures already count up when they scroll into view (js/about.js), so nothing is added.
+========================================= */
+
+/* =========================================
+   17. ABOUT: HOW IT WORKS
+   A soft panel and texture, and a connecting line that fills as you scroll (the polish script at the end of js/animations.js sets --seg).
+========================================= */
+body[data-page="about"] .about-steps-section { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, var(--cream), #f1f5fb); }
+body[data-page="about"] .about-steps-section::before { position: absolute; z-index: -1; inset: 0; content: ""; pointer-events: none; opacity: .6; background: url("../assets/images/backgrounds/contours.svg") 50% 50% / min(860px, 120%) auto no-repeat; }
+body[data-page="about"] .about-steps { padding: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 40px); border: 1px solid rgba(16, 32, 80, .08); border-radius: 24px; background: rgba(255, 255, 255, .72); box-shadow: 0 22px 54px rgba(16, 32, 80, .07); }
+html.motion-ready body[data-page="about"] .about-steps li:not(:last-child)::after { opacity: .7; transform: scaleX(var(--seg, 1)); transition: none; }
+@media (max-width: 650px) {
+  html.motion-ready body[data-page="about"] .about-steps li:not(:last-child)::after { transform: scaleY(var(--seg, 1)); }
+}
+
+/* =========================================
+   18. ABOUT: OFFICE CARDS (tap-to-call numbers)
+========================================= */
+.p-office-phones { display: flex; flex-wrap: wrap; gap: 0 20px; margin: -12px 0 14px; }
+.p-office-phones a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+/* =========================================
+   19. ABOUT: CLOSING BANNER (soft photo with a dark overlay, like the Home banner)
+========================================= */
+body[data-page="about"] .closing-cta { isolation: isolate; background: #0b1636; }
+body[data-page="about"] .closing-cta::before { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(90deg, rgba(5, 19, 31, .84), rgba(5, 19, 31, .6)), url("../assets/images/places/chilika-satapada.jpg") 50% 55% / cover no-repeat; }
+
+/* 20c. Reduced motion (About): the destination strip stands still */
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="about"] .about-ticker-row { animation: none; }
+}

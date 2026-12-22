@@ -131,30 +131,30 @@ The page is plain HTML. Its styles are in `css/services.css` (every rule starts 
 |---|---|---|---|---|
 | Photo credits | Licences for the local photos | `.section-pad` | `style.css` | none |
 
-## Polish layer (`css/polish.css` and `js/polish.js`, Home and About only)
+## Polish layer (end of `css/reviews.css`, `css/about.css` and `js/animations.js`; Home and About only)
 
-Both files load last on `index.html` and `about.html` and nowhere else. No older CSS or JS file was edited for them: they override on top. To undo one part, delete its numbered block; to undo everything, remove the two tags from both pages (the extra head tags, footer icons and Photo Credits link in the HTML are listed below).
+The polish code has no files of its own. It sits at the end of the files below, under a "POLISH LAYER" comment, so it is read last and overrides the rules above it. In `css/reviews.css` (Home) every rule starts with `body[data-page="home"]`, so Testimonials is not affected. `css/about.css` loads on About only. The script at the end of `js/animations.js` returns at once on any page that is not Home or About. To undo one part, delete its numbered block; to undo everything, delete the three "POLISH LAYER" blocks (the extra head tags, footer icons and Photo Credits link in the HTML stay unless removed too).
 
 | Part | What it does | Where |
 |---|---|---|
-| Logo edge | Soft white edge on the footer logo, and on the header logo while the header is see-through | `polish.css` 01 |
-| Footer | Facebook and Instagram icons (same links as the header, filled by `navigation.js`), quiet "Photo Credits" link | HTML footer, `polish.css` 02 |
-| Readable grey | Inactive "Why Travel With Us" steps and other light-grey text raised to at least 4.5:1 | `polish.css` 03 |
-| Phone tap targets | Footer links, text links and the developer credit are 44px tall on phones | `polish.css` 04 |
-| Reveals | Start 15% of the screen early, run about 0.55s, show at once if already on screen; long delays capped at 240ms | `polish.js` 01, `polish.css` 05 |
-| Photos | Navy placeholder while loading, then a fade; the Discover photos load straight away | `polish.js` 02, `polish.css` 06 |
-| Progress bar | 3px blue line at the very top (`.p-progress`), never blocks clicks | `polish.js` 03, `polish.css` 07 |
-| Parallax | At most 20px, desktop 1024px and wider, Discover photos (Home) and hero and "Who we are" photos (About). Uses `translate` and `scale`, not `transform` | `polish.js` 04, `polish.css` 08 |
-| Edge fades | Home reviews row and About destination strip fade at both ends | `polish.css` 09 |
-| Home hero title (phones) | The place name fades up instead of being wiped in | `polish.css` 10 |
-| Holiday Experiences | Lighter photo tint; slide dots hidden on desktop (kept on phones) | `polish.css` 11 |
-| Why Travel With Us | Tighter spacing on desktop | `polish.css` 12 |
-| Section texture | `contours.svg` behind Why Travel With Us, `world-map.svg` behind Stories From Our Travellers | `polish.css` 13 |
-| About ticker | Slower (120s), smaller, lighter; pauses on hover and focus | `polish.css` 15 |
-| About "How It Works" | Soft panel and texture; connecting line fills as you scroll (`--seg` set by `polish.js` 05) | `polish.css` 17 |
-| About office cards | The two phone numbers as tap-to-call links (added by `polish.js` 06) | `polish.css` 18 |
-| About closing banner | Chilika photo with a dark overlay | `polish.css` 19 |
-| Reduced motion | Parallax, progress bar, fades, reveals and the ticker are off; everything shows at once | `polish.css` 20, `polish.js` |
+| Logo edge | Soft white edge on the footer logo, and on the header logo while the header is see-through | CSS block 01 (both files) |
+| Footer | Facebook and Instagram icons (same links as the header, filled by `navigation.js`), quiet "Photo Credits" link | HTML footer, CSS block 02 |
+| Readable grey | Inactive "Why Travel With Us" steps and other light-grey text raised to at least 4.5:1 | CSS block 03 |
+| Phone tap targets | Footer links, text links and the developer credit are 44px tall on phones | CSS block 04 |
+| Reveals | Start 15% of the screen early, run about 0.55s, show at once if already on screen; long delays capped at 240ms | script block 01, CSS block 05 |
+| Photos | Navy placeholder while loading, then a fade; the Discover photos load straight away | script block 02, CSS block 06 |
+| Progress bar | 3px blue line at the very top (`.p-progress`), never blocks clicks | script block 03, CSS block 07 |
+| Parallax | At most 20px, desktop 1024px and wider, Discover photos (Home) and hero and "Who we are" photos (About). Uses `translate` and `scale`, not `transform` | script block 04, CSS block 08 |
+| Edge fades | Home reviews row and About destination strip fade at both ends | CSS block 09 |
+| Home hero title (phones) | The place name fades up instead of being wiped in | CSS block 10 |
+| Holiday Experiences | Lighter photo tint; slide dots hidden on desktop (kept on phones) | CSS block 11 |
+| Why Travel With Us | Tighter spacing on desktop | CSS block 12 |
+| Section texture | `contours.svg` behind Why Travel With Us, `world-map.svg` behind Stories From Our Travellers | CSS block 13 |
+| About ticker | Slower (120s), smaller, lighter; pauses on hover and focus | CSS block 15 |
+| About "How It Works" | Soft panel and texture; connecting line fills as you scroll (`--seg` set by script block 05) | CSS block 17 |
+| About office cards | The two phone numbers as tap-to-call links (added by script block 06) | CSS block 18 |
+| About closing banner | Chilika photo with a dark overlay | CSS block 19 |
+| Reduced motion | Parallax, progress bar, fades, reveals and the ticker are off; everything shows at once | CSS block 20, script block |
 
 Other facts: the About hero photo is now `puri-beach-sunrise.jpg` (Konark is already on Home and Holidays). The About figures already counted up in `js/about.js`, so nothing was added. Before launch, replace `https://kamala-tours-website.vercel.app` in the head of both pages (`og:url`, `og:image`, canonical and the JSON-LD block) with the final domain.
 
