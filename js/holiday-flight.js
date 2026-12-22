@@ -111,7 +111,7 @@
   // then the next trip starts. Everything stops while the film is paused, off screen, in a hidden tab,
   // or while the trip details panel is open.
   // =========================================
-  const film = { built: false, el: {}, key: null, t: 0, speed: 1, playing: false, raf: 0, last: 0, noPhoto: false, photoLate: false, ended: false, frames: 0, elapsed: 0, W: 0, H: 0, dpr: 1, sheet: false, stars: [], route: null, photoTimer: 0, holdTimer: 0, userPaused: false, offscreen: false, hovering: false };
+  const film = { built: false, el: {}, key: null, t: 0, speed: 1, playing: false, raf: 0, last: 0, noPhoto: false, photoLate: false, ended: false, frames: 0, elapsed: 0, W: 0, H: 0, dpr: 1, fx: 0, fy: 0, sheet: false, stars: [], route: null, photoTimer: 0, holdTimer: 0, held: false, offscreen: false };
 
   const stopWork = () => {
     if (film.raf) window.cancelAnimationFrame(film.raf);
@@ -137,12 +137,10 @@
 
   // Decides what should be running right now.
   const sync = () => {
-    const active = dialog.open && !reduceMotion.matches && !film.userPaused && !film.offscreen && !document.hidden && !(tripDialog && tripDialog.open);
+    const active = dialog.open && !reduceMotion.matches && !film.offscreen && !film.held && !document.hidden && !(tripDialog && tripDialog.open);
     if (!active) { if (film.raf || film.holdTimer) { recordFps(); stopWork(); } return; }
     if (film.t < LENGTH) {
       if (!film.raf) { film.last = performance.now(); film.playing = true; film.raf = window.requestAnimationFrame(loop); }
-    } else if (film.hovering) {
-      window.clearTimeout(film.holdTimer); film.holdTimer = 0;       // someone is reading the arrival: stay on it
     } else if (!film.holdTimer) {
       film.holdTimer = window.setTimeout(advance, HOLD * 1000);
     }
@@ -153,10 +151,6 @@
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => { film.offscreen = !entry.isIntersecting; sync(); }, { threshold: 0.15 }).observe(stage);
   }
-  stage.addEventListener("pointerenter", () => { film.hovering = true; sync(); });
-  stage.addEventListener("pointerleave", () => { film.hovering = false; sync(); });
-  stage.addEventListener("focusin", () => { film.hovering = true; sync(); });
-  stage.addEventListener("focusout", (event) => { if (!stage.contains(event.relatedTarget)) { film.hovering = false; sync(); } });
 
   // =========================================
   // 06. SCENES
@@ -207,14 +201,7 @@
     el.panel = make("aside", "hf-panel");
     el.panel.setAttribute("aria-label", "Trip preview");
 
-    el.bar = make("div", "hf-bar");
-    el.play = make("button", "hf-btn"); el.play.type = "button";
-    el.bar.append(el.play);
-    el.progress = make("div", "hf-progress"); el.progress.setAttribute("aria-hidden", "true");
-    el.progressBar = make("i");
-    el.progress.append(el.progressBar);
-
-    dialog.append(el.title, el.s1, el.s2, el.s3, el.caption, el.panel, el.bar, el.progress);
+    dialog.append(el.title, el.s1, el.s2, el.s3, el.caption, el.panel);
 
     // Cloud blobs: one half is repeated, so each layer loops without a seam.
     const small = smallDevice.matches;
@@ -238,35 +225,11 @@
       }
     });
 
-    // Controls (set once). Pause stops the film and the loop; Play carries on (from the arrival it starts the next trip).
-    el.play.addEventListener("click", () => {
-      if (film.userPaused) {
-        film.userPaused = false;
-        setPlayState("playing");
-        if (film.t >= LENGTH) advance(); else sync();
-      } else {
-        film.userPaused = true;
-        setPlayState("paused");
-        sync();
-      }
-    });
     // "View trip details" opens the existing details panel; the film waits behind it.
     el.panel.addEventListener("click", (event) => { if (event.target.closest('[data-hf-action="details"]')) window.setTimeout(sync, 120); });
-    dialog.addEventListener("hf-seek", (event) => { film.userPaused = true; stopWork(); film.t = clamp(event.detail, 0, LENGTH); render(film.t); }); // used by the test script
+    dialog.addEventListener("hf-seek", (event) => { film.held = true; stopWork(); film.t = clamp(event.detail, 0, LENGTH); render(film.t); }); // used by the test script
     if ("ResizeObserver" in window) new ResizeObserver(() => { if (dialog.open) { sizeCanvases(); render(film.t); } }).observe(dialog);
     film.built = true;
-  };
-
-  const setPlayState = (state) => {
-    const el = film.el;
-    if (!el.play) return;
-    const icons = {
-      playing: ["Pause", '<path d="M8 5v14M16 5v14"/>'],
-      paused: ["Play", '<path d="M7 4l13 8-13 8z"/>']
-    };
-    const [label, path] = icons[state] || icons.playing;
-    el.play.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg><span>${label}</span>`;
-    el.play.setAttribute("aria-label", state === "paused" ? "Play the flight preview" : "Pause the flight preview");
   };
 
   const sizeCanvases = () => {
@@ -274,6 +237,12 @@
     film.W = Math.max(1, Math.round(rect.width));
     film.H = Math.max(1, Math.round(rect.height));
     film.sheet = film.W <= 520;
+    // Focus point of the scenes: right of the heading on wide screens, below the search on narrow ones.
+    film.wide = window.matchMedia("(min-width: 900px), (min-width: 640px) and (max-height: 500px)").matches;
+    film.fx = film.wide ? film.W * 0.72 : film.W / 2;
+    film.fy = film.wide ? film.H * 0.48 : film.H - Math.min(330, film.H * 0.34);
+    dialog.style.setProperty("--fx", `${film.fx}px`);
+    dialog.style.setProperty("--fy", `${film.fy}px`);
     film.dpr = Math.min(window.devicePixelRatio || 1, smallDevice.matches ? 1.5 : 2);
     [film.el.globe, film.el.cabin].forEach((canvas) => {
       canvas.width = Math.round(film.W * film.dpr);
@@ -315,10 +284,10 @@
   const lonDelta = (from, to) => ((((to - from) % 360) + 540) % 360) - 180;
   const viewAt = (t) => {
     const route = film.route;
-    const min = Math.min(film.W, film.H);
+    const min = Math.min(film.W, film.H, film.wide ? film.W * 0.5 : 600);
     const k = easeInOut(ramp(t, CUTS[0], 3.1));
     const near = clamp((0.27 * min) / Math.sin(route.omega / 2), 0.4 * min, 1.7 * min);   // closer for short routes such as Kashmir
-    return { lon0: START.lon + lonDelta(START.lon, route.mid[0]) * k, lat0: lerp(START.lat, route.mid[1], k), R: lerp(0.4 * min, near, k), cx: film.W / 2, cy: film.H / 2 };
+    return { lon0: START.lon + lonDelta(START.lon, route.mid[0]) * k, lat0: lerp(START.lat, route.mid[1], k), R: lerp(0.4 * min, near, k), cx: film.fx, cy: film.fy };
   };
   const progressAt = (t) => easeInOut(ramp(t, 2.2, 3.9));
 
@@ -456,9 +425,9 @@
   // The window opening (portrait, rounded), shared by the wall drawing and the wing placement.
   const windowBox = () => {
     const { W, H } = film;
-    let wh = Math.min(H * 0.64, 600), ww = wh * 0.74;
+    let wh = Math.min(H * 0.64, film.wide ? 520 : 400), ww = wh * 0.74;
     if (ww > W * 0.72) { ww = W * 0.72; wh = ww / 0.74; }
-    return { w: ww, h: wh, x: W / 2, y: H / 2 };
+    return { w: ww, h: wh, x: film.fx, y: film.fy };
   };
 
   const drawCabin = (t) => {
@@ -470,10 +439,10 @@
     // Window opening (portrait, rounded). Camera push scales it about the centre until the picture fills the screen.
     const box = windowBox();
     const ww = box.w, wh = box.h;
-    const end = Math.max(W / ww, H / wh) * 1.45;
+    const end = Math.max((2 * Math.max(box.x, W - box.x)) / ww, (2 * Math.max(box.y, H - box.y)) / wh) * 1.45;
     const push = easeInOut(ramp(t, CUTS[2], 8.7));
     const sc = lerp(1, end, push);
-    const x = W / 2, y = H / 2;
+    const x = box.x, y = box.y;
     const w = ww * sc, h = wh * sc, r = w * 0.42;
     // Wall with the window cut out.
     const wall = ctx.createLinearGradient(0, 0, 0, H);
@@ -589,7 +558,6 @@
     el.panel.classList.toggle("is-on", pan > 0.02);
     el.panel.inert = pan < 0.5;
     if (pan > 0.02 && film.sheet) dialog.style.setProperty("--hf-sheet", `${el.panel.offsetHeight}px`);
-    el.progressBar.style.transform = `scaleX(${(t / LENGTH).toFixed(4)})`;
   };
 
   // =========================================
@@ -670,22 +638,19 @@
       pending.img.addEventListener("load", () => { if (film.key === key) render(film.t); }, { once: true });
     }
 
+    film.held = false;
     if (reduceMotion.matches) {
       // No motion: show the arrival straight away and do not loop.
       film.t = LENGTH;
-      film.el.bar.hidden = true;
       render(LENGTH);
       return;
     }
-    film.el.bar.hidden = false;
-    setPlayState(film.userPaused ? "paused" : "playing");
     render(0);
     sync();
   };
 
   pills.forEach((pill) => pill.addEventListener("click", () => {
     const key = pill.dataset.hfTrip;
-    film.userPaused = false;
     startFilm(key);
     if (liveNote) liveNote.textContent = `Showing the ${tripOf(key).name} flight preview.`;
   }));

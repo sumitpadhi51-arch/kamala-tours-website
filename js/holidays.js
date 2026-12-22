@@ -156,7 +156,9 @@
       </div>
     </header>
     <div class="trip-meta">
-      <span class="trip-meta-dur">${dur ? esc(dur) : "Plan on request"}</span>
+      <p class="trip-fact"><span>Duration</span><strong>${dur ? esc(dur) : "Plan on request"}</strong></p>
+      <p class="trip-fact"><span>Trip type</span><strong>${esc(CATEGORY_LABEL[trip.category] || "Holiday")}</strong></p>
+      ${hasRoute(trip) && trip.route.length > 1 ? `<p class="trip-fact"><span>Stops</span><strong>${trip.route.length} places</strong></p>` : ""}
       ${priceHtml(trip)}
     </div>`);
 

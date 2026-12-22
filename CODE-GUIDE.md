@@ -58,6 +58,9 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 | Closing call to action | Invitation to inquire | `.closing-cta` | `style.css` | `inquiry.js` |
 | Trip details panel | `<dialog>` with overview, day-by-day, inclusions, WhatsApp and form buttons. Opens from a card or from `holidays.html#trip-<id>` | `#trip-dialog` | `holidays.css` | `holidays.js` |
 
+- **Banner film**: `js/holiday-flight.js` and `css/holiday-flight.css` (section 08) draw the flight film across the whole banner. It loops through Kashmir, Dubai and Singapore with no pause button; visitors who turn on "reduce motion" see a still arrival photo.
+- **View details panel**: content comes from `detailsHtml` in `js/holidays.js`; its look is in `css/holiday-details.css` and the photo tilt in `js/holiday-details.js`.
+
 ### Holidays: common changes
 
 - **Change a price**: in `js/holiday-trips.js` edit the trip's `price`. Set its `priceType` to `"final"` once confirmed (no label is shown). `"demo"` shows "Demo rate"; `"previous-site"` shows "Rate to be confirmed". When every price is final, set `showDemoLabel` to `false`.

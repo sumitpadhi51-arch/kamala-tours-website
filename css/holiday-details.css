@@ -1,0 +1,108 @@
+/* holiday-details.css
+   The "View details" panel of holidays.html, styled to match the 3D picture tiles.
+   Loaded after holidays.css. Markup comes from js/holidays.js (detailsHtml); the photo tilt is js/holiday-details.js.
+   01 Frame   02 Photo tile   03 Facts   04 Content blocks   05 Buttons   06 Screen sizes   07 Motion
+*/
+
+/* =========================================
+   01. FRAME
+========================================= */
+.trip-dialog { width: min(1180px, calc(100vw - 48px)); border-radius: 28px; background: #eef3fb; box-shadow: 0 50px 120px rgba(2, 8, 26, .65); }
+.trip-dialog::backdrop { background: rgba(4, 10, 30, .76); backdrop-filter: blur(10px); }
+.trip-dialog-shell { height: min(820px, calc(100dvh - 40px)); max-height: none; }
+.trip-dialog-scroll { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); grid-template-rows: auto 1fr; align-content: start; }
+.trip-close { top: 16px; right: 16px; }
+
+/* =========================================
+   02. PHOTO TILE
+   Stays in place on the left while the details scroll; leans with the pointer (--rx, --ry).
+========================================= */
+.trip-dialog .trip-hero { position: sticky; top: 0; grid-column: 1; grid-row: 1 / span 2; align-self: start; height: min(820px, calc(100dvh - 40px)); min-height: 0; padding: 16px; background: linear-gradient(160deg, #0b1f47, #050d26); perspective: 1100px; }
+.trip-dialog .trip-hero-media, .trip-dialog .trip-hero-copy { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; }
+.trip-dialog .trip-hero-media { inset: 16px; overflow: hidden; border-radius: 22px; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); }
+.trip-dialog .trip-hero-media::after { background: linear-gradient(0deg, rgba(5, 12, 34, .92) 0%, rgba(5, 12, 34, .2) 48%, rgba(5, 12, 34, 0) 100%); }
+.trip-dialog .trip-hero-copy { align-self: flex-end; padding: 24px; translate: 0 0; }
+.trip-dialog .trip-hero h2 { padding: 0; font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.08; text-shadow: 0 8px 26px rgba(0, 0, 0, .55); }
+.trip-dialog .trip-hero-cat { display: inline-block; margin-bottom: 12px; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, .4); border-radius: 999px; color: #fff; background: rgba(8, 18, 46, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+/* =========================================
+   03. FACTS
+========================================= */
+.trip-dialog .trip-meta { grid-column: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; padding: 76px 28px 4px; border: 0; background: none; perspective: 900px; }
+.trip-fact, .trip-dialog .trip-meta .trip-price { display: block; margin: 0; padding: 14px 16px; border: 1px solid rgba(16, 32, 80, .08); border-radius: 18px; background: #fff; box-shadow: 0 14px 28px rgba(16, 32, 80, .1), inset 0 -3px 0 rgba(0, 104, 224, .18); }
+.trip-fact span { display: block; color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.trip-fact strong { display: block; margin-top: 4px; color: var(--navy); font: 800 1.05rem/1.3 var(--font-display); }
+.trip-dialog .trip-meta .trip-price { grid-column: 1 / -1; color: #fff; background: linear-gradient(135deg, #102a66, #0b1a44); box-shadow: 0 18px 34px rgba(11, 26, 68, .3); }
+.trip-dialog .trip-meta .trip-price * { color: #fff; }
+.trip-dialog .trip-meta .trip-price strong { font-size: 1.8rem; }
+.trip-dialog .trip-meta .trip-price-tag { display: inline-block; margin-left: 10px; color: #102050; background: #fff; }
+
+/* =========================================
+   04. CONTENT BLOCKS
+========================================= */
+.trip-dialog .trip-detail-body { grid-column: 2; align-content: start; gap: 30px; padding: 26px 28px 110px; }
+.trip-dialog .trip-block { animation: td-rise .55s cubic-bezier(.2, .7, .2, 1) backwards; }
+.trip-dialog .trip-block:nth-child(2) { animation-delay: 90ms; }
+.trip-dialog .trip-block:nth-child(3) { animation-delay: 180ms; }
+.trip-dialog .trip-block:nth-child(n+4) { animation-delay: 270ms; }
+.trip-dialog .trip-block h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.trip-dialog .trip-block h3::before { width: 6px; height: 22px; border-radius: 6px; background: linear-gradient(180deg, #4db3ff, #0068e0); content: ""; }
+.trip-dialog .trip-block > p { font-size: 1.02rem; line-height: 1.7; }
+.trip-dialog .trip-hl { gap: 12px; counter-reset: hl; perspective: 900px; }
+.trip-dialog .trip-hl li { min-height: 76px; padding: 36px 14px 14px; border-radius: 16px; background: #fff; box-shadow: 0 10px 22px rgba(16, 32, 80, .1); font-weight: 600; counter-increment: hl; transform-origin: 50% 100%; transition: transform .25s ease, box-shadow .25s ease; }
+.trip-dialog .trip-hl li::before { top: 12px; left: 14px; width: auto; height: auto; border-radius: 0; color: var(--blue); background: none; content: counter(hl, decimal-leading-zero); font-size: .75rem; font-weight: 800; letter-spacing: .1em; }
+.trip-dialog .trip-day { margin-bottom: 12px; padding-left: 38px; }
+.trip-dialog .trip-day::before { bottom: -12px; }
+.trip-dialog .trip-day:last-child::before { bottom: auto; }
+.trip-dialog .trip-day::after { top: 24px; }
+.trip-dialog .trip-day h4, .trip-dialog .trip-day-panel { border-radius: 16px; background: #fff; }
+.trip-dialog .trip-day h4 { box-shadow: 0 10px 22px rgba(16, 32, 80, .1); }
+.trip-dialog .trip-day-toggle { min-height: 64px; padding: 14px 16px; border: 0; }
+.trip-dialog .trip-day-panel { margin-top: 6px; padding: 16px 18px; box-shadow: 0 8px 18px rgba(16, 32, 80, .07); }
+.trip-dialog .trip-incexc { gap: 14px; padding: 0; background: none; }
+.trip-dialog .trip-incexc > div { padding: 20px; border-radius: 18px; background: #fff; box-shadow: 0 12px 26px rgba(16, 32, 80, .1); }
+.trip-dialog .trip-incexc h3::before { display: none; }
+.trip-dialog .trip-plan-note { border-radius: 18px; color: #fff; background: linear-gradient(135deg, #0068e0, #102a66); box-shadow: 0 18px 34px rgba(0, 70, 160, .28); }
+.trip-dialog .trip-plan-note h3, .trip-dialog .trip-plan-note p { color: #fff; }
+.trip-dialog .trip-plan-note h3::before { background: #fff; }
+.trip-dialog .trip-notes { padding: 18px 20px; border-radius: 18px; background: #fff; box-shadow: 0 10px 22px rgba(16, 32, 80, .08); }
+@media (hover: hover) and (pointer: fine) {
+  .trip-dialog .trip-hl li:hover { transform: translateY(-6px) rotateX(8deg); box-shadow: 0 22px 34px rgba(16, 32, 80, .18); }
+}
+
+/* =========================================
+   05. BUTTONS
+========================================= */
+/* A floating capsule that stays fixed over the foot of the panel while the details scroll behind it. */
+.trip-dialog .trip-dialog-bar { position: absolute; z-index: 4; bottom: calc(16px + env(safe-area-inset-bottom)); left: 72%; gap: 8px; width: min(480px, 52% - 32px); padding: 8px; translate: -50% 0; border: 1px solid rgba(255, 255, 255, .8); border-radius: 999px; background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 18px 44px rgba(6, 16, 48, .3); }
+.trip-dialog .trip-dialog-bar .button { min-height: 48px; justify-content: center; white-space: nowrap; }
+
+/* =========================================
+   06. SCREEN SIZES
+========================================= */
+@media (max-width: 860px) {
+  .trip-dialog-scroll { display: block; }
+  .trip-dialog .trip-hero { position: relative; height: 340px; padding: 10px; }
+  .trip-dialog .trip-hero-media { inset: 10px; }
+  .trip-dialog .trip-hero-copy { padding: 18px; }
+  .trip-dialog .trip-meta { padding: 14px 16px 0; }
+  .trip-dialog .trip-detail-body { padding: 22px 16px 110px; }
+  .trip-dialog .trip-dialog-bar { left: 50%; width: min(480px, 100% - 24px); }
+}
+@media (max-width: 760px) {
+  .trip-dialog { width: 100vw; border-radius: 0; }
+  .trip-dialog-shell { height: 100dvh; }
+  .trip-dialog .trip-dialog-bar .button { padding-inline: 8px; font-size: .78rem; }
+}
+
+/* =========================================
+   07. MOTION
+========================================= */
+.trip-dialog[open] .trip-dialog-shell { animation: td-flip .55s cubic-bezier(.2, .75, .2, 1); transform-origin: 50% 80%; }
+.trip-dialog[open] { overflow: hidden; perspective: 1400px; }
+@keyframes td-flip { from { opacity: 0; transform: translateY(60px) rotateX(16deg) scale(.92); } }
+@keyframes td-rise { from { opacity: 0; transform: translateY(26px); } }
+@media (prefers-reduced-motion: reduce) {
+  .trip-dialog[open] .trip-dialog-shell, .trip-dialog .trip-block { animation: none; }
+  .trip-dialog .trip-hero-media, .trip-dialog .trip-hero-copy, .trip-dialog .trip-hl li { transform: none; transition: none; }
+}
