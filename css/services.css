@@ -35,12 +35,12 @@ body[data-page="services"] .svc-formlink-light:hover { color: #fff; }
 body[data-page="services"] .section-lede { font-size: 1rem; }
 
 /* One steady rhythm between sections: the same space above and below each one. */
-body[data-page="services"] .svc-section, body[data-page="services"] .service-steps, body[data-page="services"] .svc-faq { padding-block: clamp(52px, 6.5vw, 84px); }
+body[data-page="services"] .svc-section, body[data-page="services"] .service-steps, body[data-page="services"] .svc-faq { padding-block: var(--section-y); }
 body[data-page="services"] .section-heading { align-items: end; margin-bottom: clamp(24px, 3vw, 36px); }
 body[data-page="services"] .section-heading h2 { margin: 0; }
 body[data-page="services"] .section-heading .eyebrow { margin-bottom: 12px; }
 body[data-page="services"] .section-lede { max-width: 420px; margin: 0; }
-body[data-page="services"] .closing-cta { padding-block: clamp(52px, 6.5vw, 84px); }
+body[data-page="services"] .closing-cta { padding-block: var(--section-y); }
 
 /* =========================================
    02. BANNER BUTTONS AND BREADCRUMB
@@ -126,7 +126,8 @@ body[data-page="services"] .services-editorial-copy h2 { margin-bottom: 14px; }
 /* =========================================
    08. FAQ
 ========================================= */
-body[data-page="services"] .faq-list { max-width: 860px; border-top: 1px solid rgba(16, 32, 80, .14); }
+body[data-page="services"] .svc-faq .section-heading { max-width: 860px; margin-inline: auto; }
+body[data-page="services"] .faq-list { max-width: 860px; margin-inline: auto; border-top: 1px solid rgba(16, 32, 80, .14); }
 body[data-page="services"] .faq-item { border-bottom: 1px solid rgba(16, 32, 80, .14); }
 body[data-page="services"] .faq-item summary { display: flex; min-height: 56px; align-items: center; justify-content: space-between; gap: 18px; padding: 10px 4px; color: var(--navy); font-size: 1.0625rem; font-weight: 700; line-height: 1.4; cursor: pointer; list-style: none; }
 body[data-page="services"] .faq-item summary::-webkit-details-marker { display: none; }
@@ -139,7 +140,7 @@ body[data-page="services"] .faq-item p a { color: var(--brand-blue); text-decora
 /* =========================================
    09. CLOSING SECTION
 ========================================= */
-body[data-page="services"] .closing-inner h2 { max-width: 16ch; font-size: clamp(2rem, 4.2vw, 3.4rem); }
+body[data-page="services"] .closing-inner h2 { max-width: 16ch; font-size: var(--h2-size); }
 body[data-page="services"] .closing-actions .button { min-height: 52px; }
 
 /* =========================================
