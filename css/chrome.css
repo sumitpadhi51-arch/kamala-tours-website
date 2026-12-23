@@ -8,6 +8,7 @@
      03. FOOTER
      04. FLOATING BUTTONS
      05. SCREEN SIZES AND REDUCED MOTION
+     06. CLOSING BANNER (photo stays still)
 */
 :root {
   --header-h: 112px;
@@ -85,10 +86,10 @@ body[data-header="solid"] main { padding-top: var(--header-h); }
 .floating-whatsapp { position: fixed; z-index: 160; right: 22px; bottom: 22px; display: grid; width: 60px; height: 60px; place-items: center; padding: 0; border: 1px solid rgba(255, 255, 255, .5); border-radius: 50%; color: #fff; background: #128c59; box-shadow: 0 10px 30px rgba(6, 24, 45, .28); cursor: pointer; transition: transform .25s ease, background .25s ease; }
 .floating-whatsapp:hover { background: #0c7147; transform: translateY(-3px); }
 .floating-whatsapp svg { width: 27px; height: 27px; fill: currentColor; }
-.back-to-top { position: fixed; z-index: 159; right: 22px; bottom: 96px; display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid rgba(255, 255, 255, .68); border-radius: 50%; color: var(--brand-navy); background: var(--brand-sky); box-shadow: 0 10px 28px rgba(6, 24, 45, .22); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s ease, transform .25s ease, background .25s ease, visibility .25s; }
+.back-to-top { position: fixed; z-index: 159; right: 22px; bottom: 96px; display: grid; width: 60px; height: 60px; place-items: center; border: 1px solid rgba(255, 255, 255, .68); border-radius: 50%; color: var(--brand-navy); background: var(--brand-sky); box-shadow: 0 10px 28px rgba(6, 24, 45, .22); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s ease, transform .25s ease, background .25s ease, visibility .25s; }
 .back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
 .back-to-top:hover { background: #6bcaff; }
-.back-to-top svg { width: 23px; height: 23px; fill: currentColor; }
+.back-to-top svg { width: 27px; height: 27px; fill: currentColor; }
 
 /* =========================================
    05. SCREEN SIZES AND REDUCED MOTION
@@ -136,7 +137,7 @@ body[data-header="solid"] main { padding-top: var(--header-h); }
   .footer-brand, .footer-contact { grid-column: 1 / -1; }
   .footer-bottom { flex-direction: column; gap: 8px; }
   .floating-whatsapp { right: 14px; bottom: 14px; width: 54px; height: 54px; }
-  .back-to-top { right: 14px; bottom: 82px; width: 44px; height: 44px; }
+  .back-to-top { right: 14px; bottom: 82px; width: 54px; height: 54px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -184,3 +185,16 @@ body[data-header="solid"] main { padding-top: var(--header-h); }
   .nav-dropdown:has(.nav-dropdown-link) .dropdown-toggle { display: inline-flex; flex: 0 0 48px; width: 48px; min-height: 52px; height: 48px; border-bottom: 1px solid #e8edf1; color: var(--brand-navy); }
   .nav-dropdown:has(.nav-dropdown-link) .dropdown-menu { flex: 0 0 100%; }
 }
+
+/* =========================================
+   06. CLOSING BANNER: THE PHOTO STAYS STILL WHILE THE PAGE SCROLLS
+   Change a page's photo with --cta-photo.
+========================================= */
+.closing-cta { --cta-photo: url("../assets/images/places/switzerland.jpg"); display: grid; align-items: center; min-height: clamp(420px, 68vh, 640px); clip-path: inset(0); isolation: isolate; background: #0b1636; }
+.closing-cta::before { position: fixed; z-index: -1; inset: 0; height: 100lvh; content: ""; background: linear-gradient(90deg, rgba(5, 19, 31, .8), rgba(5, 19, 31, .42)), var(--cta-photo) center / cover no-repeat; }
+.closing-cta::after { display: none; }
+body[data-page="home"] .closing-cta { --cta-photo: url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2100&q=85"); }
+body[data-page="about"] .closing-cta { --cta-photo: url("../assets/images/places/kullu-manali.jpg"); }
+body[data-page="services"] .closing-cta { --cta-photo: url("../assets/images/places/mauritius.jpg"); }
+body[data-page="holidays"] .closing-cta { --cta-photo: url("../assets/images/places/honeymoon.jpg"); }
+@media (prefers-reduced-motion: reduce) { .closing-cta::before { position: absolute; height: auto; } }

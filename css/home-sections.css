@@ -21,8 +21,6 @@ body[data-page="home"] .packages-section,
 body[data-page="home"] .choose-section,
 body[data-page="home"] .services-preview,
 body[data-page="home"] .home-final-cta { padding-block:clamp(56px,6vw,88px); }
-/* No bottom padding under Discover: the gap to Destinations is that section's own top padding, equal to the gap above. */
-body[data-page="home"] .intro { padding-bottom:0; }
 body[data-page="home"] .eyebrow { margin-bottom:16px; font-size:.75rem; }
 body[data-page="home"] #discover-title,
 body[data-page="home"] #destinations-title,
@@ -45,7 +43,7 @@ body[data-page="home"] .section-heading { margin-bottom:clamp(28px,3vw,40px); }
    02. DISCOVER
    Story card above the photo mosaic; on screens wider than phones its bottom edge overlaps the top of the photos.
 ========================================= */
-body[data-page="home"] .discover-wrap { --ov:clamp(48px,6vw,90px); display:grid; grid-template-columns:minmax(0,1fr); }
+body[data-page="home"] .discover-wrap { --ov:clamp(40px,4.4vw,64px); display:grid; grid-template-columns:minmax(0,1fr); }
 body[data-page="home"] .discover-mosaic { grid-row:2; margin-top:calc(-1 * var(--ov)); display:grid; grid-template-columns:1.6fr 1fr 1fr; grid-template-rows:minmax(0,.72fr) minmax(0,1fr); gap:14px; height:clamp(500px,41.5vw,600px); }
 body[data-page="home"] .d-tile { position:relative; display:block; min-width:0; overflow:hidden; border-radius:16px; background:var(--navy-deep); }
 body[data-page="home"] .d-konark { grid-column:1; grid-row:1 / span 2; }
@@ -67,36 +65,36 @@ body[data-page="home"] a.d-tile:focus-visible .d-label { translate:0 -3px; }
 body[data-page="home"] a.d-tile:focus-visible { outline:3px solid var(--brand-blue); outline-offset:3px; }
 body[data-page="home"] .d-label { position:absolute; z-index:1; top:14px; left:14px; padding:7px 14px; border-radius:999px; color:#fff; background:rgba(8,24,56,.82); font:700 .78rem/1.2 var(--font-body); letter-spacing:.1em; text-transform:uppercase; backdrop-filter:blur(6px); transition:translate .3s ease; }
 body[data-page="home"] .d-konark .d-label, body[data-page="home"] .d-kashmir .d-label { top:calc(var(--ov) + 14px); }
-body[data-page="home"] .d-since { display:flex; flex-direction:column; justify-content:center; gap:4px; padding:clamp(16px,2vw,32px); padding-top:calc(var(--ov) + 12px); color:#fff; background:var(--brand-navy); }
+body[data-page="home"] .d-since { display:flex; flex-direction:column; justify-content:center; gap:4px; padding:clamp(16px,2vw,32px); padding-top:calc(var(--ov) + 26px); color:#fff; background:var(--brand-navy); }
 body[data-page="home"] .d-since-small { color:#c9d9f2; font:700 .78rem var(--font-body); letter-spacing:.22em; text-transform:uppercase; }
 body[data-page="home"] .d-since-year { font:800 clamp(2.6rem,5.2vw,4.8rem)/1 var(--font-display); letter-spacing:-.04em; }
 body[data-page="home"] .d-since-line { max-width:18ch; color:#fff; font-size:clamp(.82rem,1.05vw,.98rem); line-height:1.4; }
 body[data-page="home"] .discover-card { position:relative; z-index:2; grid-row:1; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); align-items:center; width:min(1120px,calc(100% - 2 * clamp(16px,4vw,48px))); margin:0 auto; padding:clamp(28px,3.4vw,48px) 0; border:1px solid var(--line); border-radius:20px; background:#fff; box-shadow:0 30px 70px rgba(16,32,80,.16); }
 body[data-page="home"] .discover-copy { padding-inline:clamp(24px,3.4vw,48px); }
-body[data-page="home"] .discover-copy h2 { margin-bottom:20px; }
+body[data-page="home"] .discover-copy #discover-title { margin-bottom:18px; }
 body[data-page="home"] .discover-copy > p:not(.eyebrow) { max-width:52ch; color:var(--muted); }
 body[data-page="home"] .discover-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
 body[data-page="home"] .discover-actions .button-outline { color:var(--navy); background:transparent; border-color:var(--navy); }
 body[data-page="home"] .discover-actions .button-outline:hover { color:#fff; background:var(--navy); }
 body[data-page="home"] .discover-figures { display:grid; grid-template-columns:max-content minmax(0,1fr); align-content:center; gap:20px 16px; margin:0; padding:6px clamp(24px,3.4vw,48px); border-left:1px solid var(--line); list-style:none; }
 body[data-page="home"] .discover-figures li { display:grid; grid-column:1 / -1; grid-template-columns:subgrid; align-items:baseline; }
-body[data-page="home"] .discover-figures strong { min-width:2.4ch; color:var(--navy); font:800 clamp(2rem,3.2vw,2.9rem)/1.1 var(--font-display); font-variant-numeric:tabular-nums; text-align:right; }
+body[data-page="home"] .discover-figures strong { min-width:2.4ch; color:var(--navy); font:800 clamp(2rem,3.2vw,2.9rem)/1.1 var(--font-display); text-align:right; }
 body[data-page="home"] .discover-figures li > span { color:var(--ink); font-weight:700; }
 body[data-page="home"] .discover-figures small { grid-column:2; color:var(--muted); font-size:.875rem; line-height:1.4; }
 body[data-page="home"] .discover-figures .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 
 /* =========================================
-   03b. MOVING WAVY RIBBON (under the photos)
-   A full-width ribbon in the site's navy and blue that waves; the words slide along it all the time (js/home-motion.js).
+   03b. MOVING WAVY RIBBON (the border between Discover and Holiday Experiences)
+   The ribbon is the wavy edge of the navy section below it; the words slide along it all the time (js/home-motion.js).
 ========================================= */
-body[data-page="home"] .intro { overflow-x:clip; }
-body[data-page="home"] .tour-wave { position:relative; left:50%; width:100vw; margin:clamp(12px,2vw,28px) 0 clamp(8px,2vw,24px) -50vw; }
-body[data-page="home"] .tw-svg { display:block; width:100%; height:clamp(120px,13vw,190px); overflow:visible; filter:drop-shadow(0 12px 14px rgba(8,24,56,.28)); }
+body[data-page="home"] .intro { padding-bottom:0; overflow-x:clip; }
+body[data-page="home"] .tour-wave { position:relative; left:50%; width:100vw; margin:clamp(20px,3vw,44px) 0 -1px -50vw; }
+body[data-page="home"] .tw-svg { display:block; width:100%; height:max(84px,8.34vw); overflow:visible; }
 body[data-page="home"] .tour-wave .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-body[data-page="home"] .tw-band { fill:url(#tw-grad); }
-body[data-page="home"] .tw-band-back { fill:#6bcaff; opacity:.38; }
-body[data-page="home"] .tw-text { fill:#fff; font-family:var(--font-display); font-size:30px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; white-space:pre; }
-@media (max-width:650px) { body[data-page="home"] .tw-svg { height:110px; } }
+body[data-page="home"] .tw-ground { fill:#0b1636; } /* same navy as .packages-section */
+body[data-page="home"] .tw-band { fill:none; stroke:url(#tw-grad); stroke-width:52; }
+body[data-page="home"] .tw-trim { fill:none; stroke:#9bd8ff; stroke-width:3; }
+body[data-page="home"] .tw-text { fill:#fff; font-family:var(--font-display); font-size:22px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; white-space:pre; }
 
 /* =========================================
    03. DESTINATIONS

@@ -85,7 +85,7 @@ body[data-page="about"] .site-header:not(.is-solid) .nav-cta:hover { background:
 .about-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .about-stats li { display: grid; justify-items: center; gap: 4px; }
 .about-stats li + li { border-left: 1px solid rgba(255,255,255,.16); }
-.about-stats strong { display: block; color: #fff; font: 800 clamp(2rem, 4vw, 3.2rem)/1.1 var(--font-display); font-variant-numeric: tabular-nums; transition: scale .3s ease; }
+.about-stats strong { display: block; color: #fff; font: 800 clamp(2rem, 4vw, 3.2rem)/1.1 var(--font-display); transition: scale .3s ease; }
 .about-stats strong [data-count] { display: inline-block; text-align: center; }
 .about-stats li > span { color: #c9d9f2; font-size: .88rem; transition: color .3s ease; }
 .about-stats .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -352,13 +352,6 @@ img.p-ready { animation: p-photo-in .6s ease; }
 @keyframes p-photo-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* =========================================
-   07. SCROLL PROGRESS BAR
-   3px, above the header, never blocks a click.
-========================================= */
-.p-progress { position: fixed; z-index: 2000; inset: 0 0 auto; height: 3px; pointer-events: none; }
-.p-progress span { display: block; width: 100%; height: 100%; background: var(--brand-blue, #0068e0); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
-
-/* =========================================
    08. GENTLE PARALLAX (desktop; the polish script at the end of js/animations.js sets --p-par-y, at most 20px)
 ========================================= */
 @media (min-width: 1024px) {
@@ -380,7 +373,6 @@ img.p-ready { animation: p-photo-in .6s ease; }
    The polish script already skips its motion for these visitors; this is the safety net.
 ========================================= */
 @media (prefers-reduced-motion: reduce) {
-  .p-progress { display: none; }
   img.p-wait { opacity: 1; }
   img.p-ready { animation: none; }
   .p-par { scale: none; translate: none; }
@@ -424,12 +416,6 @@ html.motion-ready body[data-page="about"] .about-steps li:not(:last-child)::afte
 ========================================= */
 .p-office-phones { display: flex; flex-wrap: wrap; gap: 0 20px; margin: -12px 0 14px; }
 .p-office-phones a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-
-/* =========================================
-   19. ABOUT: CLOSING BANNER (soft photo with a dark overlay, like the Home banner)
-========================================= */
-body[data-page="about"] .closing-cta { isolation: isolate; background: #0b1636; }
-body[data-page="about"] .closing-cta::before { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(90deg, rgba(5, 19, 31, .84), rgba(5, 19, 31, .6)), url("../assets/images/places/chilika-satapada.jpg") 50% 55% / cover no-repeat; }
 
 /* 20c. Reduced motion (About): the destination strip stands still */
 @media (prefers-reduced-motion: reduce) {

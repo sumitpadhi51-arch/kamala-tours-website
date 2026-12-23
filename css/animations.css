@@ -25,7 +25,8 @@
 .reveal-clip img { clip-path: inset(0); }
 .motion-ready .reveal-clip:not(.is-visible) img { clip-path: inset(0 0 100% 0); transform: translate3d(0, calc(var(--parallax-y, 0px) + 26px), 0) scale(1.14); }
 
-.motion-ready main { animation: page-enter .75s cubic-bezier(.2, .7, .2, 1) both; }
+main { isolation: isolate; }
+.motion-ready main { animation: page-enter .75s cubic-bezier(.2, .7, .2, 1) backwards; }
 .motion-ready .page-hero .page-hero-content > * { animation: hero-fade-up .9s cubic-bezier(.2, .7, .2, 1) both; }
 .motion-ready .page-hero .page-hero-content > *:nth-child(1) { animation-delay: .05s; }
 .motion-ready .page-hero .page-hero-content > *:nth-child(2) { animation-delay: .14s; }
