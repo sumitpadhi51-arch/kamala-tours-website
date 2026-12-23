@@ -114,7 +114,7 @@ The page is plain HTML. Its styles are in `css/services.css` (every rule starts 
 |---|---|---|---|---|
 | Page banner | Top banner and heading | `.page-hero-testimonials` | `style.css`, `responsive.css` | `animations.js` |
 | Reviews | Grid of approved reviews (3, 2 or 1 columns), the empty message, and a link to the reviews on Justdial | `#reviews`, `#reviews-grid` | `reviews.css` | `reviews-data.js`, `reviews.js` |
-| Write a review | Form (name, trip, rating, review, consent) that opens WhatsApp with the review typed in. Nothing is saved on the site | `#write-review`, `#review-form` | `reviews.css` | `reviews.js` |
+| Write a review | Form (name, trip, rating, review, consent). The review is saved by `api/reviews.js` and shows on Home and Testimonials at once. If the api is not set up or cannot be reached, the form offers a WhatsApp message instead | `#write-review`, `#review-form` | `reviews.css` | `reviews.js`, `api/reviews.js` |
 | Closing call to action | Invitation to inquire. Photo stays still on scroll; change it with `--cta-photo` in `chrome.css` block 06 | `.closing-cta` | `style.css`, `chrome.css` | `inquiry.js` |
 
 ## Contact (`contact.html`)
@@ -161,6 +161,15 @@ The polish code has no files of its own. It sits at the end of the files below, 
 | Reduced motion | Parallax, fades, reveals and the ticker are off; everything shows at once | CSS block 20, script block |
 
 Other facts: the About hero photo is now `puri-beach-sunrise.jpg` (Konark is already on Home and Holidays). The About figures already counted up in `js/about.js`, so nothing was added. The site address in the head of both pages (`og:url`, `og:image`, canonical and the JSON-LD block) is `https://www.kamalatoursandevents.in`.
+
+## Visitor reviews (`api/reviews.js`)
+
+Reviews sent with the form are stored in a free Upstash Redis database and shown straight away, with no approval step. The Vercel function `api/reviews.js` does this (`GET` lists, `POST` saves). It refuses links, limits one address to 3 reviews an hour and keeps the newest 200.
+
+- **One-time setup**: Vercel dashboard > your project > Storage (or Marketplace) > add Upstash Redis (free) and connect it to the project, then redeploy. This adds the settings the function reads (`KV_REST_API_URL` and `KV_REST_API_TOKEN`, or the `UPSTASH_REDIS_REST_*` names). Until then the function answers 503 and the form falls back to WhatsApp.
+- **Remove a review**: open the database in the Upstash console and delete it from the list `reviews:v1`.
+- **Reviews you add yourself** still go in `js/reviews-data.js` (`approved: true`).
+- The local preview (`python -m http.server`) has no api, so the form shows the WhatsApp fallback there.
 
 ## Where do I change...?
 
