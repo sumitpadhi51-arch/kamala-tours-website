@@ -41,7 +41,7 @@ body[data-page="home"] .hero-counter { padding: 11px 17px; border: 1px solid rgb
 /* =========================================
    02. SECTION SPACING AND HEADINGS
 ========================================= */
-body[data-page="home"] .section-pad { padding-block: clamp(86px, 10vw, 142px); }
+body[data-page="home"] .section-pad { padding-block: var(--section-y); }
 
 body[data-page="home"] .section-heading h2 { font-size: clamp(2.8rem,5.2vw,5.1rem); letter-spacing: -.04em; }
 
@@ -84,7 +84,7 @@ body[data-page="home"] .hero-title-wrap { animation: hero-title-float 5.4s ease-
   body[data-page="home"] .hero-title { font-size: clamp(4.2rem,18vw,6.8rem); }
   body[data-page="home"] .hero-lead { padding: 0; border: 0; }
   body[data-page="home"] .hero-bottom { padding-right: 0; }
-  body[data-page="home"] .section-pad { padding-block: 64px; }
+
 
 }
 

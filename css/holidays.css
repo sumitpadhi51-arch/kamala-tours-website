@@ -85,7 +85,7 @@ body[data-page="holidays"] .page-hero-content > .hz-search-hint { min-height: 1.
 /* =========================================
    05. SECTIONS
 ========================================= */
-.hz-section { padding-block: clamp(52px, 6vw, 88px); scroll-margin-top: var(--hz-bar-h); background: var(--paper); }
+.hz-section { padding-block: var(--section-y); scroll-margin-top: var(--hz-bar-h); background: var(--paper); }
 .hz-section--tint { background: var(--cream); }
 .hz-results { padding-top: 12px; }
 .hz-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 34px; }
@@ -331,7 +331,6 @@ html.hz-motion .hz-reveal.is-in { animation: hz-rise .7s cubic-bezier(.2, .7, .2
 }
 
 @media (max-width: 760px) {
-  .hz-wrap { width: calc(100% - 40px); }
   .hz-row { margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
   .hz-head { display: block; margin-bottom: 24px; }
   .hz-lede { margin-top: 12px; }
@@ -358,7 +357,7 @@ html.hz-motion .hz-reveal.is-in { animation: hz-rise .7s cubic-bezier(.2, .7, .2
   .hz-filter, .hz-places-row { flex-direction: column; align-items: flex-start; gap: 4px; }
   .hz-filter .hz-chips, .hz-places-row .hz-chips { width: 100%; }
   .hz-filter-label { flex: 0 0 auto; padding-top: 6px; }
-  .hz-section { padding-block: 44px; }
+
   .hz-options, .hz-steps { grid-template-columns: 1fr; }
   .hz-options li { padding: 22px 20px; }
   .hz-corp-actions .button { flex: 1 1 100%; }
@@ -390,9 +389,9 @@ html.hz-motion .hz-reveal.is-in { animation: hz-rise .7s cubic-bezier(.2, .7, .2
    The closing banner and the filter row follow the same spacing and side edges as the sections between them.
 ========================================= */
 body[data-page="holidays"] .hz-tools { padding-top: clamp(28px, 3vw, 44px); }
-body[data-page="holidays"] .closing-cta { padding-block: clamp(44px, 6vw, 86.4px); }
+body[data-page="holidays"] .closing-cta { padding-block: var(--section-y); }
 @media (max-width: 760px) {
-  body[data-page="holidays"] .closing-cta > .container { width: calc(100% - 40px); }
+
 }
 
 /* =========================================
@@ -400,7 +399,7 @@ body[data-page="holidays"] .closing-cta { padding-block: clamp(44px, 6vw, 86.4px
    --hz-pad: top and bottom of a section. --hz-gap: between blocks inside it. Change them here only.
    Odisha and Domestic add --hz-art at the bottom for the waves and mountains.
 ========================================= */
-body[data-page="holidays"] { --hz-pad: clamp(52px, 6vw, 88px); --hz-gap: 34px; --hz-art: 32px; }
+body[data-page="holidays"] { --hz-pad: var(--section-y); --hz-gap: 34px; --hz-art: 32px; }
 body[data-page="holidays"] main .hz-section { padding-block: var(--hz-pad); }
 body[data-page="holidays"] main #odisha { padding-top: var(--hz-pad); }
 body[data-page="holidays"] main :is(#odisha, #domestic) { padding-bottom: calc(var(--hz-pad) + var(--hz-art)); }
@@ -412,7 +411,7 @@ body[data-page="holidays"] main #eco-tiles { margin-bottom: 0; }
 /* The card row keeps room for its shadows without adding to the section's bottom space. */
 body[data-page="holidays"] main #honeymoon-row { margin-bottom: -28px; }
 @media (max-width: 650px) {
-  body[data-page="holidays"] { --hz-pad: 48px; --hz-gap: 24px; --hz-art: 28px; }
+  body[data-page="holidays"] { --hz-gap: 24px; --hz-art: 28px; }
 }
 /* Every intro paragraph starts on the same line down the page, however short it is. */
 @media (min-width: 768px) {
