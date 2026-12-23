@@ -19,9 +19,9 @@
   // =========================================
   const START = { name: "Bhubaneswar", lat: 20.25, lon: 85.82 };
   const FILM = {
-    kashmir: { to: { name: "Srinagar", lat: 33.99, lon: 74.77 }, photo: "https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=1900&q=80" },
-    dubai: { to: { name: "Dubai", lat: 25.25, lon: 55.36 }, photo: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1900&q=80" },
-    singapore: { to: { name: "Singapore", lat: 1.36, lon: 103.99 }, photo: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1900&q=80" }
+    kashmir: { to: { name: "Srinagar", lat: 33.99, lon: 74.77 }, photo: "assets/images/stock/1598091383021-15ddea10925d-1900.jpg" },
+    dubai: { to: { name: "Dubai", lat: 25.25, lon: 55.36 }, photo: "assets/images/stock/1512453979798-5ea266f8880c-1900.jpg" },
+    singapore: { to: { name: "Singapore", lat: 1.36, lon: 103.99 }, photo: "assets/images/stock/1525625293386-3f8f99389edd-1900.jpg" }
   };
   const KEYS = Object.keys(FILM);
   const LAND_URL = "assets/data/world-land.json";

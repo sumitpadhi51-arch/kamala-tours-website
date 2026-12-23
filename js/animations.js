@@ -1,4 +1,4 @@
-// animations.js: back-to-top button, scroll reveals, header hide/show and photo parallax.
+// animations.js: back-to-top button, scroll reveals, header hide/show, photo parallax and the logo loading screen.
 // Used by all pages.
 
 (() => {
@@ -293,4 +293,15 @@
     if (officeList.children.length) addPhones();
     else new MutationObserver((records, observer) => { if (officeList.children.length) { observer.disconnect(); addPhones(); } }).observe(officeList, { childList: true });
   }
+})();
+
+// Logo loading screen: ends it when the page has loaded (never before 0.7s, so the logo can be seen) and remembers it for this visit.
+// The CSS ends it by itself after 1.2s, so a slow page or a failed script never leaves it on screen.
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains("has-loader")) return;
+  try { sessionStorage.setItem("kte-loaded", "1"); } catch (error) { /* private mode: it just shows again */ }
+  const finish = () => window.setTimeout(() => root.classList.add("loader-done"), Math.max(0, 700 - performance.now()));
+  if (document.readyState === "complete") finish();
+  else window.addEventListener("load", finish, { once: true });
 })();

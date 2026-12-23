@@ -3,14 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Logo loading screen: shown on the first page of a visit only (css/chrome.css block 07, js/animations.js) -->
+  <script>try{if(!sessionStorage.getItem("kte-loaded")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("has-loader")}catch(e){}</script>
   <meta name="theme-color" content="#102050">
   <title>Holidays &amp; Tours | Kamala Tours And Event</title>
   <meta name="description" content="Browse Odisha, domestic and international tours, honeymoon and corporate trips, and Eco Retreat stays from Kamala Tours And Event.">
   <meta property="og:title" content="Holidays & Tours | Kamala Tours And Event">
   <meta property="og:description" content="Find a destination for your next journey, from Odisha to farther away.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.kamalatoursandevents.in/holidays.html">
+  <meta property="og:image" content="https://www.kamalatoursandevents.in/assets/images/stock/1530789253388-582c481c54b0-2000.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.kamalatoursandevents.in/holidays.html">
   <link rel="icon" type="image/png" href="assets/logo/company-logo.png">
-  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Kaushan+Script&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
@@ -58,7 +63,7 @@
         <div class="nav-dropdown" data-dropdown>
           <a href="services.html" class="nav-dropdown-link" data-nav="services">Services</a>
           <button type="button" class="dropdown-toggle" aria-controls="services-menu" aria-expanded="false" aria-label="Show services menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button>
-          <div class="dropdown-menu" id="services-menu"><a href="services.html">All Services</a><a href="services.html#service-flight-booking">Flight Booking</a><a href="services.html#service-cruise-booking">Cruise Booking</a><a href="services.html#service-hotel-booking">Hotel Booking</a><a href="services.html#service-train-booking">Train Booking</a><a href="services.html#service-passport-assistance">Passport Assistance</a><a href="services.html#service-visa-assistance">Visa Assistance</a></div>
+          <div class="dropdown-menu" id="services-menu"><a href="services.html#service-flight-booking">Flight Booking</a><a href="services.html#service-cruise-booking">Cruise Booking</a><a href="services.html#service-hotel-booking">Hotel Booking</a><a href="services.html#service-train-booking">Train Booking</a><a href="services.html#service-passport-assistance">Passport Assistance</a><a href="services.html#service-visa-assistance">Visa Assistance</a></div>
         </div>
         <a href="testimonials.html" data-nav="testimonials">Testimonials</a>
         <a href="contact.html" data-nav="contact">Contact</a>
@@ -83,20 +88,12 @@
     <section class="page-hero page-hero-holidays hz-hero"><div class="container page-hero-content hz-hero-grid">
       <div class="hz-hero-copy">
         <h1>Choose a place.<br><em>We'll start there.</em></h1>
-        <p class="hz-hero-lead">From Odisha's temples and coast to the Himalayas and beyond India. Search a place, or pick a direction.</p>
-        <form class="hz-search" id="hz-search-form" role="search" autocomplete="off">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></svg>
-          <label class="sr-only" for="hz-search">Search a place or trip</label>
-          <input id="hz-search" type="search" name="q" placeholder="Try Puri or Kashmir" enterkeyhint="search" spellcheck="false">
-          <button class="button button-accent" type="submit">Search</button>
-        </form>
-        <p class="hz-search-hint" id="hz-search-hint"></p>
-        <div class="hz-popular" role="group" aria-label="Popular searches"><span>Popular</span><button type="button" data-popular="Puri">Puri</button><button type="button" data-popular="Koraput">Koraput</button><button type="button" data-popular="Kashmir">Kashmir</button><button type="button" data-popular="Kerala">Kerala</button><button type="button" data-popular="Singapore">Singapore</button></div>
+        <p class="hz-hero-lead">From Odisha's temples and coast to the Himalayas and beyond India. Pick a direction.</p>
       </div>
       <div class="hz-panels">
         <a class="hz-panel" href="#odisha"><img src="assets/images/places/konark.jpg" alt="" width="960" height="687" fetchpriority="high"><span class="hz-panel-text"><strong>Odisha</strong><span><span data-count="odisha">13</span> trips</span></span></a>
-        <a class="hz-panel" href="#domestic"><img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&amp;fit=crop&amp;w=700&amp;h=1000&amp;q=80" alt="" width="700" height="1000"><span class="hz-panel-text"><strong>Across India</strong><span><span data-count="domestic">15</span> trips</span></span></a>
-        <a class="hz-panel" href="#international"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=700&amp;h=1000&amp;q=80" alt="" width="700" height="1000"><span class="hz-panel-text"><strong>Abroad</strong><span><span data-count="international">13</span> trips</span></span></a>
+        <a class="hz-panel" href="#domestic"><img src="assets/images/stock/1598091383021-15ddea10925d-700x1000.jpg" alt="" width="700" height="1000"><span class="hz-panel-text"><strong>Across India</strong><span><span data-count="domestic">15</span> trips</span></span></a>
+        <a class="hz-panel" href="#international"><img src="assets/images/stock/1537996194471-e657df975ab4-700x1000.jpg" alt="" width="700" height="1000"><span class="hz-panel-text"><strong>Abroad</strong><span><span data-count="international">13</span> trips</span></span></a>
       </div>
       <div class="hf-stage" id="hf-stage">
         <div class="hf-board" aria-hidden="true"></div>
@@ -110,7 +107,7 @@
                   <p class="hf-route"><span>Bhubaneswar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg><span data-hf="to">Srinagar</span></p>
                 </div>
               </div>
-              <div class="hf-photo"><img data-hf="photo" src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" width="900" height="600"></div>
+              <div class="hf-photo"><img data-hf="photo" src="assets/images/stock/1598091383021-15ddea10925d-900.jpg" alt="" width="900" height="600"></div>
               <dl class="hf-meta">
                 <div><dt>Duration</dt><dd data-hf="duration">4N / 5D</dd></div>
                 <div><dt>Stops</dt><dd data-hf="stops">3 stops</dd></div>
@@ -127,9 +124,9 @@
         <dialog class="hf-film hf-inline" id="hf-film" aria-labelledby="hf-film-title"></dialog>
         <div class="hf-controls">
           <div class="hf-pills" role="group" aria-label="Choose a trip to preview">
-            <button class="hf-pill" type="button" data-hf-trip="kashmir" aria-pressed="true"><img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="" width="28" height="28">Kashmir</button>
-            <button class="hf-pill" type="button" data-hf-trip="dubai" aria-pressed="false"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="" width="28" height="28">Dubai</button>
-            <button class="hf-pill" type="button" data-hf-trip="singapore" aria-pressed="false"><img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="" width="28" height="28">Singapore</button>
+            <button class="hf-pill" type="button" data-hf-trip="kashmir" aria-pressed="true"><img src="assets/images/stock/1598091383021-15ddea10925d-120.jpg" alt="" width="28" height="28">Kashmir</button>
+            <button class="hf-pill" type="button" data-hf-trip="dubai" aria-pressed="false"><img src="assets/images/stock/1512453979798-5ea266f8880c-120.jpg" alt="" width="28" height="28">Dubai</button>
+            <button class="hf-pill" type="button" data-hf-trip="singapore" aria-pressed="false"><img src="assets/images/stock/1525625293386-3f8f99389edd-120.jpg" alt="" width="28" height="28">Singapore</button>
           </div>
           <p class="sr-only" id="hf-live" aria-live="polite"></p>
         </div>

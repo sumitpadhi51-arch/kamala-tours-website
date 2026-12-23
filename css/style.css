@@ -127,7 +127,7 @@ h1 em, h2 em { color: var(--blue); font-family: var(--font-serif); font-style: i
 .hero { position: relative; isolation: isolate; display: flex; min-height: 100svh; flex-direction: column; overflow: hidden; padding-top: 132px; color: white; background: #0b2238; }
 .hero-backdrop-stack { position: absolute; z-index: 0; inset: 0; overflow: hidden; background: #0d2740; }
 .hero-backdrop-layer { position: absolute; inset: -1.6%; background-repeat: no-repeat; background-position: center 52%; background-size: cover; opacity: 0; transform: scale(1.1); transition: opacity 1.25s ease, transform 9s cubic-bezier(.2, .6, .25, 1); will-change: opacity, transform; }
-.hero-backdrop-layer:first-child { background-image: url("https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=1900&q=84"); }
+.hero-backdrop-layer:first-child { background-image: url("../assets/images/stock/1598091383021-15ddea10925d-1900.jpg"); }
 .hero-backdrop-layer.is-visible { opacity: 1; transform: scale(1.02); }
 .hero-backdrop-layer::after { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3, 14, 26, .64) 0%, rgba(3, 14, 26, .34) 14%, rgba(3, 14, 26, .08) 30%, transparent 48%, rgba(3, 14, 26, .26) 70%, rgba(3, 14, 26, .82) 100%), linear-gradient(90deg, rgba(3, 14, 26, .54) 0%, rgba(3, 14, 26, .19) 38%, transparent 64%), radial-gradient(ellipse at 68% 40%, rgba(126, 206, 238, .1), transparent 56%); content: ""; }
 
@@ -278,10 +278,10 @@ h1 em, h2 em { color: var(--blue); font-family: var(--font-serif); font-style: i
    11. INNER PAGE BANNERS
 ========================================= */
 .page-hero { position: relative; display: flex; min-height: min(620px, 72svh); align-items: end; overflow: hidden; color: white; background-color: var(--navy-deep); background-position: center; background-size: cover; }
-.page-hero-holidays { background-image: url("https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=2000&q=85"); }
-.page-hero-services { background-image: url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=85"); }
-.page-hero-testimonials { background-image: url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=85"); }
-.page-hero-contact { background-image: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85"); }
+.page-hero-holidays { background-image: url("../assets/images/stock/1530789253388-582c481c54b0-2000.jpg"); }
+.page-hero-services { background-image: url("../assets/images/stock/1436491865332-7a61a109cc05-2000.jpg"); }
+.page-hero-testimonials { background-image: url("../assets/images/stock/1500534623283-312aade485b7-2000.jpg"); }
+.page-hero-contact { background-image: url("../assets/images/stock/1507525428034-b723cf961d3e-2000.jpg"); }
 .page-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 20, 36, .9) 0%, rgba(6, 20, 36, .58) 60%, rgba(6, 20, 36, .18) 100%), linear-gradient(0deg, rgba(6, 20, 36, .82) 0%, rgba(6, 20, 36, .12) 60%, rgba(6, 20, 36, .3) 100%); }
 .page-hero-content { position: relative; z-index: 1; padding-block: calc(var(--header-h) + 24px) 42px; }
 .page-hero .eyebrow { color: #9bd8ff; }
@@ -321,7 +321,7 @@ h1 em, h2 em { color: var(--blue); font-family: var(--font-serif); font-style: i
    14. SERVICES PAGE BLOCKS
 ========================================= */
 .services-editorial { min-height: 520px; grid-template-columns: .95fr 1.05fr; color: var(--ink); background: var(--cream); }
-.services-editorial-image { min-height: 480px; background-image: url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85"); background-position: center calc(50% + var(--parallax-y, 0px)); background-size: cover; }
+.services-editorial-image { min-height: 480px; background-image: url("../assets/images/stock/1436491865332-7a61a109cc05-1400.jpg"); background-position: center calc(50% + var(--parallax-y, 0px)); background-size: cover; }
 .services-editorial-copy { align-self: center; max-width: 590px; padding: 64px clamp(40px, 7vw, 110px); }
 .services-editorial-copy > p:not(.eyebrow) { color: var(--muted); }
 .services-editorial-copy .button { margin-top: 10px; }

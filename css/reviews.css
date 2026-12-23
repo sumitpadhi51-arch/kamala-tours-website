@@ -169,9 +169,6 @@ html.home-motion body[data-page="home"] .why-value:not(.is-active) p{ color: #58
    Padding and height only: the text stays the same size.
 ========================================= */
 @media (max-width: 760px) {
-  body[data-page="home"] .footer-column{ gap: 0; }
-  body[data-page="home"] .footer-column a{ display: flex; align-items: center; min-height: 44px; }
-  body[data-page="home"] .footer-column.footer-contact p{ padding-block: 6px; }
   body[data-page="home"] .text-link{ display: inline-flex; align-items: center; min-height: 44px; }
   body[data-page="home"] .primary-navigation .nav-social a{ width: 44px; height: 44px; }
 }
