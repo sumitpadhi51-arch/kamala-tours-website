@@ -3,14 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Logo loading screen: shown on the first page of a visit only (css/chrome.css block 07, js/animations.js) -->
+  <script>try{if(!sessionStorage.getItem("kte-loaded")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("has-loader")}catch(e){}</script>
   <meta name="theme-color" content="#102050">
   <title>Travel Services | Kamala Tours And Event</title>
   <meta name="description" content="Flight, train, hotel and cruise booking, plus passport and visa assistance from Kamala Tours And Event.">
   <meta property="og:title" content="Travel Services | Kamala Tours And Event">
   <meta property="og:description" content="Flight, train, hotel and cruise booking, plus passport and visa assistance.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.kamalatoursandevents.in/services.html">
+  <meta property="og:image" content="https://www.kamalatoursandevents.in/assets/images/stock/1436491865332-7a61a109cc05-2000.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.kamalatoursandevents.in/services.html">
   <link rel="icon" type="image/png" href="assets/logo/company-logo.png">
-  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Kaushan+Script&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
@@ -50,7 +55,7 @@
         <div class="nav-dropdown" data-dropdown>
           <a href="services.html" class="nav-dropdown-link" data-nav="services">Services</a>
           <button type="button" class="dropdown-toggle" aria-controls="services-menu" aria-expanded="false" aria-label="Show services menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button>
-          <div class="dropdown-menu" id="services-menu"><a href="services.html">All Services</a><a href="services.html#service-flight-booking">Flight Booking</a><a href="services.html#service-cruise-booking">Cruise Booking</a><a href="services.html#service-hotel-booking">Hotel Booking</a><a href="services.html#service-train-booking">Train Booking</a><a href="services.html#service-passport-assistance">Passport Assistance</a><a href="services.html#service-visa-assistance">Visa Assistance</a></div>
+          <div class="dropdown-menu" id="services-menu"><a href="services.html#service-flight-booking">Flight Booking</a><a href="services.html#service-cruise-booking">Cruise Booking</a><a href="services.html#service-hotel-booking">Hotel Booking</a><a href="services.html#service-train-booking">Train Booking</a><a href="services.html#service-passport-assistance">Passport Assistance</a><a href="services.html#service-visa-assistance">Visa Assistance</a></div>
         </div>
         <a href="testimonials.html" data-nav="testimonials">Testimonials</a>
         <a href="contact.html" data-nav="contact">Contact</a>
@@ -95,7 +100,7 @@
         <div class="section-heading reveal"><div><p class="eyebrow">Bookings</p><h2>Plan the <em>journey</em></h2></div><p class="section-lede">Choose a service and tell us the basics. We will reply with the details you need.</p></div>
         <div class="svc-grid">
         <article class="svc-card reveal" id="service-flight-booking" style="--reveal-delay:0ms">
-          <div class="svc-media"><img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=900&q=84" alt="Airplane wing above the clouds at sunset" loading="lazy" decoding="async" width="900" height="560"><span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7 18-3-8-8-3 18-7ZM11 13l5-5"></path></svg></span></div>
+          <div class="svc-media"><img src="assets/images/stock/1488085061387-422e29b40080-900.jpg" alt="Airplane wing above the clouds at sunset" loading="lazy" decoding="async" width="900" height="560"><span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7 18-3-8-8-3 18-7ZM11 13l5-5"></path></svg></span></div>
           <div class="svc-body">
             <h3>Flight Booking</h3>
             <p class="svc-lede">Tell us where you want to fly and when, and we'll help you with the options.</p>
@@ -117,7 +122,7 @@
           </div>
         </article>
         <article class="svc-card reveal" id="service-hotel-booking" style="--reveal-delay:0ms">
-          <div class="svc-media"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=84" alt="Resort hotel pool with sun loungers" loading="lazy" decoding="async" width="900" height="560"><span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h16v15M4 14h16M8 9h2m4 0h2M8 12h2m4 0h2M2 20h20"></path></svg></span></div>
+          <div class="svc-media"><img src="assets/images/stock/1566073771259-6a8506099945-900.jpg" alt="Resort hotel pool with sun loungers" loading="lazy" decoding="async" width="900" height="560"><span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h16v15M4 14h16M8 9h2m4 0h2M8 12h2m4 0h2M2 20h20"></path></svg></span></div>
           <div class="svc-body">
             <h3>Hotel Booking</h3>
             <p class="svc-lede">Tell us where you want to stay and for how long.</p>
@@ -128,7 +133,7 @@
           </div>
         </article>
         <article class="svc-card reveal" id="service-cruise-booking" style="--reveal-delay:90ms">
-          <div class="svc-media"><img src="https://images.unsplash.com/photo-1599640842225-85d111c60e6b?auto=format&fit=crop&w=900&q=84" alt="A cruise ship sailing past a tropical coast" loading="lazy" decoding="async" width="900" height="560"><span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18l-2 5H5l-2-5Zm4 0V5h10v9M7 8h10M12 5V2"></path><path d="M3 21c2 1 3 1 5 0s3-1 5 0 3 1 5 0 2-1 3-1"></path></svg></span></div>
+          <div class="svc-media"><img src="assets/images/stock/1599640842225-85d111c60e6b-900.jpg" alt="A cruise ship sailing past a tropical coast" loading="lazy" decoding="async" width="900" height="560"><span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18l-2 5H5l-2-5Zm4 0V5h10v9M7 8h10M12 5V2"></path><path d="M3 21c2 1 3 1 5 0s3-1 5 0 3 1 5 0 2-1 3-1"></path></svg></span></div>
           <div class="svc-body">
             <h3>Cruise Booking</h3>
             <p class="svc-lede">Share where you'd like to sail and when.</p>
@@ -164,7 +169,7 @@
           </div>
         </article>
         <article class="doc-panel reveal" id="service-visa-assistance" style="--reveal-delay:90ms">
-          <div class="doc-media"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=84" alt="Travel documents and a map laid out for trip planning" loading="lazy" decoding="async" width="900" height="560"></div>
+          <div class="doc-media"><img src="assets/images/stock/1450101499163-c8848c66ca85-900.jpg" alt="Travel documents and a map laid out for trip planning" loading="lazy" decoding="async" width="900" height="560"></div>
           <div class="doc-body">
             <span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h7"></path></svg></span>
             <h3>Visa Assistance</h3>

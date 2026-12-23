@@ -1,7 +1,7 @@
 // destinations.js: the content lists (places, packages, services and photos).
 // Used by every page that builds cards: index, about, holidays and services.
 
-const imageUrl = (photoId, width = 900) => `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=84`;
+const imageUrl = (photoId, width = 900) => `assets/images/stock/${photoId.replace("photo-", "")}-${width}.jpg`;
 
 // Place-accurate photos from Wikimedia Commons, stored locally. Credits: photo-credits.html
 const PHOTOS = {
@@ -10,7 +10,6 @@ const PHOTOS = {
   bhubaneswar: "assets/images/places/bhubaneswar.jpg",
   puri: "assets/images/places/puri-temple.jpg",
   chilika: "assets/images/places/chilika.jpg",
-  koraput: "assets/images/places/koraput-temple.jpg",
   koraput2: "assets/images/places/koraput-2.jpg",
   sunabeda: "assets/images/places/sunabeda.jpg",
   satkosia: "assets/images/places/satkosia.jpg",

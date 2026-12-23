@@ -10,7 +10,7 @@
 
 (() => {
   const P = "assets/images/places/";
-  const U = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
+  const U = (id) => `assets/images/stock/${id.replace("photo-", "")}-900.jpg`;
   const day = (title, text, stay = "") => ({ title, text, stay });
   const demo = (price, unit = "per person") => ({ price, unit, priceType: "demo" });
 

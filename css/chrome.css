@@ -65,17 +65,17 @@ body[data-header="solid"] main { padding-top: var(--header-h); }
    03. FOOTER
 ========================================= */
 .site-footer { color: #e5edf4; background: radial-gradient(ellipse at 12% 0%, rgba(36, 93, 136, .34), transparent 45%), #071728; }
-.footer-main { display: grid; grid-template-columns: 1.35fr .7fr .9fr 1.3fr; gap: clamp(28px, 5vw, 70px); padding-block: 72px 54px; }
-.footer-logo { display: block; width: 158px; margin-bottom: 18px; }
-.footer-logo img { width: 100%; height: 100px; object-fit: contain; filter: drop-shadow(0 0 1px rgba(255, 255, 255, .85)) drop-shadow(0 0 2px rgba(255, 255, 255, .32)) drop-shadow(0 6px 16px rgba(0, 0, 0, .35)); }
+.footer-main { display: grid; grid-template-columns: 1.35fr .7fr .9fr 1.3fr; gap: clamp(24px, 4vw, 56px); padding-block: 44px 30px; }
+.footer-logo { display: block; width: 124px; margin-bottom: 12px; }
+.footer-logo img { width: 100%; height: 78px; object-fit: contain; filter: drop-shadow(0 0 1px rgba(255, 255, 255, .85)) drop-shadow(0 0 2px rgba(255, 255, 255, .32)) drop-shadow(0 6px 16px rgba(0, 0, 0, .35)); }
 .footer-brand > p { max-width: 270px; color: #aebbc9; font-size: .82rem; }
-.footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
-.footer-column h2 { margin: 0 0 10px; color: #fff; font: 700 .73rem var(--font-body); letter-spacing: .16em; text-transform: uppercase; }
+.footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.footer-column h2 { margin: 0 0 6px; color: #fff; font: 700 .73rem var(--font-body); letter-spacing: .16em; text-transform: uppercase; }
 .footer-column h2::after { display: block; width: 24px; height: 1px; margin-top: 9px; background: var(--brand-blue); content: ""; }
 .footer-column a, .footer-column p { margin: 0; color: #b7c3cf; font-size: .78rem; overflow-wrap: anywhere; transition: color .2s ease, transform .2s ease; }
 .footer-column a:hover { color: #fff; transform: translateX(3px); }
 .footer-contact { gap: 8px; }
-.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 18px 24px; border-top: 1px solid #ffffff1f; color: #96a6b6; font-size: .71rem; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 14px 18px; border-top: 1px solid #ffffff1f; color: #96a6b6; font-size: .71rem; }
 .footer-credit { color: #b7c3cf; }
 .footer-credit a { color: #7fd0ff; text-decoration: underline; text-decoration-color: #ffffff30; text-underline-offset: 3px; }
 .footer-credit a:hover { color: #fff; }
@@ -126,14 +126,14 @@ body[data-header="solid"] main { padding-top: var(--header-h); }
   .primary-navigation .nav-social a { width: 40px; height: 40px; border-color: rgba(16, 32, 80, .3); color: var(--brand-navy); }
   .primary-navigation :focus-visible { outline-color: var(--brand-blue); }
 
-  .footer-main { grid-template-columns: 1fr 1fr; gap: 42px 35px; }
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 28px 30px; }
 }
 
 @media (max-width: 650px) {
   :root { --header-h: 86px; }
   .brand { flex-basis: 128px; width: 128px; }
   .brand img, .is-solid .brand img, body[data-header="solid"] .brand img { height: 76px; }
-  .footer-main { gap: 34px 20px; padding-block: 56px 38px; }
+  .footer-main { gap: 22px 20px; padding-block: 34px 22px; }
   .footer-brand, .footer-contact { grid-column: 1 / -1; }
   .footer-bottom { flex-direction: column; gap: 8px; }
   .floating-whatsapp { right: 14px; bottom: 14px; width: 54px; height: 54px; }
@@ -193,8 +193,26 @@ body[data-header="solid"] main { padding-top: var(--header-h); }
 .closing-cta { --cta-photo: url("../assets/images/places/switzerland.jpg"); display: grid; align-items: center; min-height: clamp(420px, 68vh, 640px); clip-path: inset(0); isolation: isolate; background: #0b1636; }
 .closing-cta::before { position: fixed; z-index: -1; inset: 0; height: 100lvh; content: ""; background: linear-gradient(90deg, rgba(5, 19, 31, .8), rgba(5, 19, 31, .42)), var(--cta-photo) center / cover no-repeat; }
 .closing-cta::after { display: none; }
-body[data-page="home"] .closing-cta { --cta-photo: url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2100&q=85"); }
+body[data-page="home"] .closing-cta { --cta-photo: url("../assets/images/stock/1476514525535-07fb3b4ae5f1-2100.jpg"); }
 body[data-page="about"] .closing-cta { --cta-photo: url("../assets/images/places/kullu-manali.jpg"); }
 body[data-page="services"] .closing-cta { --cta-photo: url("../assets/images/places/mauritius.jpg"); }
 body[data-page="holidays"] .closing-cta { --cta-photo: url("../assets/images/places/honeymoon.jpg"); }
 @media (prefers-reduced-motion: reduce) { .closing-cta::before { position: absolute; height: auto; } }
+
+/* 07. LOGO LOADING SCREEN
+   Only on the first page of a visit (the head script of each page adds .has-loader; js/animations.js adds .loader-done).
+   ::before is the light cover, ::after is the logo. Both leave by themselves after 1.2s, so the page is never held back. */
+.has-loader::before, .has-loader::after { content: ""; position: fixed; inset: 0; animation: loader-out .4s ease 1.2s forwards; }
+.has-loader::before { z-index: 9998; background: #f6f9ff; }
+.has-loader::after { z-index: 9999; background: url("../assets/logo/company-logo.png") center / min(52vw, 260px) auto no-repeat; animation: loader-logo .7s ease both, loader-out .4s ease 1.2s forwards; }
+.loader-done::before, .loader-done::after { animation: loader-out .4s ease forwards; }
+@keyframes loader-logo { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+
+/* 08. PHONE TAP TARGETS IN THE FOOTER (every page)
+   Height only (36px): the text stays the same size. */
+@media (max-width: 760px) {
+  .footer-column { gap: 0; }
+  .footer-column a { display: flex; align-items: center; min-height: 36px; }
+  .footer-column.footer-contact p { padding-block: 4px; }
+}

@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Logo loading screen: shown on the first page of a visit only (css/chrome.css block 07, js/animations.js) -->
+  <script>try{if(!sessionStorage.getItem("kte-loaded")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("has-loader")}catch(e){}</script>
   <meta name="theme-color" content="#102050">
   <title>Kamala Tours And Event | Thoughtful Journeys, Near and Far</title>
   <meta name="description" content="Explore domestic, international and Odisha journeys with Kamala Tours And Event. Share your plans and request a tailored travel enquiry.">
@@ -46,10 +48,9 @@
 }
   </script>
   <link rel="icon" type="image/png" href="assets/logo/company-logo.png">
-  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=1900&q=84">
+  <link rel="preload" as="image" href="assets/images/stock/1598091383021-15ddea10925d-1900.jpg">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Kaushan+Script&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -94,7 +95,7 @@
         <div class="nav-dropdown" data-dropdown>
           <a href="services.html" class="nav-dropdown-link" data-nav="services">Services</a>
           <button type="button" class="dropdown-toggle" aria-controls="services-menu" aria-expanded="false" aria-label="Show services menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button>
-          <div class="dropdown-menu" id="services-menu"><a href="services.html">All Services</a><a href="services.html#service-flight-booking">Flight Booking</a><a href="services.html#service-cruise-booking">Cruise Booking</a><a href="services.html#service-hotel-booking">Hotel Booking</a><a href="services.html#service-train-booking">Train Booking</a><a href="services.html#service-passport-assistance">Passport Assistance</a><a href="services.html#service-visa-assistance">Visa Assistance</a></div>
+          <div class="dropdown-menu" id="services-menu"><a href="services.html#service-flight-booking">Flight Booking</a><a href="services.html#service-cruise-booking">Cruise Booking</a><a href="services.html#service-hotel-booking">Hotel Booking</a><a href="services.html#service-train-booking">Train Booking</a><a href="services.html#service-passport-assistance">Passport Assistance</a><a href="services.html#service-visa-assistance">Visa Assistance</a></div>
         </div>
         <a href="testimonials.html" data-nav="testimonials">Testimonials</a>
         <a href="contact.html" data-nav="contact">Contact</a>
@@ -187,7 +188,7 @@
             <span class="d-label">Konark</span>
           </a>
           <a class="d-tile d-kashmir reveal" href="holidays.html#domestic" aria-label="Kashmir: see domestic holidays" style="--reveal-delay:80ms">
-            <img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=900&q=80" alt="A horse grazing in a green Kashmir meadow below snow-covered mountains" width="900" height="600" loading="lazy" decoding="async">
+            <img src="assets/images/stock/1598091383021-15ddea10925d-900.jpg" alt="A horse grazing in a green Kashmir meadow below snow-covered mountains" width="900" height="600" loading="lazy" decoding="async">
             <span class="d-label">Kashmir</span>
           </a>
           <div class="d-tile d-since reveal" style="--reveal-delay:160ms">
@@ -196,11 +197,11 @@
             <span class="d-since-line">Planning journeys from Odisha</span>
           </div>
           <a class="d-tile d-kerala reveal" href="holidays.html#domestic" aria-label="Kerala: see domestic holidays" style="--reveal-delay:240ms">
-            <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=80" alt="A thatched houseboat on a calm Kerala backwater lined with coconut palms" width="900" height="600" loading="lazy" decoding="async">
+            <img src="assets/images/stock/1602216056096-3b40cc0c9944-900.jpg" alt="A thatched houseboat on a calm Kerala backwater lined with coconut palms" width="900" height="600" loading="lazy" decoding="async">
             <span class="d-label">Kerala</span>
           </a>
           <a class="d-tile d-dubai reveal" href="holidays.html#international" aria-label="Dubai: see international holidays" style="--reveal-delay:320ms">
-            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" alt="A tall tower rising above the Dubai skyline and its highways in warm evening light" width="900" height="600" loading="lazy" decoding="async">
+            <img src="assets/images/stock/1512453979798-5ea266f8880c-900.jpg" alt="A tall tower rising above the Dubai skyline and its highways in warm evening light" width="900" height="600" loading="lazy" decoding="async">
             <span class="d-label">Dubai</span>
           </a>
         </div>

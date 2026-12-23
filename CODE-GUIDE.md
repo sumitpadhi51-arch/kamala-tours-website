@@ -12,6 +12,7 @@ This website is plain HTML, CSS and JavaScript. There is nothing to build or ins
 |---|---|---|---|---|
 | Header | Logo, menu, dropdowns, "Plan a trip" button, social icons | `.site-header` | `chrome.css` | `navigation.js`, `animations.js` |
 | Footer | Logo, page links, services, contact details, credits | `.site-footer` | `chrome.css` | `navigation.js` (year) |
+| Logo loading screen | The logo on a light cover, on the first page of a visit only. It leaves when the page has loaded (and always by 1.2s). Not shown on later pages, with reduced motion, or without JavaScript | `html.has-loader` | `chrome.css` block 07 | the one-line script in every page head, `animations.js` (end of file) |
 | Floating buttons | Back to top, WhatsApp, status message | `.back-to-top`, `.floating-whatsapp`, `#inquiry-status` | `chrome.css`, `style.css` | `animations.js`, `inquiry.js` |
 
 The header and footer are copied into all 7 HTML files. **If you change one, change all 7.**
@@ -106,7 +107,7 @@ The page is plain HTML. Its styles are in `css/services.css` (every rule starts 
 
 - **WhatsApp messages and forms**: the `SERVICES` list at the top of `js/services-page.js` holds each service's questions. The "Ask about ..." button sends a message with blanks; "Use a form instead" opens a form with the same questions. Do not add passport or Aadhaar number fields.
 - **Menu and footer links** use the card ids (`#service-flight-booking`, `#service-train-booking`, `#service-hotel-booking`, `#service-cruise-booking`, `#service-passport-assistance`, `#service-visa-assistance`). Keep them unchanged.
-- **Photos**: Train, Passport and the planning note are local files in `assets/images/services/` (credits on `photo-credits.html`). Flight, Hotel, Cruise and Visa load from Unsplash.
+- **Photos**: Train, Passport and the planning note are local files in `assets/images/services/` (credits on `photo-credits.html`). Flight, Hotel, Cruise and Visa are local files in `assets/images/stock/`.
 
 ## Testimonials (`testimonials.html`)
 
@@ -146,7 +147,7 @@ The polish code has no files of its own. It sits at the end of the files below, 
 | Footer logo edge | Soft white edge on the footer logo (the header logo sits on the white bar and needs none) | CSS block 01 (both files) |
 | Footer | Facebook and Instagram icons (same links as the header, filled by `navigation.js`) | HTML footer, CSS block 02 |
 | Readable grey | Inactive "Why Travel With Us" steps and other light-grey text raised to at least 4.5:1 | CSS block 03 |
-| Phone tap targets | Footer links, text links and the developer credit are 44px tall on phones | CSS block 04 |
+| Phone tap targets | Text links and the developer credit are 44px tall on phones (footer links are 36px, set for every page in `chrome.css` block 08) | CSS block 04 |
 | Reveals | Start 15% of the screen early, run about 0.55s, show at once if already on screen; long delays capped at 240ms | script block 01, CSS block 05 |
 | Photos | Navy placeholder while loading, then a fade; the Discover photos load straight away | script block 02, CSS block 06 |
 | Parallax | At most 20px, desktop 1024px and wider, Discover photos (Home) and hero and "Who we are" photos (About). Uses `translate` and `scale`, not `transform` | script block 04, CSS block 08 |
@@ -170,6 +171,17 @@ Reviews sent with the form are stored in a free Upstash Redis database and shown
 - **Remove a review**: open the database in the Upstash console and delete it from the list `reviews:v1`.
 - **Reviews you add yourself** still go in `js/reviews-data.js` (`approved: true`).
 - The local preview (`python -m http.server`) has no api, so the form shows the WhatsApp fallback there.
+
+## Handover checklist
+
+- **Domain**: `www.kamalatoursandevents.in` must be attached to the Vercel project that deploys `main`. A check on 24 Dec 2026 found the domain still serving an older build than the `vercel.app` address. The addresses inside the pages (canonical links, share tags, `robots.txt`, `sitemap.xml`) already use `https://www.kamalatoursandevents.in`.
+- **Reviews database**: not connected yet. Steps are in "Visitor reviews" above. Until then the review form falls back to WhatsApp.
+- **Photos**: every photo is a local file. The Unsplash photos are in `assets/images/stock/` (named `<photo-id>-<width>.jpg`); `js/destinations.js` (`imageUrl`) and `js/holiday-trips.js` (`U`) build these names from the photo id. Credits stay on `photo-credits.html`.
+- **Logo**: `assets/logo/company-logo.png` is the 480px web copy (25 KB), also used as the tab icon and by the loading screen. The full-size original is in `kamala-photo-originals`.
+- **Koraput photo**: removed for low quality. `about.html` has an open circle (`.about-circle-empty`). To fill it, replace the `<span>` with `<img src="assets/images/places/<file>.jpg" alt="..." width="" height="" loading="lazy" decoding="async">` and delete the `about-circle-empty` class.
+- **Search files**: `robots.txt` and `sitemap.xml` are in the root. Add a line to `sitemap.xml` when a new page is added.
+- **Still outside the site**: Google Fonts, the About map (Leaflet from unpkg and OpenStreetMap tiles) and the Facebook link in `js/config.js` (still `facebook.com`; use the real page address).
+- **Preview**: `python -m http.server 8000` in this folder, then open `http://localhost:8000`. The reviews api does not exist there, so the review form shows its WhatsApp fallback.
 
 ## Where do I change...?
 

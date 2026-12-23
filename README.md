@@ -47,7 +47,7 @@ kamala-tours-website/
     └── icons/icons.svg
 ```
 
-The `assets/images/` subfolders are available for locally hosted images. The current editorial and destination photography uses remote Unsplash image URLs in `js/destinations.js` and CSS. Replace these with locally hosted, appropriately licensed images if you want the site to work without an internet connection.
+The `assets/images/` subfolders are available for locally hosted images. The Unsplash photography is stored locally in `assets/images/stock/`, named `<photo-id>-<width>.jpg`, and referenced from `js/destinations.js`, `js/holiday-trips.js`, `js/holiday-flight.js`, the HTML pages and CSS.
 
 The icon sprite in `assets/icons/icons.svg` is included as a reusable asset; the current page controls render their icons inline.
 
@@ -85,7 +85,7 @@ The form validates required fields in the browser and opens WhatsApp at the offi
 
 ## Images and external dependencies
 
-Destination photography currently comes from Unsplash's image CDN and the display font is loaded from Google Fonts. The site has no JavaScript library or backend dependency. For an offline or fully self-hosted deployment, download appropriately licensed image assets and fonts, store them under `assets/`, and update the relevant paths.
+All photography is stored in `assets/`. The display fonts are loaded from Google Fonts, and the About page map uses Leaflet and OpenStreetMap tiles. The only backend is the optional reviews function in `api/reviews.js` (see `CODE-GUIDE.md`).
 
 ## Deploy
 

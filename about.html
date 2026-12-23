@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Logo loading screen: shown on the first page of a visit only (css/chrome.css block 07, js/animations.js) -->
+  <script>try{if(!sessionStorage.getItem("kte-loaded")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("has-loader")}catch(e){}</script>
   <meta name="theme-color" content="#102050">
   <title>About Kamala Tours And Event | Plan Travel Around You</title>
   <meta name="description" content="Learn about Kamala Tours And Event and the travel services available for journeys across India and around the world.">
@@ -87,7 +89,7 @@
         <div class="nav-dropdown" data-dropdown>
           <a href="services.html" class="nav-dropdown-link" data-nav="services">Services</a>
           <button type="button" class="dropdown-toggle" aria-controls="services-menu" aria-expanded="false" aria-label="Show services menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button>
-          <div class="dropdown-menu" id="services-menu"><a href="services.html">All Services</a><a href="services.html#service-flight-booking">Flight Booking</a><a href="services.html#service-cruise-booking">Cruise Booking</a><a href="services.html#service-hotel-booking">Hotel Booking</a><a href="services.html#service-train-booking">Train Booking</a><a href="services.html#service-passport-assistance">Passport Assistance</a><a href="services.html#service-visa-assistance">Visa Assistance</a></div>
+          <div class="dropdown-menu" id="services-menu"><a href="services.html#service-flight-booking">Flight Booking</a><a href="services.html#service-cruise-booking">Cruise Booking</a><a href="services.html#service-hotel-booking">Hotel Booking</a><a href="services.html#service-train-booking">Train Booking</a><a href="services.html#service-passport-assistance">Passport Assistance</a><a href="services.html#service-visa-assistance">Visa Assistance</a></div>
         </div>
         <a href="testimonials.html" data-nav="testimonials">Testimonials</a>
         <a href="contact.html" data-nav="contact">Contact</a>
@@ -145,7 +147,7 @@
           <div class="about-circles reveal">
             <figure class="about-circle-large"><img src="assets/images/places/puri-temple.jpg" alt="The Jagannath Temple in Puri, Odisha, with its flag flying" width="736" height="1104" loading="lazy" decoding="async"></figure>
             <figure class="about-circle-top"><img src="assets/images/places/chilika.jpg" alt="A boat crossing Chilika Lake, Odisha" width="960" height="720" loading="lazy" decoding="async"></figure>
-            <figure class="about-circle-low"><img src="assets/images/places/koraput-temple.jpg" alt="The white Jagannath Temple in Koraput, Odisha" width="568" height="511" loading="lazy" decoding="async"></figure>
+            <figure class="about-circle-low about-circle-empty"><span>Koraput</span></figure>
           </div>
           <div class="about-who reveal">
             <p class="eyebrow">Kamala Tours And Event</p>
