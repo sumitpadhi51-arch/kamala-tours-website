@@ -50,7 +50,6 @@ body[data-page="home"] .service-card { border-color: rgba(255,255,255,.12); bord
 body[data-page="home"] .choose-section { background: #fff; }
 body[data-page="home"] .choose-section { background: linear-gradient(135deg,#edf3f9 0%,#fbfcfe 54%,#e6f4fc 100%); }
 
-body[data-page="home"] .closing-cta { background-image: linear-gradient(90deg,rgba(7,23,39,.72),rgba(7,23,39,.45)),url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=85"); background-position: center; background-size: cover; }
 
 /* =========================================
    03. HERO TITLE MOTION
@@ -110,3 +109,4 @@ body[data-page="home"] .hero-title-wrap { animation: hero-title-float 5.4s ease-
   body[data-page="home"] .hero-title-wrap { animation: none; will-change: auto; }
   body[data-page="home"] *, body[data-page="home"] *::before, body[data-page="home"] *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+body[data-page="home"] .hero-scroll { right: auto; left: 24px; }

@@ -398,6 +398,7 @@
 
   function updateBarActive() {
     if (!tripBar) return;
+    tripBar.classList.toggle("is-stuck", window.scrollY > 0 && tripBar.getBoundingClientRect().top <= 0);
     const line = tripBar.offsetHeight + 40;
     let current = "";
     barLinks.forEach((link) => {

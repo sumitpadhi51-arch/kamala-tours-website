@@ -201,13 +201,6 @@ body[data-page="home"] img.p-ready{ animation: p-photo-in .6s ease; }
 @keyframes p-photo-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* =========================================
-   07. SCROLL PROGRESS BAR
-   3px, above the header, never blocks a click.
-========================================= */
-body[data-page="home"] .p-progress{ position: fixed; z-index: 2000; inset: 0 0 auto; height: 3px; pointer-events: none; }
-body[data-page="home"] .p-progress span{ display: block; width: 100%; height: 100%; background: var(--brand-blue, #0068e0); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
-
-/* =========================================
    08. GENTLE PARALLAX (desktop; the polish script at the end of js/animations.js sets --p-par-y, at most 20px)
 ========================================= */
 @media (min-width: 1024px) {
@@ -229,7 +222,6 @@ body[data-page="home"] .about-ticker::after{ right: 0; background: linear-gradie
    The polish script already skips its motion for these visitors; this is the safety net.
 ========================================= */
 @media (prefers-reduced-motion: reduce) {
-  body[data-page="home"] .p-progress{ display: none; }
   body[data-page="home"] img.p-wait{ opacity: 1; }
   body[data-page="home"] img.p-ready{ animation: none; }
   body[data-page="home"] .p-par{ scale: none; translate: none; }
@@ -280,3 +272,20 @@ body[data-page="home"] .reviews-section::before { background-image: url("../asse
 @media (prefers-reduced-motion: reduce) {
   body[data-page="home"] .hero-destination.is-changing { animation: none; }
 }
+
+/* Trip moments (Testimonials): every photo is shown whole (nothing is cropped).
+   Each row is as wide as the page content, and each photo's width follows its shape (--r = width / height), so all photos in a row are the same height.
+   Phones: two even columns. The space between photos is --moments-gap everywhere. */
+body[data-page="testimonials"] .trip-moments { padding-block: clamp(56px, 6vw, 88px); }
+body[data-page="testimonials"] .moments-grid { --moments-gap: 14px; display: grid; gap: var(--moments-gap); margin: 0; }
+body[data-page="testimonials"] .moments-row { display: flex; gap: var(--moments-gap); }
+body[data-page="testimonials"] .moments-grid figure { flex: var(--r) 1 0; min-width: 0; margin: 0; overflow: hidden; border-radius: 18px; background: #e8eef5; box-shadow: 0 14px 32px rgba(16, 32, 80, .13); }
+body[data-page="testimonials"] .moments-grid img { display: block; width: 100%; height: auto; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) and (pointer: fine) { body[data-page="testimonials"] .moments-grid figure:hover img { transform: scale(1.05); } }
+@media (max-width: 800px) {
+  body[data-page="testimonials"] .moments-grid { --moments-gap: 10px; display: block; columns: 3; column-gap: var(--moments-gap); }
+  body[data-page="testimonials"] .moments-row { display: contents; }
+  body[data-page="testimonials"] .moments-grid figure { margin-bottom: var(--moments-gap); break-inside: avoid; border-radius: 14px; box-shadow: 0 10px 24px rgba(16, 32, 80, .12); }
+}
+@media (max-width: 560px) { body[data-page="testimonials"] .moments-grid { columns: 2; } }
+@media (prefers-reduced-motion: reduce) { body[data-page="testimonials"] .moments-grid img { transition: none; } body[data-page="testimonials"] .moments-grid figure:hover img { transform: none; } }

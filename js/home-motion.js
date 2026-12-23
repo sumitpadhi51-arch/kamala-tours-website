@@ -59,9 +59,6 @@
   }
   document.documentElement.classList.add("home-motion");
 
-  // ---- Closing banner: gentle photo parallax, desktop only ----
-  const cta = document.querySelector(".home-final-cta");
-  const desktop = window.matchMedia("(min-width: 981px)");
   let ticking = false;
 
   // ---- Why travel with us (desktop): sticky photo that follows the point being read ----
@@ -122,15 +119,6 @@
     const vh = window.innerHeight;
     lightPoints((point) => point.getBoundingClientRect().top < vh * 0.78);
     updateWhy(vh);
-    if (cta) {
-      if (desktop.matches) {
-        const box = cta.getBoundingClientRect();
-        const travel = Math.max(-1, Math.min(1, (vh / 2 - (box.top + box.height / 2)) / vh));
-        cta.style.setProperty("--py", `${(travel * 36).toFixed(1)}px`);
-      } else {
-        cta.style.removeProperty("--py");
-      }
-    }
   };
 
   const request = () => {

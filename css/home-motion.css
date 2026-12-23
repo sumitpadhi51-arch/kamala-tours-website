@@ -4,7 +4,6 @@
    Contents
      01. MAIN ACTION COLOUR
      02. SCROLL REVEALS
-     03. CLOSING CALL TO ACTION: PHOTO PARALLAX
 */
 
 /* =========================================
@@ -28,13 +27,3 @@ html.motion-ready body[data-page="home"] .why-photo.reveal-clip:not(.is-visible)
 /* Service icons draw themselves when the card appears. */
 html.motion-ready body[data-page="home"] #home-services svg > * { stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.2s ease .2s; }
 html.motion-ready body[data-page="home"] #home-services .is-visible svg > * { stroke-dashoffset:0; }
-
-/* =========================================
-   03. CLOSING CALL TO ACTION: PHOTO PARALLAX
-   Desktop only. js/home-motion.js sets --py while scrolling.
-========================================= */
-body[data-page="home"] .home-final-cta { isolation:isolate; background:#0b1636; }
-body[data-page="home"] .home-final-cta::before {
-  position:absolute; z-index:-1; inset:-6% 0; content:""; transform:translateY(var(--py,0px));
-  background:linear-gradient(90deg,rgba(5,19,31,.76),rgba(5,19,31,.38)),url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2100&q=85") center 52%/cover;
-}

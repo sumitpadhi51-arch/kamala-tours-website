@@ -122,12 +122,11 @@
 // Contents
 //   01. Reveals: start earlier, show at once what is already on screen
 //   02. Photos: navy placeholder while loading, then a fade-in; Discover photos load early
-//   03. Scroll progress bar
 //   04. Gentle parallax (desktop only)
 //   05. About: connecting line in "How It Works" draws as you scroll
 //   06. About: tap-to-call numbers on the office cards
 //
-// Everything here is switched off for visitors who ask for reduced motion (blocks 01 to 05).
+// Everything here is switched off for visitors who ask for reduced motion (blocks 01, 02 and 04 to 05).
 
 (() => {
   "use strict";
@@ -200,26 +199,6 @@
       img.addEventListener("error", finish, { once: true });
       window.setTimeout(finish, 9000);
     });
-  }
-
-  // ---- 03. Scroll progress bar ----
-  if (!reduce) {
-    const bar = document.createElement("div");
-    bar.className = "p-progress";
-    bar.setAttribute("aria-hidden", "true");
-    bar.innerHTML = "<span></span>";
-    document.body.prepend(bar);
-    const fill = bar.firstElementChild;
-    let waiting = false;
-    const draw = () => {
-      waiting = false;
-      const room = document.documentElement.scrollHeight - window.innerHeight;
-      fill.style.transform = `scaleX(${room > 0 ? clamp(window.scrollY / room) : 0})`;
-    };
-    const ask = () => { if (!waiting) { waiting = true; window.requestAnimationFrame(draw); } };
-    window.addEventListener("scroll", ask, { passive: true });
-    window.addEventListener("resize", ask, { passive: true });
-    draw();
   }
 
   // ---- 04. Gentle parallax (desktop only, at most 20px) ----

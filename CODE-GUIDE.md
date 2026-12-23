@@ -27,7 +27,7 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 | Why travel with us | Photo ("Puri Beach, Odisha") and four numbered points joined by a line that draws as each appears | `#why-kamala` | `home-sections.css`, `home-motion.css` | `home-motion.js` |
 | Services | Grid of services | `#services` | `home-sections.css`, `home-motion.css` | `main.js`, `home-motion.js` |
 | Stories from our travellers | One row of approved review cards moving right to left (pause button; swipe on phones), "Write a review" button and "Read all reviews" link. Shows "Be the first to share your story" while no review is approved | `#testimonials`, `#reviews-marquee` | `reviews.css` | `reviews-data.js`, `reviews.js` |
-| Closing call to action | Final invitation | `.home-final-cta` | `style.css`, `home-sections.css`, `home-motion.css` | `home-motion.js` |
+| Closing call to action | Final invitation. The photo stays still while the page scrolls over it (`chrome.css` block 06) | `.home-final-cta` | `style.css`, `home-sections.css`, `chrome.css` | none |
 
 ## About (`about.html`)
 
@@ -37,7 +37,7 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 | Who we are | Circle photos, text, three cards (guidance, mission, vision), four figures | `#who-we-are` | `about.css` | `about.js`, `about-data.js` |
 | How it works | Three steps joined by a line that draws itself | `#how-it-works` | `about.css` | `animations.js` |
 | Meet us | Light section: a map with both offices pinned and two equal office cards; choosing an office (or "Show on map") flies the map to it, "All offices" zooms back out | `#meet-us`, `#office-map` | `about.css` | `about.js`, `config.js` |
-| Closing call to action | Invitation to inquire | `.closing-cta` | `style.css` | `inquiry.js` |
+| Closing call to action | Invitation to inquire. Photo stays still on scroll; change it with `--cta-photo` in `chrome.css` block 06 | `.closing-cta` | `style.css`, `chrome.css` | `inquiry.js` |
 
 ## Holidays (`holidays.html`)
 
@@ -54,7 +54,7 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 | Honeymoon | Feature section and a swipeable row of honeymoon-tagged trips | `#honeymoon` | `holidays.css` | `holidays.js`, `inquiry.js` |
 | Corporate | Four options, three steps, WhatsApp button | `#corporate` | `holidays.css` | `inquiry.js` |
 | Eco Retreat tiles | Eight 3D picture tiles in the Eco Retreat section, `#eco-retreat` (the same tile design is used in Honeymoon). Only `.tilt-card` rotates (max 8°, mouse only); `.tilt-wrap` holds the grid position, reveal and perspective | `#eco-tiles`, `.tilt-wrap`, `.tilt-card` | `holidays.css` (section 11B) | `holidays.js` (`renderEcoTiles`, section 08 tilt) |
-| Closing call to action | Invitation to inquire | `.closing-cta` | `style.css` | `inquiry.js` |
+| Closing call to action | Invitation to inquire. Photo stays still on scroll; change it with `--cta-photo` in `chrome.css` block 06 | `.closing-cta` | `style.css`, `chrome.css` | `inquiry.js` |
 | Trip details panel | `<dialog>` with overview, day-by-day, inclusions, WhatsApp and form buttons. Opens from a card or from `holidays.html#trip-<id>` | `#trip-dialog` | `holidays.css` | `holidays.js` |
 
 - **Banner film**: `js/holiday-flight.js` and `css/holiday-flight.css` (section 08) draw the flight film across the whole banner. It loops through Kashmir, Dubai and Singapore with no pause button; visitors who turn on "reduce motion" see a still arrival photo.
@@ -115,7 +115,7 @@ The page is plain HTML. Its styles are in `css/services.css` (every rule starts 
 | Page banner | Top banner and heading | `.page-hero-testimonials` | `style.css`, `responsive.css` | `animations.js` |
 | Reviews | Grid of approved reviews (3, 2 or 1 columns), the empty message, and a link to the reviews on Justdial | `#reviews`, `#reviews-grid` | `reviews.css` | `reviews-data.js`, `reviews.js` |
 | Write a review | Form (name, trip, rating, review, consent) that opens WhatsApp with the review typed in. Nothing is saved on the site | `#write-review`, `#review-form` | `reviews.css` | `reviews.js` |
-| Closing call to action | Invitation to inquire | `.closing-cta` | `style.css` | `inquiry.js` |
+| Closing call to action | Invitation to inquire. Photo stays still on scroll; change it with `--cta-photo` in `chrome.css` block 06 | `.closing-cta` | `style.css`, `chrome.css` | `inquiry.js` |
 
 ## Contact (`contact.html`)
 
@@ -131,19 +131,24 @@ The page is plain HTML. Its styles are in `css/services.css` (every rule starts 
 |---|---|---|---|---|
 | Photo credits | Licences for the local photos | `.section-pad` | `style.css` | none |
 
+### Ribbon, banner and Holiday bar notes
+
+- **Home ribbon** (`.tour-wave`, `css/home-sections.css` block 03b): it is the wavy top edge of the navy Holiday Experiences section. `.tw-ground` must stay the same navy as `.packages-section`. The words move along `#tw-path` (`js/home-motion.js`).
+- **Closing banner**: `.closing-cta::before` is `position: fixed` and clipped by `clip-path: inset(0)`, so the photo stays still. This needs `<main>` to have no `transform` (see `css/animations.css`, `page-enter`). Do not use `background-attachment: fixed`: it fails on iPhones.
+- **Holiday bar** (`.trip-bar`): the border and shadow appear only when it sticks (`is-stuck`, set in `updateBarActive()` in `js/holidays.js`).
+
 ## Polish layer (end of `css/reviews.css`, `css/about.css` and `js/animations.js`; Home and About only)
 
 The polish code has no files of its own. It sits at the end of the files below, under a "POLISH LAYER" comment, so it is read last and overrides the rules above it. In `css/reviews.css` (Home) every rule starts with `body[data-page="home"]`, so Testimonials is not affected. `css/about.css` loads on About only. The script at the end of `js/animations.js` returns at once on any page that is not Home or About. To undo one part, delete its numbered block; to undo everything, delete the three "POLISH LAYER" blocks (the extra head tags, footer icons in the HTML stay unless removed too).
 
 | Part | What it does | Where |
 |---|---|---|
-| Logo edge | Soft white edge on the footer logo, and on the header logo while the header is see-through | CSS block 01 (both files) |
+| Footer logo edge | Soft white edge on the footer logo (the header logo sits on the white bar and needs none) | CSS block 01 (both files) |
 | Footer | Facebook and Instagram icons (same links as the header, filled by `navigation.js`) | HTML footer, CSS block 02 |
 | Readable grey | Inactive "Why Travel With Us" steps and other light-grey text raised to at least 4.5:1 | CSS block 03 |
 | Phone tap targets | Footer links, text links and the developer credit are 44px tall on phones | CSS block 04 |
 | Reveals | Start 15% of the screen early, run about 0.55s, show at once if already on screen; long delays capped at 240ms | script block 01, CSS block 05 |
 | Photos | Navy placeholder while loading, then a fade; the Discover photos load straight away | script block 02, CSS block 06 |
-| Progress bar | 3px blue line at the very top (`.p-progress`), never blocks clicks | script block 03, CSS block 07 |
 | Parallax | At most 20px, desktop 1024px and wider, Discover photos (Home) and hero and "Who we are" photos (About). Uses `translate` and `scale`, not `transform` | script block 04, CSS block 08 |
 | Edge fades | Home reviews row and About destination strip fade at both ends | CSS block 09 |
 | Home hero title (phones) | The place name fades up instead of being wiped in | CSS block 10 |
@@ -153,10 +158,9 @@ The polish code has no files of its own. It sits at the end of the files below, 
 | About ticker | Slower (120s), smaller, lighter; pauses on hover and focus | CSS block 15 |
 | About "How It Works" | Soft panel and texture; connecting line fills as you scroll (`--seg` set by script block 05) | CSS block 17 |
 | About office cards | The two phone numbers as tap-to-call links (added by script block 06) | CSS block 18 |
-| About closing banner | Chilika photo with a dark overlay | CSS block 19 |
-| Reduced motion | Parallax, progress bar, fades, reveals and the ticker are off; everything shows at once | CSS block 20, script block |
+| Reduced motion | Parallax, fades, reveals and the ticker are off; everything shows at once | CSS block 20, script block |
 
-Other facts: the About hero photo is now `puri-beach-sunrise.jpg` (Konark is already on Home and Holidays). The About figures already counted up in `js/about.js`, so nothing was added. Before launch, replace `https://kamala-tours-website.vercel.app` in the head of both pages (`og:url`, `og:image`, canonical and the JSON-LD block) with the final domain.
+Other facts: the About hero photo is now `puri-beach-sunrise.jpg` (Konark is already on Home and Holidays). The About figures already counted up in `js/about.js`, so nothing was added. The site address in the head of both pages (`og:url`, `og:image`, canonical and the JSON-LD block) is `https://www.kamalatoursandevents.in`.
 
 ## Where do I change...?
 
