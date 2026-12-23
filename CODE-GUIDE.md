@@ -36,6 +36,7 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 |---|---|---|---|---|
 | Page banner | Heading, two buttons (Explore holidays, Plan your trip), Konark photo, plane that flies again and again, moving strip of place names (skips "Maldives" and "Darjeeling-Gangtok") | `.about-hero`, `.about-ticker` | `about.css` | `about.js` |
 | Who we are | Circle photos, text, three cards (guidance, mission, vision), four figures | `#who-we-are` | `about.css` | `about.js`, `about-data.js` |
+| Our story | Company history and a journey route | `#our-story` | `about.css` | `animations.js` |
 | How it works | Three steps joined by a line that draws itself | `#how-it-works` | `about.css` | `animations.js` |
 | Meet us | Light section: a map with both offices pinned and two equal office cards; choosing an office (or "Show on map") flies the map to it, "All offices" zooms back out | `#meet-us`, `#office-map` | `about.css` | `about.js`, `config.js` |
 | Closing call to action | Invitation to inquire. Photo stays still on scroll; change it with `--cta-photo` in `chrome.css` block 06 | `.closing-cta` | `style.css`, `chrome.css` | `inquiry.js` |

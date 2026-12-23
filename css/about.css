@@ -93,6 +93,24 @@ body[data-page="about"] .site-header:not(.is-solid) .nav-cta:hover { background:
 .about-stats .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* =========================================
+   04B. OUR STORY
+========================================= */
+.about-story { max-width: 62ch; margin-inline: auto; color: var(--muted); text-align: center; }
+#our-story { background: linear-gradient(180deg, rgba(250,252,254,.95), rgba(250,252,254,.86)), url("../assets/images/places/konark.jpg") center / cover; }
+/* Journey route: a dotted line through three pins; a plane flies along it as you scroll. */
+.about-route { position: relative; max-width: 880px; margin: 44px auto 0; }
+.about-route ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.about-route ol::before { position: absolute; top: 9px; right: 16.66%; left: 16.66%; height: 3px; background: repeating-linear-gradient(90deg, var(--blue) 0 8px, transparent 8px 16px); content: ""; }
+.about-route li { display: grid; justify-items: center; align-content: start; gap: 2px; color: var(--muted); text-align: center; }
+.about-route li::before { position: relative; width: 22px; height: 22px; margin-bottom: 14px; border: 6px solid var(--blue); border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(0,104,224,.14); content: ""; }
+.about-route strong { color: var(--navy); font: 800 2rem/1.2 var(--font-display); }
+/* js/about.js sets --p (0 to 1) from the scroll position. Without it the route shows finished. */
+.about-route-plane { position: absolute; z-index: 1; top: -5px; left: calc(16.66% + var(--p, 1) * 66.68% - 16px); width: 32px; height: 32px; fill: var(--navy); filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px var(--blue-bright)) drop-shadow(0 0 14px var(--blue-bright)); }
+.about-route li::before { transition: box-shadow .3s ease; }
+.about-route li.is-reached::before { box-shadow: 0 0 0 6px rgba(0,160,248,.25), 0 0 18px 8px rgba(0,160,248,.55); }
+.about-route ol::before { clip-path: inset(0 calc((1 - var(--p, 1)) * 100%) 0 0); }
+
+/* =========================================
    05. HOW IT WORKS
    The line between circles is drawn by each step (the last step has none), so it stops at circle 3.
 ========================================= */
@@ -260,6 +278,7 @@ body[data-page="about"] .closing-inner { align-items: center; }
   .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
   .about-stats li + li { border-left: 0; }
   .about-map { aspect-ratio: 4 / 3; }
+  .about-route strong { font-size: 1.4rem; }
   .about-map-all { top: 10px; left: 10px; }
   .about-steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .about-steps li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; text-align: left; }

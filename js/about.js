@@ -1,4 +1,4 @@
-// about.js: figures, office cards with a map of all offices, and the banner plane.
+// about.js: figures, office cards with a map of all offices, the banner plane and the story plane.
 // Used by about.html only. Loads before animations.js (which watches .reveal items).
 
 (() => {
@@ -39,6 +39,22 @@
       place(0);
       window.requestAnimationFrame(fly);
     }
+  }
+
+  // ---- Our story: the plane flies from 2009 to Next as you scroll ----
+  const route = document.querySelector(".about-route");
+  if (route && !reduce) {
+    const fly = () => {
+      // Takes off when the route is near the bottom of the screen, lands when it is near the middle.
+      const progress = (window.innerHeight * 0.9 - route.getBoundingClientRect().top) / (window.innerHeight * 0.4);
+      const p = Math.min(1, Math.max(0, progress));
+      route.style.setProperty("--p", p.toFixed(3));
+      // A stop lights up once the plane reaches it (stops sit at 0, 0.5 and 1).
+      route.querySelectorAll("li").forEach((stop, index) => stop.classList.toggle("is-reached", p >= index / 2));
+    };
+    window.addEventListener("scroll", fly, { passive: true });
+    window.addEventListener("resize", fly, { passive: true });
+    fly();
   }
 
   // ---- Moving strip of place names ----
