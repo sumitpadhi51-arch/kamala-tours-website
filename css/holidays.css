@@ -383,3 +383,13 @@ body[data-page="holidays"] main #honeymoon-row { margin-bottom: -28px; }
 @media (min-width: 768px) {
   body[data-page="holidays"] main .hz-section .hz-head .hz-lede { flex: 0 0 400px; max-width: 400px; }
 }
+
+/* CLIENT CONTENT */
+body[data-page="holidays"] .hz-note { max-width: 70ch; margin: calc(12px - var(--hz-gap)) 0 var(--hz-gap); color: var(--muted); }
+/* The extra honeymoon paragraph makes the button the fifth child in the staggered reveal. */
+#honeymoon.hm-play .hz-honey-copy > :nth-child(5) { animation-delay: .4s; }
+.hz-places-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 20px; }
+.hz-filter-label { color: var(--muted); font: 700 .68rem/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; }
+.hz-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.hz-chip { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; color: var(--navy); background: white; font: 600 .84rem/1 var(--font-body); cursor: pointer; }
+.hz-chip:hover { border-color: var(--navy); }

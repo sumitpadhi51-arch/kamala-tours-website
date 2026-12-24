@@ -216,3 +216,6 @@ body[data-page="holidays"] .closing-cta { --cta-photo: url("../assets/images/pla
   .footer-column a { display: flex; align-items: center; min-height: 36px; }
   .footer-column.footer-contact p { padding-block: 4px; }
 }
+
+/* CLIENT CONTENT */
+.footer-brand > p.footer-tagline { color: #fff; font-weight: 700; }
