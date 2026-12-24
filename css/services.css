@@ -197,3 +197,11 @@ body[data-page="services"]:has(.service-dialog[open]) { overflow: hidden; }
   body[data-page="services"] .svc-card, body[data-page="services"] .svc-media img, body[data-page="services"] .doc-media img, body[data-page="services"] .svc-bar a, body[data-page="services"] .faq-item summary::after { transition: none; }
   body[data-page="services"] .svc-card:hover, body[data-page="services"] .svc-card:hover .svc-media img, body[data-page="services"] .doc-panel:hover .doc-media img { transform: none; }
 }
+
+/* CLIENT CONTENT */
+@media (min-width: 901px) {
+  body[data-page="services"] .service-steps-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  body[data-page="services"] .service-steps-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+}

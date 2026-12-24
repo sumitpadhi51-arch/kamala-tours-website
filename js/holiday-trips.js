@@ -283,7 +283,7 @@
     /* ---------- INTERNATIONAL ---------- */
     {
       id: "dubai", category: "international", status: "itinerary", name: "Dubai & Abu Dhabi", nights: 6, days: 7, ...demo(78000),
-      image: U("photo-1512453979798-5ea266f8880c"), tags: ["city", "family"],
+      image: U("photo-1512453979798-5ea266f8880c"), tags: ["city", "family", "honeymoon"],
       route: ["Dubai", "Abu Dhabi"],
       summary: "City landmarks, a desert safari and a day in Abu Dhabi.",
       highlights: ["Dhow cruise dinner", "Desert safari", "Burj Khalifa 124th floor", "Sheikh Zayed Grand Mosque", "Dubai Frame"],
@@ -300,7 +300,7 @@
     },
     {
       id: "singapore", category: "international", status: "itinerary", name: "Singapore", nights: 3, days: 4, ...demo(62000),
-      image: U("photo-1525625293386-3f8f99389edd"), tags: ["city", "family"],
+      image: U("photo-1525625293386-3f8f99389edd"), tags: ["city", "family", "honeymoon"],
       route: ["Singapore", "Sentosa"],
       summary: "Night Safari, Sentosa and Universal Studios in a compact city break.",
       highlights: ["Panoramic city drive", "Night Safari", "Sentosa Island", "Wings of Time show", "Universal Studios"],
