@@ -35,7 +35,7 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 | Section name | What it does | HTML id/class | CSS file | JS file |
 |---|---|---|---|---|
 | Page banner | Heading, two buttons (Explore holidays, Plan your trip), Konark photo, plane that flies again and again, moving strip of place names (skips "Maldives" and "Darjeeling-Gangtok") | `.about-hero`, `.about-ticker` | `about.css` | `about.js` |
-| Who we are | Circle photos, text, three cards (guidance, mission, vision), four figures | `#who-we-are` | `about.css` | `about.js`, `about-data.js` |
+| Who we are | Circle photos, text, two cards (mission, vision), four figures | `#who-we-are` | `about.css` | `about.js`, `about-data.js` |
 | Our story | Company history and a journey route | `#our-story` | `about.css` | `animations.js` |
 | Our values | Four value cards and the "Our commitment" line, between Our story and How it works | `#our-values` | `about.css` (CLIENT CONTENT) | `animations.js` |
 | How it works | Three steps joined by a line that draws itself | `#how-it-works` | `about.css` | `animations.js` |
