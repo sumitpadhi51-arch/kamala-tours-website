@@ -21,7 +21,6 @@
 /* =========================================
    01. HELPERS
 ========================================= */
-:root { --hz-bar-h: 61px; }
 [hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; border: 0; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .hz-wrap { width: min(var(--container), calc(100% - 64px)); margin-inline: auto; }
@@ -49,33 +48,11 @@ body[data-page="holidays"] .page-hero-content > .hz-search-hint { min-height: 1.
 .hz-search-hint .hz-link { color: #9bd8ff; min-height: 32px; }
 .hz-search-hint .hz-link:hover { color: white; }
 
-/* =========================================
-   03. STICKY TRIP BAR
-========================================= */
-.trip-bar { position: sticky; z-index: 90; top: 0; border-bottom: 1px solid transparent; background: var(--paper); transition: border-color .25s ease, box-shadow .25s ease; }
-.trip-bar.is-stuck { border-bottom-color: var(--line); box-shadow: 0 6px 20px rgba(16, 32, 80, .08); }
-.trip-bar-nav { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 8px 0; scrollbar-width: none; }
-.trip-bar-nav::-webkit-scrollbar { display: none; }
-.trip-bar-nav a { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; color: var(--muted); font: 700 .84rem/1 var(--font-body); white-space: nowrap; transition: color .25s ease, background .25s ease; }
-.trip-bar-nav a:hover { color: var(--navy); background: var(--cream); }
-.trip-bar-nav a.is-active { color: white; background: var(--navy); }
-.trip-bar-nav a:focus-visible { outline-offset: -3px; }
-.trip-bar-count { min-width: 22px; padding: 3px 7px; border-radius: 999px; color: var(--navy); background: var(--cream); font-size: .68rem; text-align: center; }
-.trip-bar-nav a.is-active .trip-bar-count { color: var(--navy); background: #fff; }
 
 /* =========================================
    04. FILTERS AND RESULT COUNT
 ========================================= */
 .hz-tools { padding: 22px 0 0; background: var(--paper); }
-.hz-filter, .hz-places-row { display: flex; align-items: flex-start; gap: 14px; }
-.hz-filter + .hz-filter { margin-top: 6px; }
-.hz-filter-label { flex: 0 0 76px; padding-top: 17px; color: var(--muted); font: 700 .68rem/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; }
-.hz-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 3px 2px; }
-.hz-chip { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; color: var(--navy); background: white; font: 600 .84rem/1 var(--font-body); white-space: nowrap; cursor: pointer; transition: color .2s ease, background .2s ease, border-color .2s ease; }
-.hz-chip:hover { border-color: var(--navy); }
-.hz-chip[aria-pressed="true"] { border-color: var(--navy); color: white; background: var(--navy); }
-.hz-chip-n { color: var(--muted); font-size: .72rem; }
-.hz-chip[aria-pressed="true"] .hz-chip-n { color: #c9d8ee; }
 .hz-status { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .hz-count { margin: 0; color: var(--muted); font-size: .86rem; font-weight: 600; }
 .hz-count:not(:empty) { padding-block: 12px; }
@@ -85,15 +62,13 @@ body[data-page="holidays"] .page-hero-content > .hz-search-hint { min-height: 1.
 /* =========================================
    05. SECTIONS
 ========================================= */
-.hz-section { padding-block: var(--section-y); scroll-margin-top: var(--hz-bar-h); background: var(--paper); }
+.hz-section { padding-block: var(--section-y); background: var(--paper); }
 .hz-section--tint { background: var(--cream); }
 .hz-results { padding-top: 12px; }
 .hz-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 34px; }
 .hz-head h2 { margin: 0; }
 .hz-lede { max-width: 400px; margin: 0; color: var(--muted); }
-.hz-places-row { margin: -6px 0 6px; }
 #odisha { padding-top: clamp(28px, 3vw, 44px); }
-.hz-place-note { min-height: 1.6em; margin: 0 0 14px; color: var(--muted); font-size: .84rem; }
 
 /* =========================================
    06. TRIP CARDS
@@ -305,6 +280,7 @@ html.hz-motion .hz-reveal.is-in { animation: hz-rise .7s cubic-bezier(.2, .7, .2
 @media (hover: none) {
   .tilt-card.trip-card:active { scale: .985; }
 }
+#odisha-places { margin-bottom: 0; }
 /* Eco Retreat grid: 4 columns from 1100px, 3 from 800px, 2 from 520px, 1 below. */
 @media (max-width: 1099px) { .tilt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 799px) { .tilt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -321,13 +297,6 @@ html.hz-motion .hz-reveal.is-in { animation: hz-rise .7s cubic-bezier(.2, .7, .2
   .hz-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hz-honey-intro { grid-template-columns: 1fr; }
   .hz-honey-photo { aspect-ratio: 16 / 9; }
-}
-
-@media (max-width: 900px) {
-  .hz-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .hz-chips::-webkit-scrollbar { display: none; }
-  .hz-filter, .hz-places-row { min-width: 0; }
-  .hz-filter .hz-chips, .hz-places-row .hz-chips { min-width: 0; flex: 1; }
 }
 
 @media (max-width: 760px) {
@@ -354,9 +323,6 @@ html.hz-motion .hz-reveal.is-in { animation: hz-rise .7s cubic-bezier(.2, .7, .2
   .hz-search { padding-left: 16px; }
   .hz-search .button { padding-inline: 18px; }
   .hz-tools { padding-top: 18px; }
-  .hz-filter, .hz-places-row { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .hz-filter .hz-chips, .hz-places-row .hz-chips { width: 100%; }
-  .hz-filter-label { flex: 0 0 auto; padding-top: 6px; }
 
   .hz-options, .hz-steps { grid-template-columns: 1fr; }
   .hz-options li { padding: 22px 20px; }

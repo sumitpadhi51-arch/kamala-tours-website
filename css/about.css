@@ -72,8 +72,6 @@ body[data-page="about"] .site-header:not(.is-solid) .nav-cta:hover { background:
 .about-circle-large { top: 0; left: 0; width: 70%; }
 .about-circle-top { top: 16%; right: 1%; width: 30%; }
 .about-circle-low { right: 12%; bottom: 2%; width: 42%; }
-/* An open spot for a photo: delete .about-circle-empty and its span, then put an img in the figure. */
-.about-circle-empty { display: grid; place-items: center; background: linear-gradient(145deg, var(--brand-navy), var(--blue)); color: #fff; font: 700 clamp(.95rem, 2vw, 1.25rem)/1.2 var(--font-display); text-align: center; }
 
 .about-cards { display: grid; gap: 12px; margin: 24px 0; padding: 0; list-style: none; }
 .about-card { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; column-gap: 16px; height: 100%; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: #fff; transition: translate .3s ease, border-color .3s ease, box-shadow .3s ease; }

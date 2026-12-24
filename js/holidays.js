@@ -5,7 +5,7 @@
 // Contents
 //   01. SMALL HELPERS
 //   02. CARD AND DETAILS MARKUP
-//   03. FILTER STATE (search, duration, style, Odisha place)
+//   03. FILTER STATE (search)
 //   04. RENDERING THE SECTIONS AND RESULTS
 //   05. HONEYMOON ROW AND ECO RETREAT TILES
 //   06. STICKY TRIP BAR
@@ -25,12 +25,6 @@
   const PER_CATEGORY = 6;
   const CATEGORIES = ["odisha", "domestic", "international", "eco-retreat"];
   const CATEGORY_LABEL = { odisha: "Odisha", domestic: "Domestic", international: "International", "eco-retreat": "Eco Retreat" };
-  const DURATIONS = [
-    { id: "d3", label: "Up to 3 days", test: (days) => days <= 3 },
-    { id: "d5", label: "4–5 days", test: (days) => days >= 4 && days <= 5 },
-    { id: "d7", label: "6–7 days", test: (days) => days >= 6 && days <= 7 },
-    { id: "d8", label: "8 days or more", test: (days) => days >= 8 }
-  ];
 
   // =========================================
   // 01. SMALL HELPERS
@@ -58,7 +52,6 @@
   const durationLong = (trip) => (trip.days ? (trip.nights != null ? `${plural(trip.nights, "night")} / ${plural(trip.days, "day")}` : plural(trip.days, "day")) : "");
   const placeName = (trip) => (trip.route && trip.route[0]) || trip.name;
   const hasRoute = (trip) => Array.isArray(trip.route) && trip.route.length > 1;
-  const tagLabel = (tag) => { const text = String(tag).replace(/-/g, " "); return text.charAt(0).toUpperCase() + text.slice(1); };
   // Trips with a full day-by-day plan come first. The sort is stable, so the data order is kept otherwise.
   const ordered = (list) => [...list].sort((a, b) => (b.status === "itinerary") - (a.status === "itinerary"));
   const categoryRank = (trip) => CATEGORIES.indexOf(trip.category);
@@ -203,21 +196,16 @@
   // =========================================
   // 03. FILTER STATE
   // =========================================
-  const state = { query: "", duration: "", style: "", place: "" };
+  const state = { query: "" };
   const expanded = { odisha: false, domestic: false, international: false, "eco-retreat": false };
   const searchText = new Map(trips.map((trip) => [trip.id, norm([trip.name, (trip.route || []).join(" "), (trip.highlights || []).join(" "), (trip.tags || []).join(" ")].join(" "))]));
-  const places = (Array.isArray(data.odishaPlaces) ? data.odishaPlaces : []).map((place) => ({ name: place.name, trips: (place.trips || []).filter((id) => byId.has(id)) }));
+  const places = (Array.isArray(data.odishaPlaces) ? data.odishaPlaces : []).map((place) => ({ name: place.name, image: place.image }));
 
-  const isFiltering = () => Boolean(norm(state.query) || state.duration || state.style);
+  const isFiltering = () => Boolean(norm(state.query));
 
   const matchesFilters = (trip) => {
     const words = norm(state.query).split(" ").filter(Boolean);
     if (words.length && !words.every((word) => searchText.get(trip.id).includes(word))) return false;
-    if (state.duration) {
-      const range = DURATIONS.find((item) => item.id === state.duration);
-      if (!trip.days || !range || !range.test(trip.days)) return false;   // trips with no days only show with no duration chosen
-    }
-    if (state.style && !(trip.tags || []).includes(state.style)) return false;
     return true;
   };
   const filteredTrips = () => trips.filter(matchesFilters).sort((a, b) => categoryRank(a) - categoryRank(b) || (b.status === "itinerary") - (a.status === "itinerary"));
@@ -228,8 +216,7 @@
   const searchForm = $("#hz-search-form");
   const searchInput = $("#hz-search");
   const searchHint = $("#hz-search-hint");
-  const durationHost = $("#filter-duration");
-  const styleHost = $("#filter-style");
+  const toolsSection = $(".hz-tools");
   const countEl = $("#trip-count");
   const clearButton = $("#clear-all");
   const resultsSection = $("#trip-results");
@@ -237,7 +224,6 @@
   const resultsEmpty = $("#results-empty");
   const emptyWhatsApp = $("#empty-whatsapp");
   const placesHost = $("#odisha-places");
-  const placeNote = $("#odisha-place-note");
 
   // ---- Scroll reveal for the first render (own observer, because cards are drawn by script) ----
   const revealObserver = (!reduceMotion && supportsObserver)
@@ -250,39 +236,42 @@
   if (revealObserver) document.documentElement.classList.add("hz-motion");
   const observeReveals = (root) => $$(".hz-reveal", root).forEach((item) => (revealObserver ? revealObserver.observe(item) : item.classList.add("is-in")));
 
-  // Style chips come from the tags in the data, most common first.
-  const styleOptions = (() => {
-    const counts = new Map();
-    trips.forEach((trip) => (trip.tags || []).forEach((tag) => counts.set(tag, (counts.get(tag) || 0) + 1)));
-    return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([tag]) => ({ id: tag, label: tagLabel(tag) }));
-  })();
-
-  const buildChips = (host, key, items) => {
-    host.innerHTML = items.map((item) => `<button class="hz-chip" type="button" aria-pressed="false" data-filter="${key}" data-value="${esc(item.id)}">${esc(item.label)}</button>`).join("");
-  };
-  const buildPlaceChips = () => {
+  // Odisha: one picture tile for each place (six at first). The tile leads to the enquiry form.
+  const buildPlaceTiles = () => {
     if (!placesHost || !places.length) return;
-    const all = `<button class="hz-chip" type="button" aria-pressed="true" data-place="">All Odisha</button>`;
-    placesHost.innerHTML = all + places.map((place) => `<button class="hz-chip" type="button" aria-pressed="false" data-place="${esc(place.name)}">${esc(place.name)} <span class="hz-chip-n">${place.trips.length}</span></button>`).join("");
+    const more = $("#odisha-more");
+    const shown = expanded.odisha ? places : places.slice(0, PER_CATEGORY);
+    if (more) {
+      more.hidden = places.length <= PER_CATEGORY;
+      more.setAttribute("aria-expanded", String(expanded.odisha));
+      more.querySelector("span").textContent = expanded.odisha ? "Show less" : `View all ${places.length} places`;
+    }
+    placesHost.innerHTML = shown.map((place, index) => `<div class="tilt-wrap hz-reveal" style="--d:${(index % 3) * 80}ms">
+      <article class="trip-card trip-card--tile tilt-card">
+        <div class="tilt-photo">${place.image ? `<img src="${esc(place.image)}" alt="${esc(place.name)}, Odisha" width="900" height="600" loading="lazy" decoding="async">` : ""}</div>
+        <div class="tilt-shade" aria-hidden="true"></div>
+        <div class="tilt-glow" aria-hidden="true"></div>
+        <div class="tilt-top">
+          <div class="tilt-title"><h3>${esc(place.name)}</h3><p class="tilt-place">Odisha</p></div>
+          <a class="tilt-arrow" href="contact.html#inquiry" aria-label="Plan a trip to ${esc(place.name)}">${ICON.arrow}</a>
+        </div>
+        <a class="tilt-cta" href="contact.html#inquiry">Plan This Place<span class="sr-only">: ${esc(place.name)}</span></a>
+      </article>
+    </div>`).join("");
+    observeReveals(placesHost);
   };
 
   // Keeps every control in step with the state.
   const syncControls = () => {
-    $$("[data-filter]").forEach((chip) => chip.setAttribute("aria-pressed", String(state[chip.dataset.filter] === chip.dataset.value)));
-    $$("[data-place]").forEach((chip) => chip.setAttribute("aria-pressed", String(state.place === chip.dataset.place)));
     if (searchInput && searchInput.value !== state.query) searchInput.value = state.query;
   };
 
   const categoryTrips = (category) => {
-    let list = ordered(trips.filter((trip) => trip.category === category));
-    if (category === "odisha" && state.place) {
-      const place = places.find((item) => item.name === state.place);
-      if (place) list = list.filter((trip) => place.trips.includes(trip.id));
-    }
-    return list;
+    return ordered(trips.filter((trip) => trip.category === category));
   };
 
   const renderCategory = (category, initial = false) => {
+    if (category === "odisha") return buildPlaceTiles();
     const grid = $(`#${category}-grid`);
     const more = $(`#${category}-more`);
     if (!grid) return;
@@ -310,25 +299,19 @@
   };
 
   const describeFilters = () => {
-    const bits = [];
-    if (norm(state.query)) bits.push(`“${state.query.trim()}”`);
-    const range = DURATIONS.find((item) => item.id === state.duration);
-    if (range) bits.push(range.label.toLowerCase());
-    if (state.style) bits.push(tagLabel(state.style).toLowerCase());
-    return bits.join(" · ");
+    return norm(state.query) ? `“${state.query.trim()}”` : "";
   };
 
   const update = (options = {}) => {
     const filtering = isFiltering();
-    if (filtering) state.place = "";           // place chips only work inside the Odisha section
     syncControls();
 
     CATEGORIES.forEach((category) => { const section = $(`#${category}`); if (section) section.hidden = filtering; });
     resultsSection.hidden = !filtering;
     clearButton.hidden = !filtering;
+    toolsSection.hidden = !filtering;
 
     if (filtering) {
-      if (placeNote) placeNote.textContent = "";
       const count = renderResults();
       countEl.textContent = count ? `${plural(count, "trip")} match · ${describeFilters()}` : `No trips match · ${describeFilters()}`;
       if (searchHint) {
@@ -339,16 +322,11 @@
       CATEGORIES.forEach((category) => renderCategory(category, options.initial));
       countEl.textContent = "";
       if (searchHint) searchHint.textContent = "";
-      if (placeNote) {
-        const n = categoryTrips("odisha").length;
-        placeNote.textContent = state.place ? `Showing ${plural(n, "Odisha trip")} for ${state.place}.` : "";
-      }
     }
-    updateBarActive();
   };
 
   const clearAll = () => {
-    state.query = ""; state.duration = ""; state.style = ""; state.place = "";
+    state.query = "";
     update();
   };
 
@@ -386,44 +364,6 @@
     if (!host) return;
     host.innerHTML = trips.filter((trip) => trip.category === "eco-retreat").map((trip, index) => cardHtml(trip, { tile: true, reveal: true, delay: (index % 4) * 80 })).join("");
     observeReveals(host);
-  };
-
-  // =========================================
-  // 06. STICKY TRIP BAR
-  // =========================================
-  const tripBar = $("#trip-bar");
-  const barLinks = tripBar ? $$("a[href^='#']", tripBar) : [];
-  let barFrame = 0;
-  let activeId = "";
-
-  function updateBarActive() {
-    if (!tripBar) return;
-    tripBar.classList.toggle("is-stuck", window.scrollY > 0 && tripBar.getBoundingClientRect().top <= 0);
-    const line = tripBar.offsetHeight + 40;
-    let current = "";
-    barLinks.forEach((link) => {
-      const section = document.getElementById(link.getAttribute("href").slice(1));
-      if (!section || section.hidden) return;
-      const rect = section.getBoundingClientRect();
-      if (rect.top <= line && rect.bottom > line) current = section.id;
-    });
-    if (current === activeId) return;
-    activeId = current;
-    barLinks.forEach((link) => {
-      const on = link.getAttribute("href") === `#${current}`;
-      link.classList.toggle("is-active", on);
-      if (on) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current");
-      // Keep the active link visible inside the bar on phones, without moving the page.
-      if (on) {
-        const nav = link.parentElement;
-        const target = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
-        if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: Math.max(0, target), behavior: reduceMotion ? "auto" : "smooth" });
-      }
-    });
-  }
-  const requestBarUpdate = () => {
-    if (barFrame) return;
-    barFrame = window.requestAnimationFrame(() => { barFrame = 0; updateBarActive(); });
   };
 
   // =========================================
@@ -593,23 +533,6 @@
       return;
     }
 
-    // Filter chips.
-    const chip = event.target.closest("[data-filter]");
-    if (chip) {
-      const key = chip.dataset.filter;
-      state[key] = state[key] === chip.dataset.value ? "" : chip.dataset.value;
-      update();
-      return;
-    }
-    const placeChip = event.target.closest("[data-place]");
-    if (placeChip) {
-      const value = placeChip.dataset.place;
-      state.place = state.place === value ? "" : value;
-      expanded.odisha = false;
-      update();
-      return;
-    }
-
     // Other buttons.
     const more = event.target.closest(".hz-more");
     if (more) {
@@ -624,10 +547,6 @@
     }
     if (event.target.closest("#clear-all, #empty-clear")) { clearAll(); searchInput?.focus({ preventScroll: true }); return; }
     if (event.target.closest("[data-action='to-results']")) { scrollToResults(); return; }
-
-    // A bar link to a section that is hidden by an active search first clears the search.
-    const barLink = event.target.closest("#trip-bar a");
-    if (barLink && isFiltering()) clearAll();
   });
 
   searchInput?.addEventListener("input", () => { state.query = searchInput.value; update(); });
@@ -636,8 +555,6 @@
     if (isFiltering()) scrollToResults();
   });
   window.addEventListener("hashchange", () => syncFromHash(false));
-  window.addEventListener("scroll", requestBarUpdate, { passive: true });
-  window.addEventListener("resize", requestBarUpdate, { passive: true });
 
   // Counts that come from the data.
   $$("[data-count]").forEach((node) => {
@@ -645,9 +562,6 @@
     node.textContent = String(key === "honeymoon" ? trips.filter((trip) => (trip.tags || []).includes("honeymoon")).length : trips.filter((trip) => trip.category === key).length);
   });
 
-  buildChips(durationHost, "duration", DURATIONS);
-  buildChips(styleHost, "style", styleOptions);
-  buildPlaceChips();
   renderHoneymoon();
   renderEcoTiles();
   update({ initial: true });
@@ -660,5 +574,4 @@
     const target = document.getElementById(hashId);
     if (target) window.requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
   }
-  updateBarActive();
 })();

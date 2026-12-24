@@ -132,7 +132,7 @@
     <!-- END SECTION 03: TRAVELLER REVIEWS -->
     <!-- ==================================================
          SECTION 03B: WRITE A REVIEW (#write-review)
-         What it does: A form that saves the visitor's review (api/reviews.js) and shows it on this page at once. WhatsApp is the fallback.
+         What it does: A form that opens WhatsApp with the visitor's review. When api/reviews.js is connected, js/reviews.js switches it to save the review and show it on this page at once.
          Styles: css/reviews.css
          Script: js/reviews.js
          ================================================== -->
@@ -141,7 +141,7 @@
         <div class="review-write-copy reveal">
           <p class="eyebrow">Share your story</p>
           <h2 id="write-title">Write a <em>review.</em></h2>
-          <p>Tell us how your journey went. Your review appears on this page as soon as you send it.</p>
+          <p>Tell us how your journey went. Your review opens in WhatsApp so you can send it to us, and we check each review before publishing it.</p>
         </div>
         <form class="review-form reveal" id="review-form" novalidate>
           <div class="review-field">
@@ -176,8 +176,8 @@
             <label for="review-consent">This is my own experience and I agree to it being published on this website.</label>
             <p class="review-error" id="review-consent-error" data-error-for="consent"></p>
           </div>
-          <button class="button button-dark review-submit" type="submit">Send review <span aria-hidden="true">↗</span></button>
-          <p class="review-note">Your review is saved and shown on this page straight away.</p>
+          <button class="button button-dark review-submit" type="submit">Send review on WhatsApp <span aria-hidden="true">↗</span></button>
+          <p class="review-note">WhatsApp will open with your review. Press send there. We check each review before publishing it.</p>
           <p class="review-status" id="review-status" role="status" aria-live="polite"></p>
         </form>
       </div>

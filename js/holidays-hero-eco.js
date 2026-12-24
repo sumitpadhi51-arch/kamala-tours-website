@@ -8,7 +8,7 @@
   // A jump to a section used to leave "#international" in the address, so a refresh landed there.
   const cleanUrl = () => window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
   document.addEventListener("click", (event) => {
-    const link = event.target.closest(".hz-panel[href^='#'], #trip-bar a[href^='#']");
+    const link = event.target.closest(".hz-panel[href^='#']");
     if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey) return;
     const target = document.getElementById(link.getAttribute("href").slice(1));
     if (!target) return;
