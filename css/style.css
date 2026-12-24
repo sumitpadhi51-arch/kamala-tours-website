@@ -418,3 +418,6 @@ img[src$="puri-temple.jpg"] { object-position: 50% 36% !important; }
 body { text-transform: capitalize; }
 button { text-transform: inherit; }
 a[href^="mailto:"] { text-transform: none; }
+
+/* CLIENT CONTENT */
+.contact-method strong { color: var(--navy); font-size: .86rem; font-weight: 700; }
