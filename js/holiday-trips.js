@@ -412,11 +412,20 @@
     showDemoLabel: true,
     // Quick filters inside the Odisha section. Each one matches the trips listed.
     odishaPlaces: [
-      { name: "Konark", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag"] },
-      { name: "Chilika", trips: ["odisha-tour-5-days", "puri-konark-satapada", "odisha-vizag"] },
-      { name: "Bhubaneswar", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar"] },
-      { name: "Puri", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar", "jagannath-gangasagar"] },
-      { name: "Koraput", trips: ["koraput-tour"] }
+      { name: "Konark", image: P + "konark.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag"] },
+      { name: "Chilika", image: P + "chilika.jpg", trips: ["odisha-tour-5-days", "puri-konark-satapada", "odisha-vizag"] },
+      { name: "Bhubaneswar", image: P + "bhubaneswar.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar"] },
+      { name: "Puri", image: P + "puri.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar", "jagannath-gangasagar"] },
+      { name: "Koraput", image: P + "koraput.jpg", trips: ["koraput-tour"] },
+      { name: "Sundarban", image: P + "sundarban.jpg" },
+      { name: "Sonapur", image: P + "eco-sonapur-bahuda.jpg" },
+      { name: "Talamali", image: P + "eco-talamali-deomali.jpg" },
+      { name: "Kolab", image: P + "kolab.jpg" },
+      { name: "Kusumbandha", image: P + "eco-kusumbandha-palpala.jpg" },
+      { name: "Daringbadi", image: P + "daringbadi.jpg" },
+      { name: "Hirakud", image: P + "hirakud.jpg" },
+      { name: "Gopalpur", image: P + "gopalpur.jpg" },
+      { name: "Similipal", image: P + "similipal.jpg" }
     ],
     trips
   };

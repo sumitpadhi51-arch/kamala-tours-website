@@ -1,6 +1,6 @@
 // reviews.js: traveller reviews on Home (a slow row) and Testimonials (a grid), and the "Write a review" form.
 // Reviews come from js/reviews-data.js (approved ones with text) and from api/reviews.js (reviews visitors send with the form).
-// A review sent with the form shows on the page straight away. If the api cannot be reached, the form falls back to WhatsApp.
+// With the api working, a review sent with the form shows on the page straight away. Without it (not set up yet, or offline), the form opens WhatsApp instead.
 // Review text is always inserted with textContent, never innerHTML.
 
 (() => {
@@ -153,9 +153,14 @@
 
   // ---- Reviews other visitors have sent: added in front of the approved ones ----
   const refresh = () => { rebuildHome(); renderGrid(false); };
+  let apiReady = false;
   if (marquee || grid) {
     fetch("/api/reviews", { headers: { Accept: "application/json" } })
-      .then((response) => (response.ok ? response.json() : []))
+      .then((response) => {
+        apiReady = response.ok;
+        if (apiReady) showInstantCopy();
+        return response.ok ? response.json() : [];
+      })
       .then((list) => {
         const sent = (Array.isArray(list) ? list : []).filter(isShown);
         if (!sent.length) return;
@@ -179,6 +184,16 @@
   const ratingInputs = [...form.querySelectorAll("input[name='rating']")];
   const counter = form.querySelector("#review-count");
   const status = form.querySelector("#review-status");
+
+  // The page text describes the WhatsApp way. Once the api answers, it is changed to describe the instant way.
+  function showInstantCopy() {
+    const intro = document.querySelector("#write-review .review-write-copy p:not(.eyebrow)");
+    const button = form.querySelector(".review-submit");
+    const note = form.querySelector(".review-note");
+    if (intro) intro.textContent = "Tell us how your journey went. Your review appears on this page as soon as you send it.";
+    if (button) button.firstChild.textContent = "Send review ";
+    if (note) note.textContent = "Your review is saved and shown on this page straight away.";
+  }
 
   const showError = (key, message) => {
     const holder = form.querySelector(`[data-error-for="${key}"]`);
@@ -235,6 +250,22 @@
       return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
     };
 
+    const whatsappLink = (label) => {
+      const link = el("a", "", label);
+      link.href = whatsappUrl();
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      return link;
+    };
+
+    if (!apiReady) {
+      // Opened straight from the tap, so phones do not block the tab.
+      const popup = window.open(whatsappUrl(), "_blank");
+      if (popup) popup.opener = null;
+      else status.append(el("span", "", "Your browser blocked the WhatsApp tab. "), whatsappLink("Open WhatsApp with my review"));
+      return;
+    }
+
     const send = form.querySelector("button[type='submit']");
     if (send) send.disabled = true;
     status.replaceChildren(el("span", "", "Sending your review..."));
@@ -259,12 +290,8 @@
         status.replaceChildren();
         if (error.status === 429) { status.append(el("span", "", "You have sent a few reviews already. Please try again in an hour.")); return; }
         if (error.message === "links") { status.append(el("span", "", "Please remove web links from your review and send it again.")); return; }
-        // Not set up yet, offline, or a server problem: send it by WhatsApp instead.
-        const link = el("a", "", "Send my review on WhatsApp");
-        link.href = whatsappUrl();
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        status.append(el("span", "", "We could not post your review just now. "), link);
+        // A server problem: send it by WhatsApp instead.
+        status.append(el("span", "", "We could not post your review just now. "), whatsappLink("Send my review on WhatsApp"));
       })
       .finally(() => { if (send) send.disabled = false; });
   });

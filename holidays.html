@@ -134,29 +134,12 @@
     </div></section>
     <!-- END SECTION 02: PAGE BANNER -->
     <!-- ==================================================
-         SECTION 03: STICKY TRIP BAR
-         What it does: Jump links to each section, with trip counts. Sticks to the top after the banner.
-         Styles: css/holidays.css
-         Script: js/holidays.js (counts and the highlighted link)
-         ================================================== -->
-    <div class="trip-bar" id="trip-bar"><div class="hz-wrap"><nav class="trip-bar-nav" aria-label="Holiday sections">
-      <a href="#odisha">Odisha <span class="trip-bar-count" data-count="odisha"></span></a>
-      <a href="#domestic">Domestic <span class="trip-bar-count" data-count="domestic"></span></a>
-      <a href="#international">International <span class="trip-bar-count" data-count="international"></span></a>
-      <a href="#honeymoon">Honeymoon</a>
-      <a href="#corporate">Corporate</a>
-      <a href="#eco-retreat">Eco Retreat <span class="trip-bar-count" data-count="eco-retreat"></span></a>
-    </nav></div></div>
-    <!-- END SECTION 03: STICKY TRIP BAR -->
-    <!-- ==================================================
          SECTION 04: FILTERS AND SEARCH RESULTS
-         What it does: Duration and style filters, the result count, and one grid of matches while a search or filter is on
+         What it does: The result count and "Clear all", and one grid of matches while a search is on
          Styles: css/holidays.css
          Script: js/holidays.js
          ================================================== -->
     <section class="hz-tools" aria-label="Filter trips"><div class="hz-wrap">
-      <div class="hz-filter" role="group" aria-labelledby="filter-duration-label"><span class="hz-filter-label" id="filter-duration-label">Duration</span><div class="hz-chips" id="filter-duration"></div></div>
-      <div class="hz-filter" role="group" aria-labelledby="filter-style-label"><span class="hz-filter-label" id="filter-style-label">Style</span><div class="hz-chips" id="filter-style"></div></div>
       <div class="hz-status"><p class="hz-count" id="trip-count" role="status" aria-live="polite"></p><button class="hz-link" id="clear-all" type="button" hidden>Clear all</button></div>
       <noscript><p class="hz-noscript">The trip list needs JavaScript. Please <a href="contact.html#inquiry">send us an inquiry</a> and we will share trip details.</p></noscript>
     </div></section>
@@ -171,16 +154,14 @@
     <!-- END SECTION 04: FILTERS AND SEARCH RESULTS -->
     <!-- ==================================================
          SECTION 05: ODISHA (#odisha)
-         What it does: Odisha trips with place chips (Konark, Chilika, Bhubaneswar, Puri, Koraput)
+         What it does: One picture tile for each place in Odisha, six at first and the rest behind "View all places"
          Styles: css/holidays.css
          Script: js/holidays.js, js/inquiry.js
          ================================================== -->
     <section class="hz-section" id="odisha" aria-labelledby="odisha-title"><div class="hz-wrap">
       <div class="hz-head reveal"><div><p class="eyebrow">Closer to home</p><h2 id="odisha-title">Odisha <em>tours</em></h2></div><p class="hz-lede">Our speciality: temples, coast, lakes and hill country across Odisha.</p></div>
-      <div class="hz-places-row"><span class="hz-filter-label" id="places-label">Places</span><div class="hz-chips" id="odisha-places" role="group" aria-labelledby="places-label"></div></div>
-      <p class="hz-place-note" id="odisha-place-note" role="status" aria-live="polite"></p>
-      <div class="trip-grid" id="odisha-grid"></div>
-      <div class="trip-more"><button class="hz-more" id="odisha-more" type="button" data-category="odisha" aria-controls="odisha-grid" aria-expanded="false" hidden><span>View all trips</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button></div>
+      <div class="trip-grid" id="odisha-places"></div>
+      <div class="trip-more"><button class="hz-more" id="odisha-more" type="button" data-category="odisha" aria-controls="odisha-places" aria-expanded="false" hidden><span>View all places</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button></div>
     </div></section>
     <!-- END SECTION 05: ODISHA (#odisha) -->
     <!-- ==================================================

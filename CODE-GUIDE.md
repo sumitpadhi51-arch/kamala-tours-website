@@ -48,9 +48,8 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 | Section name | What it does | HTML id/class | CSS file | JS file |
 |---|---|---|---|---|
 | Page banner | Heading, trip search, popular-search buttons and three photo panels that jump to Odisha, Domestic and International | `.hz-hero`, `#hz-search`, `.hz-panel`, `[data-popular]` | `holidays-hero-eco.css`, `holidays.css`, `style.css` | `holidays.js` (search, counts), `holidays-hero-eco.js` (popular buttons) |
-| Sticky trip bar | Links with trip counts; highlights the section in view | `#trip-bar` | `holidays.css` | `holidays.js` |
-| Filters and results | Duration, style, "Clear all"; matches from all categories in one grid | `#filter-duration`, `#filter-style`, `#trip-results` | `holidays.css` | `holidays.js` |
-| Odisha | 13 trips plus place chips | `#odisha` | `holidays.css` | `holidays.js` |
+| Search results | Result count, "Clear all"; matches from all categories in one grid while the hero search is used | `#trip-count`, `#trip-results` | `holidays.css` | `holidays.js` |
+| Odisha | One picture tile per place, six at first and the rest behind "View all places"; names and photos are the `odishaPlaces` list in `js/holiday-trips.js` (add a place there to add a tile) | `#odisha-places` | `holidays.css` | `holidays.js` |
 | Domestic | 15 trips | `#domestic` | `holidays.css` | `holidays.js` |
 | International | 13 trips | `#international` | `holidays.css` | `holidays.js` |
 | Honeymoon | Feature section and a swipeable row of honeymoon-tagged trips | `#honeymoon` | `holidays.css` | `holidays.js`, `inquiry.js` |
@@ -133,11 +132,10 @@ The page is plain HTML. Its styles are in `css/services.css` (every rule starts 
 |---|---|---|---|---|
 | Photo credits | Licences for the local photos | `.section-pad` | `style.css` | none |
 
-### Ribbon, banner and Holiday bar notes
+### Ribbon and banner notes
 
 - **Home ribbon** (`.tour-wave`, `css/home-sections.css` block 03b): it is the wavy top edge of the navy Holiday Experiences section. `.tw-ground` must stay the same navy as `.packages-section`. The words move along `#tw-path` (`js/home-motion.js`).
 - **Closing banner**: `.closing-cta::before` is `position: fixed` and clipped by `clip-path: inset(0)`, so the photo stays still. This needs `<main>` to have no `transform` (see `css/animations.css`, `page-enter`). Do not use `background-attachment: fixed`: it fails on iPhones.
-- **Holiday bar** (`.trip-bar`): the border and shadow appear only when it sticks (`is-stuck`, set in `updateBarActive()` in `js/holidays.js`).
 
 ## Polish layer (end of `css/reviews.css`, `css/about.css` and `js/animations.js`; Home and About only)
 
@@ -168,7 +166,7 @@ Other facts: the About hero photo is now `puri-beach-sunrise.jpg` (Konark is alr
 
 Reviews sent with the form are stored in a free Upstash Redis database and shown straight away, with no approval step. The Vercel function `api/reviews.js` does this (`GET` lists, `POST` saves). It refuses links, limits one address to 3 reviews an hour and keeps the newest 200.
 
-- **One-time setup**: Vercel dashboard > your project > Storage (or Marketplace) > add Upstash Redis (free) and connect it to the project, then redeploy. This adds the settings the function reads (`KV_REST_API_URL` and `KV_REST_API_TOKEN`, or the `UPSTASH_REDIS_REST_*` names). Until then the function answers 503 and the form falls back to WhatsApp.
+- **One-time setup**: Vercel dashboard > your project > Storage (or Marketplace) > add Upstash Redis (free) and connect it to the project, then redeploy. This adds the settings the function reads (`KV_REST_API_URL` and `KV_REST_API_TOKEN`, or the `UPSTASH_REDIS_REST_*` names). Until then the function answers 503 and the form opens WhatsApp as before. Once the database is connected, the page text and the form switch to the instant way by themselves (no edit needed).
 - **Remove a review**: open the database in the Upstash console and delete it from the list `reviews:v1`.
 - **Reviews you add yourself** still go in `js/reviews-data.js` (`approved: true`).
 - The local preview (`python -m http.server`) has no api, so the form shows the WhatsApp fallback there.
@@ -179,7 +177,6 @@ Reviews sent with the form are stored in a free Upstash Redis database and shown
 - **Reviews database**: not connected yet. Steps are in "Visitor reviews" above. Until then the review form falls back to WhatsApp.
 - **Photos**: every photo is a local file. The Unsplash photos are in `assets/images/stock/` (named `<photo-id>-<width>.jpg`); `js/destinations.js` (`imageUrl`) and `js/holiday-trips.js` (`U`) build these names from the photo id. Credits stay on `photo-credits.html`.
 - **Logo**: `assets/logo/company-logo.png` is the 480px web copy (25 KB), also used as the tab icon and by the loading screen. The full-size original is in `kamala-photo-originals`.
-- **Koraput photo**: removed for low quality. `about.html` has an open circle (`.about-circle-empty`). To fill it, replace the `<span>` with `<img src="assets/images/places/<file>.jpg" alt="..." width="" height="" loading="lazy" decoding="async">` and delete the `about-circle-empty` class.
 - **Search files**: `robots.txt` and `sitemap.xml` are in the root. Add a line to `sitemap.xml` when a new page is added.
 - **Still outside the site**: Google Fonts, the About map (Leaflet from unpkg and OpenStreetMap tiles) and the Facebook link in `js/config.js` (still `facebook.com`; use the real page address).
 - **Preview**: `python -m http.server 8000` in this folder, then open `http://localhost:8000`. The reviews api does not exist there, so the review form shows its WhatsApp fallback.
