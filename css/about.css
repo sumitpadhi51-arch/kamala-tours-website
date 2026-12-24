@@ -437,3 +437,11 @@ html.motion-ready body[data-page="about"] .about-steps li:not(:last-child)::afte
 @media (prefers-reduced-motion: reduce) {
   body[data-page="about"] .about-ticker-row { animation: none; }
 }
+
+/* CLIENT CONTENT */
+#our-values { background: #e8f2fd; }
+#our-values .values-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+#our-values .about-card { display: block; }
+#our-values .values-commitment { margin: 28px 0 0; padding: 20px 24px; border-left: 4px solid var(--blue); border-radius: 12px; background: #fff; color: var(--navy); font-size: 1.05rem; }
+@media (max-width: 1023px) { #our-values .values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) { #our-values .values-grid { grid-template-columns: minmax(0, 1fr); } }

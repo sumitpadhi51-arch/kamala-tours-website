@@ -74,6 +74,21 @@
     dateInput.min = new Date(localToday.getTime() - offset * 60000).toISOString().slice(0, 10);
   }
 
+  // Return date is optional, but cannot be before the start date (ISO dates compare as text).
+  const returnInput = form?.querySelector('[name="returnDate"]');
+  if (dateInput && returnInput) {
+    const today = dateInput.min;
+    returnInput.min = today;
+    const checkReturn = () => {
+      returnInput.min = dateInput.value || today;
+      const early = returnInput.value && dateInput.value && returnInput.value < dateInput.value;
+      returnInput.setCustomValidity(early ? "Return date cannot be earlier than the travel start date." : "");
+      if (returnInput.checkValidity()) returnInput.removeAttribute("aria-invalid");
+    };
+    // Registered before the form's own input handler, so it sees the up-to-date validity.
+    ["input", "change"].forEach((type) => form.addEventListener(type, checkReturn));
+  }
+
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
     formMessage?.classList.remove("is-error", "is-success");
@@ -86,7 +101,7 @@
         invalidField.focus({ preventScroll: false });
       }
       if (formMessage) {
-        formMessage.textContent = "Please complete the required fields with valid details before continuing.";
+        formMessage.textContent = invalidField === returnInput ? returnInput.validationMessage : "Please complete the required fields with valid details before continuing.";
         formMessage.classList.add("is-error");
       }
       return;
@@ -102,6 +117,7 @@
       `Email: ${String(values.get("email")).trim()}`,
       `Destination: ${String(values.get("destination")).trim()}`,
       `Travel start date: ${String(values.get("travelDate"))}`,
+      ...(values.get("returnDate") ? [`Return date: ${values.get("returnDate")}`] : []),
       `Travellers: ${String(values.get("travellers"))}`,
       `Travel category: ${String(values.get("category"))}`
     ];

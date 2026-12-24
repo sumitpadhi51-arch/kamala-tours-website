@@ -37,6 +37,7 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 | Page banner | Heading, two buttons (Explore holidays, Plan your trip), Konark photo, plane that flies again and again, moving strip of place names (skips "Maldives" and "Darjeeling-Gangtok") | `.about-hero`, `.about-ticker` | `about.css` | `about.js` |
 | Who we are | Circle photos, text, three cards (guidance, mission, vision), four figures | `#who-we-are` | `about.css` | `about.js`, `about-data.js` |
 | Our story | Company history and a journey route | `#our-story` | `about.css` | `animations.js` |
+| Our values | Four value cards and the "Our commitment" line, between Our story and How it works | `#our-values` | `about.css` (CLIENT CONTENT) | `animations.js` |
 | How it works | Three steps joined by a line that draws itself | `#how-it-works` | `about.css` | `animations.js` |
 | Meet us | Light section: a map with both offices pinned and two equal office cards; choosing an office (or "Show on map") flies the map to it, "All offices" zooms back out | `#meet-us`, `#office-map` | `about.css` | `about.js`, `config.js` |
 | Closing call to action | Invitation to inquire. Photo stays still on scroll; change it with `--cta-photo` in `chrome.css` block 06 | `.closing-cta` | `style.css`, `chrome.css` | `inquiry.js` |
@@ -87,6 +88,7 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 - **Banner popular searches**: the buttons are in `holidays.html` (`data-popular="Puri"`). Use a word that matches a trip name, route or place.
 - **Add or edit a trip**: edit its entry in `js/holiday-trips.js`. Trips with `status: "itinerary"` show the day-by-day plan; `"enquiry"` trips show the summary.
 - **Add a photo**: put a JPEG (about 960px wide, under 250 KB) in `assets/images/places/`, set the trip's `image`, and add the credit to `photo-credits.html`. Trips with `image: null` show a branded placeholder. Do not reuse one photo on two cards. Photos are saved locally in `assets/images/places/`; a few banner and trip photos still load from Unsplash.
+- **"Also ask us about" chips**: under the Odisha and International buttons in `holidays.html`, for places with no tour card yet. Each chip is a button with `data-inquiry="NAME tour"`, which opens WhatsApp. Styles are in the CLIENT CONTENT block of `css/holidays.css`. They do not count as trips.
 - Menu links use the section ids (`#odisha`, `#domestic`, `#international`, `#honeymoon`, `#corporate`, `#eco-retreat`); keep them unchanged.
 - `.holiday-jump` and `.special-tour-*` in `style.css` are no longer used by this page.
 
@@ -100,7 +102,7 @@ The page is plain HTML. Its styles are in `css/services.css` (every rule starts 
 | Quick service bar | Icon links to each service; scrolls sideways on phones | `#service-bar` | `services.css` | none |
 | Bookings | Flight, Train, Hotel, Cruise cards (ids `service-flight-booking` and so on) | `#bookings`, `.svc-card` | `services.css` | `services-page.js` |
 | Documents | Passport and Visa panels, "Tell us" checklist, note about requirements | `#documents`, `.doc-panel` | `services.css` | `services-page.js` |
-| How it works | Three steps | `#how-it-works` | `services.css` | none |
+| How it works | Four steps | `#how-it-works` | `services.css` | none |
 | Planning note | Taj Mahal photo beside text | `.services-editorial` | `style.css`, `services.css` | none |
 | FAQ | Six questions (details/summary) | `#faq` | `services.css` | none |
 | Closing call to action | WhatsApp, call and inquiry links | `.closing-cta` | `style.css`, `services.css` | `inquiry.js` |
@@ -123,7 +125,7 @@ The page is plain HTML. Its styles are in `css/services.css` (every rule starts 
 | Section name | What it does | HTML id/class | CSS file | JS file |
 |---|---|---|---|---|
 | Page banner | Top banner and heading | `.page-hero-contact` | `style.css`, `responsive.css` | `animations.js` |
-| Inquiry form | Contact details and the form | `#inquiry`, `#booking-inquiry-form` | `style.css` | `inquiry.js` |
+| Inquiry form | Contact details (with GSTIN) and the form. The optional Return date cannot be before the start date and is added to the WhatsApp message only when filled in | `#inquiry`, `#booking-inquiry-form` | `style.css` | `inquiry.js` |
 | Offices | Addresses and map links | `.office-section` | `style.css` | none |
 
 ## Photo credits (`photo-credits.html`)
