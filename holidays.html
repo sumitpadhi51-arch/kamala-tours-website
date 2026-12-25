@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Logo loading screen: shown on the first page of a visit only (css/chrome.css block 07, js/animations.js) -->
-  <script>try{if(!sessionStorage.getItem("kte-loaded")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("has-loader")}catch(e){}</script>
+  <!-- Logo loading screen: shown on every page load (css/loader.css, js/loader.js) -->
+  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("has-loader")}catch(e){}</script>
   <meta name="theme-color" content="#102050">
   <title>Domestic &amp; International Tour Packages | Kamala Tours</title>
   <meta name="description" content="Discover Odisha, Kashmir, Kerala, Himachal, Thailand, Dubai and other exciting holiday destinations with Kamala Tours And Event.">
@@ -16,12 +16,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.kamalatoursandevents.in/holidays.html">
   <link rel="icon" type="image/png" href="assets/logo/company-logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Kaushan+Script&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/chrome.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <script src="js/loader.js" defer></script>
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/holidays.css">
   <link rel="stylesheet" href="css/holidays-hero-eco.css">
@@ -42,6 +43,7 @@
   <script src="js/holiday-details.js" defer></script>
 </head>
 <body data-page="holidays">
+  <div class="kte-loader" id="kte-loader" aria-hidden="true"><div class="kte"><div class="kte-logo"></div><div class="kte-plane"><div class="kte-turn"></div><div class="kte-rest"></div></div></div></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <!-- ==================================================
        SECTION 01: HEADER
@@ -92,9 +94,9 @@
         <p class="hz-hero-lead">Discover amazing destinations across India and around the world. From peaceful hill stations and beautiful beaches to cultural destinations and international adventures, find the perfect holiday for your next getaway.</p>
       </div>
       <div class="hz-panels">
-        <a class="hz-panel" href="#odisha"><img src="assets/images/places/konark.jpg" alt="" width="960" height="687" fetchpriority="high"><span class="hz-panel-text"><strong>Odisha</strong><span><span data-count="odisha">13</span> trips</span></span></a>
-        <a class="hz-panel" href="#domestic"><img src="assets/images/stock/1598091383021-15ddea10925d-700x1000.jpg" alt="" width="700" height="1000"><span class="hz-panel-text"><strong>Across India</strong><span><span data-count="domestic">15</span> trips</span></span></a>
-        <a class="hz-panel" href="#international"><img src="assets/images/stock/1537996194471-e657df975ab4-700x1000.jpg" alt="" width="700" height="1000"><span class="hz-panel-text"><strong>Abroad</strong><span><span data-count="international">13</span> trips</span></span></a>
+        <a class="hz-panel" href="#odisha"><img src="assets/images/places/konark.jpg" srcset="assets/images/places/konark-600w.webp 600w, assets/images/places/konark-900w.webp 900w, assets/images/places/konark-960w.webp 960w" sizes="(max-width: 760px) 92vw, 33vw" alt="" width="960" height="687" fetchpriority="high"><span class="hz-panel-text"><strong>Odisha</strong><span><span data-count="odisha">13</span> trips</span></span></a>
+        <a class="hz-panel" href="#domestic"><img src="assets/images/stock/1598091383021-15ddea10925d-700x1000.jpg" srcset="assets/images/stock/1598091383021-15ddea10925d-700x1000-600w.webp 600w, assets/images/stock/1598091383021-15ddea10925d-700x1000-700w.webp 700w" sizes="(max-width: 760px) 92vw, 33vw" alt="" width="700" height="1000"><span class="hz-panel-text"><strong>Across India</strong><span><span data-count="domestic">15</span> trips</span></span></a>
+        <a class="hz-panel" href="#international"><img src="assets/images/stock/1537996194471-e657df975ab4-700x1000.jpg" srcset="assets/images/stock/1537996194471-e657df975ab4-700x1000-600w.webp 600w, assets/images/stock/1537996194471-e657df975ab4-700x1000-700w.webp 700w" sizes="(max-width: 760px) 92vw, 33vw" alt="" width="700" height="1000"><span class="hz-panel-text"><strong>Abroad</strong><span><span data-count="international">13</span> trips</span></span></a>
       </div>
       <div class="hf-stage" id="hf-stage">
         <div class="hf-board" aria-hidden="true"></div>
@@ -108,7 +110,7 @@
                   <p class="hf-route"><span>Bhubaneswar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg><span data-hf="to">Srinagar</span></p>
                 </div>
               </div>
-              <div class="hf-photo"><img data-hf="photo" src="assets/images/stock/1598091383021-15ddea10925d-900.jpg" alt="" width="900" height="600"></div>
+              <div class="hf-photo"><img data-hf="photo" src="assets/images/stock/1598091383021-15ddea10925d-900.jpg" srcset="assets/images/stock/1598091383021-15ddea10925d-900-600w.webp 600w, assets/images/stock/1598091383021-15ddea10925d-900-900w.webp 900w" sizes="(max-width: 760px) 92vw, 600px" alt="" width="900" height="600"></div>
               <dl class="hf-meta">
                 <div><dt>Duration</dt><dd data-hf="duration">4N / 5D</dd></div>
                 <div><dt>Stops</dt><dd data-hf="stops">3 stops</dd></div>
@@ -205,7 +207,7 @@
           <p>Make your honeymoon more special with romantic destinations, beautiful accommodations and memorable experiences.</p>
           <button class="button button-light" type="button" data-inquiry="honeymoon tour">Plan a honeymoon <span aria-hidden="true">↗</span></button>
         </div>
-        <figure class="hz-honey-photo reveal"><img src="assets/images/places/honeymoon.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"></figure>
+        <figure class="hz-honey-photo reveal"><img src="assets/images/places/honeymoon.jpg" srcset="assets/images/places/honeymoon-600w.webp 600w, assets/images/places/honeymoon-736w.webp 736w" sizes="(max-width: 760px) 92vw, 600px" alt="" width="1200" height="800" loading="lazy" decoding="async"></figure>
       </div>
       <div class="hz-row-head"><h3>Honeymoon trips <span class="hz-row-count" data-count="honeymoon"></span></h3><div class="hz-arrows"><button type="button" id="honeymoon-prev" aria-label="Previous honeymoon trips"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m15 6-6 6 6 6"/></svg></button><button type="button" id="honeymoon-next" aria-label="Next honeymoon trips"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg></button></div></div>
       <div class="hz-row" id="honeymoon-row" role="group" aria-label="Honeymoon trips, swipe or use the arrows"></div>
@@ -221,9 +223,9 @@
       <div class="hz-head reveal"><div><p class="eyebrow">Travel together</p><h2 id="corporate-title">Corporate <em>tours</em></h2></div><div class="hz-lede"><p>We assist organisations, companies, institutions and corporate groups with travel planning and arrangements.</p><p>Destinations / options: Corporate conferences • Business travel • MICE travel • Team outings • Educational tours • Group holiday packages</p></div></div>
       <!-- Polaroid scrapbook. Swap a photo by changing its src. Styles: css/holiday-scrapbook.css -->
       <div class="scrap">
-        <figure class="scrap-photo scrap-left" tabindex="0"><img src="assets/images/places/group-street-selfie.jpg" alt="Travellers standing together on a city pavement" width="1200" height="1050" loading="lazy" decoding="async"><figcaption>city days</figcaption></figure>
-        <figure class="scrap-photo scrap-mid" tabindex="0"><img src="assets/images/places/group-trip-selfie.jpg" alt="A traveller takes a selfie in front of a large tour group" width="1200" height="1050" loading="lazy" decoding="async"><figcaption>all of us!</figcaption></figure>
-        <figure class="scrap-photo scrap-right" tabindex="0"><img src="assets/images/places/corporate-trip.jpeg" alt="A group cheering on a beach with limestone cliffs behind" width="1308" height="736" loading="lazy" decoding="async"><figcaption>beach break</figcaption></figure>
+        <figure class="scrap-photo scrap-left" tabindex="0"><img src="assets/images/places/group-street-selfie.jpg" srcset="assets/images/places/group-street-selfie-600w.webp 600w, assets/images/places/group-street-selfie-900w.webp 900w, assets/images/places/group-street-selfie-1200w.webp 1200w" sizes="(max-width: 650px) 60vw, 330px" alt="Travellers standing together on a city pavement" width="1200" height="1050" loading="lazy" decoding="async"><figcaption>city days</figcaption></figure>
+        <figure class="scrap-photo scrap-mid" tabindex="0"><img src="assets/images/places/group-trip-selfie.jpg" srcset="assets/images/places/group-trip-selfie-600w.webp 600w, assets/images/places/group-trip-selfie-900w.webp 900w, assets/images/places/group-trip-selfie-1200w.webp 1200w" sizes="(max-width: 650px) 60vw, 330px" alt="A traveller takes a selfie in front of a large tour group" width="1200" height="1050" loading="lazy" decoding="async"><figcaption>all of us!</figcaption></figure>
+        <figure class="scrap-photo scrap-right" tabindex="0"><img src="assets/images/places/corporate-trip.jpeg" srcset="assets/images/places/corporate-trip-600w.webp 600w, assets/images/places/corporate-trip-900w.webp 900w, assets/images/places/corporate-trip-1200w.webp 1200w" sizes="(max-width: 650px) 60vw, 330px" alt="A group cheering on a beach with limestone cliffs behind" width="1308" height="736" loading="lazy" decoding="async"><figcaption>beach break</figcaption></figure>
         <span class="scrap-deco scrap-note" aria-hidden="true">let’s go!</span>
         <img class="scrap-deco scrap-route" src="assets/images/scrapbook/route.svg" alt="" width="300" height="110" loading="lazy">
         <img class="scrap-deco scrap-ticket" src="assets/images/scrapbook/ticket.svg" alt="" width="210" height="100" loading="lazy">
