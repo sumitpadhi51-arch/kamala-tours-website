@@ -76,11 +76,12 @@ body[data-page="home"] .discover-copy > p:not(.eyebrow) { max-width:52ch; color:
 body[data-page="home"] .discover-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
 body[data-page="home"] .discover-actions .button-outline { color:var(--navy); background:transparent; border-color:var(--navy); }
 body[data-page="home"] .discover-actions .button-outline:hover { color:#fff; background:var(--navy); }
-body[data-page="home"] .discover-figures { display:grid; grid-template-columns:max-content minmax(0,1fr); align-content:center; gap:20px 16px; margin:0; padding:6px clamp(24px,3.4vw,48px); border-left:1px solid var(--line); list-style:none; }
-body[data-page="home"] .discover-figures li { display:grid; grid-column:1 / -1; grid-template-columns:subgrid; align-items:baseline; }
-body[data-page="home"] .discover-figures strong { min-width:2.4ch; color:var(--navy); font:800 clamp(2rem,3.2vw,2.9rem)/1.1 var(--font-display); text-align:right; }
-body[data-page="home"] .discover-figures li > span { color:var(--ink); font-weight:700; }
-body[data-page="home"] .discover-figures small { grid-column:2; color:var(--muted); font-size:.875rem; line-height:1.4; }
+body[data-page="home"] .discover-figures { display:flex; flex-direction:column; justify-content:center; align-self:stretch; margin:0; padding:0 clamp(24px,3.4vw,48px); border-left:1px solid var(--line); list-style:none; }
+body[data-page="home"] .discover-figures li { padding-block:22px; }
+body[data-page="home"] .discover-figures li + li { border-top:1px solid var(--line); }
+body[data-page="home"] .discover-figures strong { display:block; color:var(--navy); font:800 clamp(2rem,3.2vw,2.9rem)/1.1 var(--font-display); }
+body[data-page="home"] .discover-figures li > span { display:block; margin-top:6px; color:var(--ink); font-weight:700; }
+body[data-page="home"] .discover-figures small { display:block; margin-top:2px; color:var(--muted); font-size:.875rem; line-height:1.4; }
 body[data-page="home"] .discover-figures .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 
 /* =========================================
@@ -89,12 +90,6 @@ body[data-page="home"] .discover-figures .visually-hidden { position:absolute; w
 ========================================= */
 body[data-page="home"] .intro { padding-bottom:0; overflow-x:clip; }
 body[data-page="home"] .tour-wave { position:relative; left:50%; width:100vw; margin:clamp(20px,3vw,44px) 0 -1px -50vw; }
-body[data-page="home"] .tw-svg { display:block; width:100%; height:max(84px,8.34vw); overflow:visible; }
-body[data-page="home"] .tour-wave .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-body[data-page="home"] .tw-ground { fill:#0b1636; } /* same navy as .packages-section */
-body[data-page="home"] .tw-band { fill:none; stroke:url(#tw-grad); stroke-width:52; }
-body[data-page="home"] .tw-trim { fill:none; stroke:#9bd8ff; stroke-width:3; }
-body[data-page="home"] .tw-text { fill:#fff; font-family:var(--font-display); font-size:22px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; white-space:pre; }
 
 /* =========================================
    03. DESTINATIONS
@@ -241,10 +236,8 @@ body[data-page="home"] .slide-controls button:focus-visible { outline:3px solid 
 @media (max-width:1023px) {
   body[data-page="home"] .discover-mosaic { grid-template-rows:minmax(0,.62fr) minmax(0,1fr); height:clamp(480px,66vw,560px); }
   body[data-page="home"] .discover-card { grid-template-columns:minmax(0,1fr); padding-bottom:clamp(24px,3.4vw,36px); }
-  body[data-page="home"] .discover-figures { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:24px clamp(24px,3.4vw,48px) 0; padding:22px 0 0; border-left:0; border-top:1px solid var(--line); }
-  body[data-page="home"] .discover-figures li { display:block; grid-column:auto; }
-  body[data-page="home"] .discover-figures strong { display:block; text-align:left; }
-  body[data-page="home"] .discover-figures li > span { display:block; }
+  body[data-page="home"] .discover-figures { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:24px clamp(24px,3.4vw,48px) 0; padding:22px 0 0; border-left:0; border-top:1px solid var(--line); }
+  body[data-page="home"] .discover-figures li, body[data-page="home"] .discover-figures li + li { padding:0; border-top:0; }
 }
 @media (max-width:650px) {
   body[data-page="home"] .discover-wrap { --ov:0px; }
