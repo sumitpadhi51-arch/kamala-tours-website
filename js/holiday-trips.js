@@ -272,7 +272,7 @@
       ],
       inclusions: CAR_INCLUDES, exclusions: CAR_EXCLUDES, notes: []
     },
-    { id: "goa", category: "domestic", status: "enquiry", name: "Goa", ...demo(14000), image: P + "goa-palolem.jpg", tags: ["beach", "honeymoon"], route: ["Goa"], summary: "A coastal break with time for beaches, markets and quiet evenings." },
+    { id: "goa", category: "domestic", status: "enquiry", name: "Goa", ...demo(14000), image: P + "goa-boats.jpg", tags: ["beach", "honeymoon"], route: ["Goa"], summary: "A coastal break with time for beaches, markets and quiet evenings." },
     { id: "andaman", category: "domestic", status: "enquiry", name: "Andaman", ...demo(29000), image: P + "andaman.jpg", tags: ["beach"], route: ["Andaman Islands"], summary: "Clear water, forested islands and long beaches." },
     { id: "lakshadweep", category: "domestic", status: "enquiry", name: "Lakshadweep", ...demo(34000), image: P + "lakshadweep.jpg", tags: ["beach"], route: ["Lakshadweep"], summary: "Quiet coral islands surrounded by clear lagoons." },
     { id: "sikkim", category: "domestic", status: "enquiry", name: "Sikkim", ...demo(22500), image: P + "sikkim.jpg", tags: ["mountains"], route: ["Sikkim"], summary: "Mountain scenery, monasteries and high-altitude lakes." },
@@ -365,7 +365,7 @@
     }),
     ecoRetreat({
       id: "eco-sonapur", name: "Sonapur Eco Retreat", route: ["Sonapur"], district: "Ganjam", tags: ["nature", "beach"],
-      image: P + "eco-sonapur-bahuda.jpg", photoNote: "Bahuda River",
+      image: P + "sonapur-beach.jpg", photoNote: "Bahuda River",
       summary: "A quiet Blue Flag beach where the Bahuda River meets the Bay of Bengal.",
       places: [["Sonapur Beach", "At the retreat"], ["Gopalpur-on-Sea", "43 km"], ["Tampara Lake", "48 km"], ["Tara Tarini Temple", "61 km"], ["Rushikulya River Mouth", "61 km"], ["Taptapani Hot Springs", "75 km"]]
     }),
@@ -383,7 +383,7 @@
     }),
     ecoRetreat({
       id: "eco-kusumbandha", name: "Kusumbandha Eco Retreat", route: ["Kusumbandha"], district: "Mayurbhanj", tags: ["nature", "wildlife"],
-      image: P + "eco-kusumbandha-palpala.jpg", photoNote: "Palpala River, Similipal",
+      image: P + "kusumbandha-valley.jpg", photoNote: "Palpala River, Similipal",
       summary: "Forest and green valleys beside Similipal, home to tigers and elephants.",
       places: [["Similipal Tiger Reserve", "10 km"], ["Barehipani Waterfall", "55 km"], ["Joranda Waterfall", "60 km"], ["Kichakeswari Temple, Khiching", "65 km"]]
     }),
@@ -395,13 +395,13 @@
     }),
     ecoRetreat({
       id: "eco-daringbadi", name: "Daringbadi Eco Retreat", route: ["Daringbadi"], district: "Kandhamal", tags: ["nature", "mountains"],
-      image: P + "daringbadi.jpg", photoNote: "Daringbadi hills",
+      image: P + "daringbadi-hills.jpg", photoNote: "Daringbadi hills",
       summary: "Pine forest, coffee gardens and cool hill weather in the Eastern Ghats.",
       places: [["Hill View Park & Nature Park", "450 m"], ["Coffee & Spice Garden", "3 km"], ["Pine Forest", "3 km"], ["Midubanda Waterfall", "17 km"], ["Lovers Point (Ludubanda)", "18 km"], ["Mandasaru Gorge", "29 km"]]
     }),
     ecoRetreat({
       id: "eco-hirakud", name: "Hirakud Eco Retreat", route: ["Hirakud"], district: "Sambalpur", tags: ["nature"],
-      image: P + "hirakud.jpg", photoNote: "Hirakud reservoir",
+      image: P + "hirakud-dam.jpg", photoNote: "Hirakud reservoir",
       summary: "Wide reservoir views and sunsets beside one of the longest earthen dams.",
       places: [["Samaleswari Temple, Sambalpur", "17 km"], ["Hirakud Dam", "19 km"], ["Ghanteswari Temple", "31 km"], ["Leaning Temple of Huma", "44 km"], ["Debrigarh Wildlife Sanctuary", "45 km"]]
     })
@@ -416,13 +416,13 @@
       { name: "Bhubaneswar", image: P + "bhubaneswar-lingaraj.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar"], overview: "The temple city of Odisha, known for the Lingaraj and Mukteswar temples and the rock-cut Khandagiri and Udayagiri caves." },
       { name: "Puri", image: P + "puri-collage.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar", "jagannath-gangasagar"], overview: "A seaside pilgrim town known for the Jagannath Temple, its golden beach and the craft village of Raghurajpur nearby." },
       { name: "Koraput", image: P + "koraput-temple.jpg", trips: ["koraput-tour"], includes: ["Talamali", "Kolab"], overview: "Green hills, waterfalls and tribal heritage in southern Odisha, with Deomali, Talamali and the Kolab reservoir to explore." },
-      { name: "Sundarban", region: "West Bengal", image: P + "sundarban.jpg", overview: "Mangrove forests, tidal creeks and quiet river shores for travellers who enjoy nature." },
-      { name: "Sonapur", image: P + "eco-sonapur-bahuda.jpg", overview: "A quiet beach where the Bahuda River meets the Bay of Bengal." },
-      { name: "Kusumbandha", image: P + "eco-kusumbandha-palpala.jpg", overview: "Forest and green valleys beside Similipal in Mayurbhanj." },
-      { name: "Daringbadi", image: P + "daringbadi.jpg", overview: "Pine forest, coffee gardens and cool hill weather in the Eastern Ghats." },
-      { name: "Hirakud", image: P + "hirakud.jpg", overview: "Wide reservoir views and sunsets beside one of the longest earthen dams." },
-      { name: "Gopalpur", image: P + "gopalpur.jpg", overview: "A relaxed beach town on the southern coast of Odisha, good for sea air and slow evenings." },
-      { name: "Similipal", image: P + "similipal.jpg", overview: "A large forest reserve in Mayurbhanj with waterfalls, hills and wildlife including tigers and elephants." }
+      { name: "Sundarban", region: "West Bengal", image: P + "sundarban-tiger.jpg", overview: "Mangrove forests, tidal creeks and quiet river shores for travellers who enjoy nature." },
+      { name: "Sonapur", image: P + "sonapur-beach.jpg", overview: "A quiet beach where the Bahuda River meets the Bay of Bengal." },
+      { name: "Kusumbandha", image: P + "kusumbandha-valley.jpg", overview: "Forest and green valleys beside Similipal in Mayurbhanj." },
+      { name: "Daringbadi", image: P + "daringbadi-hills.jpg", overview: "Pine forest, coffee gardens and cool hill weather in the Eastern Ghats." },
+      { name: "Hirakud", image: P + "hirakud-dam.jpg", overview: "Wide reservoir views and sunsets beside one of the longest earthen dams." },
+      { name: "Gopalpur", image: P + "gopalpur-sign.jpg", overview: "A relaxed beach town on the southern coast of Odisha, good for sea air and slow evenings." },
+      { name: "Similipal", image: P + "similipal-tiger.jpg", overview: "A large forest reserve in Mayurbhanj with waterfalls, hills and wildlife including tigers and elephants." }
     ],
     trips
   };
