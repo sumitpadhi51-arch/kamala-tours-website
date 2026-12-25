@@ -275,17 +275,6 @@
 
 })();
 
-// Logo loading screen: ends it when the page has loaded (never before 0.7s, so the logo can be seen) and remembers it for this visit.
-// The CSS ends it by itself after 1.2s, so a slow page or a failed script never leaves it on screen.
-(() => {
-  const root = document.documentElement;
-  if (!root.classList.contains("has-loader")) return;
-  try { sessionStorage.setItem("kte-loaded", "1"); } catch (error) { /* private mode: it just shows again */ }
-  const finish = () => window.setTimeout(() => root.classList.add("loader-done"), Math.max(0, 700 - performance.now()));
-  if (document.readyState === "complete") finish();
-  else window.addEventListener("load", finish, { once: true });
-})();
-
 // Wavy ribbon (Home and About).
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
