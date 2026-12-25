@@ -62,7 +62,11 @@
     set("stub-d", trip.days ? `${trip.days}D` : "");
     set("stub-n", trip.nights != null ? `${trip.nights} ${trip.nights === 1 ? "NIGHT" : "NIGHTS"}` : "");
     const img = $('[data-hf="photo"]', root);
-    if (img) img.src = trip.image;
+    if (img) {
+      Object.assign(img, window.photoSet(trip.image, "(max-width: 760px) 92vw, 600px"));
+      if (!window.photoSet(trip.image).srcset) img.removeAttribute("srcset");
+      img.src = trip.image;
+    }
   };
 
   // =========================================
@@ -94,13 +98,14 @@
       .then((json) => { cache.land = json.rings || []; cache.landState = "ok"; })
       .catch(() => { cache.landState = "fail"; });
   };
+  const filmPhoto = (key) => FILM[key].photo.replace(/\.jpg$/, window.matchMedia("(max-width: 760px)").matches ? "-phone.webp" : "-1600w.webp");
   const loadPhoto = (key) => {
     if (cache.photos[key]) return cache.photos[key];
     const entry = { img: new Image(), state: "loading" };
     entry.img.decoding = "async";
     entry.img.onload = () => { entry.state = "ok"; };
     entry.img.onerror = () => { entry.state = "fail"; };
-    entry.img.src = FILM[key].photo;
+    entry.img.src = filmPhoto(key);
     cache.photos[key] = entry;
     return entry;
   };
@@ -131,6 +136,7 @@
     film.frames += 1;
     film.elapsed += dt;
     film.t = Math.min(LENGTH, film.t + dt * film.speed);
+    if (film.t > 3) loadPhoto(nextKey()); // the next trip's photo arrives during this film
     render(film.t);
     if (film.t >= LENGTH) { recordFps(); stopWork(); sync(); }
   };
@@ -603,7 +609,6 @@
     // The map and this trip's photo are needed now; the next trip's photo is fetched in the background.
     loadLand();
     loadPhoto(key);
-    loadPhoto(nextKey());
 
     // Content for this trip.
     el.title.textContent = `Flight preview: ${START.name} to ${FILM[key].to.name}`;
@@ -615,7 +620,7 @@
     fillTicket(copy, key);
     el.s1stack.append(copy);
     el.s1board.innerHTML = board ? board.innerHTML : "";
-    el.photoImg.src = FILM[key].photo;
+    el.photoImg.src = filmPhoto(key);
     fillPanel(key);
 
     // Stars: fewer on phones.

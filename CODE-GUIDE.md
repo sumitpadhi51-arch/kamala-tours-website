@@ -180,7 +180,7 @@ Reviews sent with the form are stored in a free Upstash Redis database and shown
 - **Photos**: every photo is a local file. The Unsplash photos are in `assets/images/stock/` (named `<photo-id>-<width>.jpg`); `js/destinations.js` (`imageUrl`) and `js/holiday-trips.js` (`U`) build these names from the photo id. Credits stay on `photo-credits.html`.
 - **Logo**: `assets/logo/company-logo.png` is the 480px web copy (25 KB), also used as the tab icon and by the loading screen. The full-size original is in `kamala-photo-originals`.
 - **Search files**: `robots.txt` and `sitemap.xml` are in the root. Add a line to `sitemap.xml` when a new page is added.
-- **Still outside the site**: Google Fonts and the About map (Leaflet from unpkg and OpenStreetMap tiles).
+- **Still outside the site**: the About map (Leaflet from unpkg and OpenStreetMap tiles).
 - **Preview**: `python -m http.server 8000` in this folder, then open `http://localhost:8000`. The reviews api does not exist there, so the review form shows its WhatsApp fallback.
 
 ## Where do I change...?
@@ -210,7 +210,20 @@ Reviews sent with the form are stored in a free Upstash Redis database and shown
 | Discover photos and figures | The Discover section of `index.html`. The 41 Tours and 8 Eco Retreats figures must match `js/holiday-trips.js`; update them there if trips change. |
 | Local photos | `assets/images/places/`, listed in `PHOTOS` in `js/destinations.js`. Add the licence to `photo-credits.html`. |
 | Colours | `css/style.css` (Global styles holds the logo palette for every page). Some colours are typed directly into individual rules. |
-| Fonts | The Google Fonts link at the top of every HTML file, and `--font-...` in `css/style.css` (Global styles). |
+| Fonts | Files in `assets/fonts/`, the `@font-face` lines at the top of `css/style.css`, two preload tags in every HTML file, and `--font-...` in `css/style.css` (Global styles). |
 | Auto-advance speed (Explore destinations) | `AUTO_MS` in the "Gentle auto-advance" part of `js/home-sections.js` (5000 = 5 seconds). It pauses on hover, touch and focus, and is off with reduced motion. |
 | Slide speed (Holiday experiences cards) | `SLIDE_MS` in `js/home-sections.js` (4000 = 4 seconds). On desktop the panels never change size: `css/home-sections.css` shows each as a slice with `clip-path`, and `OPEN` and `GAP` in the script set the open width and spacing. |
 | Slide speed (hero) | `ROTATION_MS` in `js/main.js`. |
+
+## Smaller photo copies
+
+The pages load WebP copies that sit beside each photo: `name-600w.webp`, `name-900w.webp` and so on, plus `name-phone.webp` (a centre crop) for the Home hero and banner photos. The originals are kept.
+
+- `window.PHOTO_COPIES` in `js/config.js` lists the widths of each copy. Scripts add `srcset` with `photoAttrs()`; the HTML files carry `srcset` and `sizes` directly.
+- **A new or replaced photo needs a new file name.** A photo with no copies still works: use it without `srcset`.
+- If you change a `src` in the HTML, change or remove its `srcset` too, or the old photo keeps showing.
+- Banner photos are named twice, for wide screens and for 760px and below (`css/style.css`, `css/chrome.css`). The Home hero is also named in the two preload tags in `index.html`.
+
+## Browser caching (`vercel.json`)
+
+Browsers keep files in `assets/images/places`, `stock`, `services` and `assets/fonts` for 30 days without asking again. So **a replaced photo or font needs a new file name**, or visitors keep seeing the old one. HTML, CSS, JavaScript and the logo are not cached this way, so their updates show at once.

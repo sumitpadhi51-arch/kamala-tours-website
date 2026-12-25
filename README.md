@@ -85,7 +85,7 @@ The form validates required fields in the browser and opens WhatsApp at the offi
 
 ## Images and external dependencies
 
-All photography is stored in `assets/`. The display fonts are loaded from Google Fonts, and the About page map uses Leaflet and OpenStreetMap tiles. The only backend is the optional reviews function in `api/reviews.js` (see `CODE-GUIDE.md`).
+All photography is stored in `assets/`. The display fonts are in `assets/fonts/`, and the About page map uses Leaflet and OpenStreetMap tiles. The only backend is the optional reviews function in `api/reviews.js` (see `CODE-GUIDE.md`).
 
 ## Deploy
 

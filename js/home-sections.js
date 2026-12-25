@@ -341,7 +341,7 @@
       const href = experience.href || tripHref(experience.name);
       return `
       <article class="experience-panel reveal${index === 0 ? " is-open" : ""}" style="--reveal-delay:${index * 100}ms" data-card-href="${href}">
-        <img src="${escapeHtml(experience.image || "")}" alt="${escapeHtml(experience.name)} experience" width="1100" height="850" loading="lazy" decoding="async">
+        <img src="${escapeHtml(experience.image || "")}"${window.photoAttrs(experience.image, "(max-width: 760px) 80vw, 600px")} alt="${escapeHtml(experience.name)} experience" width="1100" height="850" loading="lazy" decoding="async">
         <div class="experience-panel-copy">
           <span class="experience-tag">${escapeHtml(experience.tag)}</span>
           <div class="experience-panel-more"><p>${escapeHtml(experience.description)}</p></div>

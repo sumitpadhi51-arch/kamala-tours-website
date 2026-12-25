@@ -74,7 +74,7 @@
   // A photo, or a clean branded block when the trip has no photo yet.
   const placeholderHtml = (trip) => `<div class="trip-ph" aria-hidden="true">${ICON.compass}<span>${esc(placeName(trip))}</span></div>`;
   const mediaHtml = (trip, eager = false) => trip.image
-    ? `<img src="${esc(trip.image)}" alt="" width="900" height="600" loading="${eager ? "eager" : "lazy"}" decoding="async">`
+    ? `<img src="${esc(trip.image)}"${window.photoAttrs(trip.image, "(max-width: 760px) 92vw, 420px")} alt="" width="900" height="600" loading="${eager ? "eager" : "lazy"}" decoding="async">`
     : placeholderHtml(trip);
   // A photo that fails to load is swapped for the same block, so no card shows a broken image.
   document.addEventListener("error", (event) => {
@@ -103,7 +103,7 @@
       const place = hasRoute(trip) ? trip.route.map(esc).join(" → ") : (trip.district ? `${esc(trip.district)} district` : "");
       return `<div class="tilt-wrap${options.reveal ? " hz-reveal" : ""}"${delay}>
       <article class="trip-card trip-card--tile tilt-card" data-trip="${esc(trip.id)}">
-        <div class="tilt-photo">${trip.image ? `<img src="${esc(trip.image)}" alt="${esc(trip.name)}${trip.route && trip.route[0] && trip.route[0] !== trip.name ? `, ${esc(trip.route[0])}` : ""}" width="900" height="600" loading="lazy" decoding="async">` : placeholderHtml(trip)}</div>
+        <div class="tilt-photo">${trip.image ? `<img src="${esc(trip.image)}"${window.photoAttrs(trip.image, "(max-width: 760px) 92vw, 420px")} alt="${esc(trip.name)}${trip.route && trip.route[0] && trip.route[0] !== trip.name ? `, ${esc(trip.route[0])}` : ""}" width="900" height="600" loading="lazy" decoding="async">` : placeholderHtml(trip)}</div>
         <div class="tilt-shade" aria-hidden="true"></div>
         <div class="tilt-glow" aria-hidden="true"></div>
         <div class="tilt-top">
@@ -141,7 +141,7 @@
     const hasPlan = trip.status === "itinerary" && Array.isArray(trip.itinerary) && trip.itinerary.length > 0;
     const parts = [];
     parts.push(`<header class="trip-hero" data-trip="${esc(trip.id)}">
-      <div class="trip-hero-media">${trip.image ? `<img src="${esc(trip.image)}" alt="" width="1200" height="600" data-trip-id="${esc(trip.id)}">` : placeholderHtml(trip)}</div>
+      <div class="trip-hero-media">${trip.image ? `<img src="${esc(trip.image)}"${window.photoAttrs(trip.image, "(max-width: 900px) 100vw, 900px")} alt="" width="1200" height="600" data-trip-id="${esc(trip.id)}">` : placeholderHtml(trip)}</div>
       <div class="trip-hero-copy">
         <p class="trip-hero-cat">${esc(trip.region || CATEGORY_LABEL[trip.category] || "")}</p>
         <h2 id="trip-dialog-title">${esc(trip.name)}</h2>
@@ -241,7 +241,7 @@
     }
     placesHost.innerHTML = shown.map((place, index) => `<div class="tilt-wrap hz-reveal" style="--d:${(index % 3) * 80}ms">
       <article class="trip-card trip-card--tile tilt-card" data-trip="${esc(place.id)}">
-        <div class="tilt-photo">${place.image ? `<img src="${esc(place.image)}" alt="${esc(place.name)}, ${esc(place.region)}" width="900" height="600" loading="lazy" decoding="async">` : ""}</div>
+        <div class="tilt-photo">${place.image ? `<img src="${esc(place.image)}"${window.photoAttrs(place.image, "(max-width: 760px) 92vw, 420px")} alt="${esc(place.name)}, ${esc(place.region)}" width="900" height="600" loading="lazy" decoding="async">` : ""}</div>
         <div class="tilt-shade" aria-hidden="true"></div>
         <div class="tilt-glow" aria-hidden="true"></div>
         <div class="tilt-top">
