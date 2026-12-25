@@ -35,7 +35,7 @@
     briefcase: '<rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V4h8v3M3 12h18m-11 0v2h4v-2"></path>',
     ship: '<path d="M3 14h18l-2 5H5l-2-5Zm4 0V5h10v9M7 8h10M12 5V2"></path><path d="M3 21c2 1 3 1 5 0s3-1 5 0 3 1 5 0 2-1 3-1"></path>',
     car: '<path d="m4 11 2-5h12l2 5M3 11h18v7H3zM6 18v2m12-2v2M6 14h2m8 0h2"></path>',
-    plane: '<path d="m21 3-7 18-3-8-8-3 18-7ZM11 13l5-5"></path>',
+    plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"></path>',
     document: '<path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h7"></path>',
     train: '<rect x="5" y="3" width="14" height="15" rx="3"></rect><path d="M8 7h8m-8 4h8M5 15h14M8 21l2-3m6 3-2-3"></path>'
   };
