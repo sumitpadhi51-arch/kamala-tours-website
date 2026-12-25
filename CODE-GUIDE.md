@@ -214,3 +214,12 @@ Reviews sent with the form are stored in a free Upstash Redis database and shown
 | Auto-advance speed (Explore destinations) | `AUTO_MS` in the "Gentle auto-advance" part of `js/home-sections.js` (5000 = 5 seconds). It pauses on hover, touch and focus, and is off with reduced motion. |
 | Slide speed (Holiday experiences cards) | `SLIDE_MS` in `js/home-sections.js` (4000 = 4 seconds). On desktop the panels never change size: `css/home-sections.css` shows each as a slice with `clip-path`, and `OPEN` and `GAP` in the script set the open width and spacing. |
 | Slide speed (hero) | `ROTATION_MS` in `js/main.js`. |
+
+## Smaller photo copies
+
+The pages load WebP copies that sit beside each photo: `name-600w.webp`, `name-900w.webp` and so on, plus `name-phone.webp` (a centre crop) for the Home hero and banner photos. The originals are kept.
+
+- `window.PHOTO_COPIES` in `js/config.js` lists the widths of each copy. Scripts add `srcset` with `photoAttrs()`; the HTML files carry `srcset` and `sizes` directly.
+- **A new or replaced photo needs a new file name.** A photo with no copies still works: use it without `srcset`.
+- If you change a `src` in the HTML, change or remove its `srcset` too, or the old photo keeps showing.
+- Banner photos are named twice, for wide screens and for 760px and below (`css/style.css`, `css/chrome.css`). The Home hero is also named in the two preload tags in `index.html`.
