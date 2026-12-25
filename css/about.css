@@ -49,6 +49,7 @@ body[data-page="about"] .site-header:not(.is-solid) .nav-cta:hover { background:
 .about-hero-photo { margin: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.3); border-radius: 28px; aspect-ratio: 4 / 3.1; box-shadow: 0 30px 70px rgba(2, 10, 34, .45); }
 .about-hero-photo { position: relative; }
 .about-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease; }
+.about-hero-photo img.is-tall { object-position: 50% 68%; } /* portrait photo: keep the ridges in view */
 .about-hero-photo img:first-child, .about-hero-photo.has-slides img.is-on { opacity: 1; }
 .about-hero-photo.has-slides img:not(.is-on) { opacity: 0; }
 .about-flight { position: absolute; z-index: 1; top: calc(var(--header-h) - 8px); left: 22%; width: 28%; height: 90px; overflow: visible; pointer-events: none; }
