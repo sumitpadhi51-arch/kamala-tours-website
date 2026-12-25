@@ -1,4 +1,4 @@
-/* loader.css: logo loading screen (first page of a visit only). Used by every page.
+/* loader.css: logo loading screen (every page load). Used by every page.
    The plane waits in its place until js/loader.js adds .is-flying, then makes one round in 3 seconds.
    The keyframes were generated together with plane-flight.webp: do not edit them by hand. */
 .kte-loader{display:none}

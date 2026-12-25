@@ -1,12 +1,11 @@
 // loader.js: runs the logo loading screen, then removes it. Used by every page.
-// The script in each page head adds .has-loader on the first page of a visit only.
+// The script in each page head adds .has-loader on every page load.
 (() => {
   const root = document.documentElement;
   if (!root.classList.contains("has-loader")) return;
   const ROUND_MS = 3000;  // one full round of the plane (matches css/loader.css)
   const HOLD_MS = 1500;   // how long it stays after the page has finished loading
   const loader = document.querySelector("#kte-loader");
-  try { sessionStorage.setItem("kte-loaded", "1"); } catch (error) { /* private mode: it shows again */ }
 
   let finished = false;
   const finish = () => {

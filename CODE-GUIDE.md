@@ -12,7 +12,7 @@ This website is plain HTML, CSS and JavaScript. There is nothing to build or ins
 |---|---|---|---|---|
 | Header | Logo, menu, dropdowns, "Plan a trip" button, social icons | `.site-header` | `chrome.css` | `navigation.js`, `animations.js` |
 | Footer | Logo, page links, services, contact details, credits | `.site-footer` | `chrome.css` | `navigation.js` (year) |
-| Logo loading screen | The plane flies around the logo; the cover fades 1.5s after the page has loaded (at least one 3s round, at most 7s). First page of a visit only; a tap, click or key skips it. Not shown with reduced motion or without JavaScript. To switch it off, remove the `has-loader` script line from the page heads | `.kte-loader`, `html.has-loader` | `loader.css`, pictures in `assets/logo/loader/` | the one-line script and the loader markup in every page, `loader.js` |
+| Logo loading screen | The plane flies around the logo; the cover fades 1.5s after the page has loaded (at least one 3s round, at most 7s). Every page load; a tap, click or key skips it. Not shown with reduced motion or without JavaScript. To switch it off, remove the `has-loader` script line from the page heads | `.kte-loader`, `html.has-loader` | `loader.css`, pictures in `assets/logo/loader/` | the one-line script and the loader markup in every page, `loader.js` |
 | Floating buttons | Back to top, WhatsApp, status message | `.back-to-top`, `.floating-whatsapp`, `#inquiry-status` | `chrome.css`, `style.css` | `animations.js`, `inquiry.js` |
 
 The header and footer are copied into all 7 HTML files. **If you change one, change all 7.**
