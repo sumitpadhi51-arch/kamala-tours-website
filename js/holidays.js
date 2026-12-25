@@ -143,14 +143,14 @@
     parts.push(`<header class="trip-hero" data-trip="${esc(trip.id)}">
       <div class="trip-hero-media">${trip.image ? `<img src="${esc(trip.image)}" alt="" width="1200" height="600" data-trip-id="${esc(trip.id)}">` : placeholderHtml(trip)}</div>
       <div class="trip-hero-copy">
-        <p class="trip-hero-cat">${esc(CATEGORY_LABEL[trip.category] || "")}</p>
+        <p class="trip-hero-cat">${esc(trip.region || CATEGORY_LABEL[trip.category] || "")}</p>
         <h2 id="trip-dialog-title">${esc(trip.name)}</h2>
         ${hasRoute(trip) ? `<p class="trip-hero-route">${trip.route.map(esc).join('<span aria-hidden="true"> → </span><span class="sr-only">, </span>')}</p>` : ""}
       </div>
     </header>
     <div class="trip-meta">
       <p class="trip-fact"><span>Duration</span><strong>${dur ? esc(dur) : "Plan on request"}</strong></p>
-      <p class="trip-fact"><span>Trip type</span><strong>${esc(CATEGORY_LABEL[trip.category] || "Holiday")}</strong></p>
+      <p class="trip-fact"><span>Trip type</span><strong>${esc(trip.region || CATEGORY_LABEL[trip.category] || "Holiday")}</strong></p>
       ${hasRoute(trip) && trip.route.length > 1 ? `<p class="trip-fact"><span>Stops</span><strong>${trip.route.length} places</strong></p>` : ""}
       ${priceHtml(trip)}
     </div>`);
@@ -190,9 +190,9 @@
   const state = { query: "" };
   const expanded = { odisha: false, domestic: false, international: false, "eco-retreat": false };
   const searchText = new Map(trips.map((trip) => [trip.id, norm([trip.name, (trip.route || []).join(" "), (trip.highlights || []).join(" "), (trip.tags || []).join(" ")].join(" "))]));
-  const places = (Array.isArray(data.odishaPlaces) ? data.odishaPlaces : []).map((place) => ({ name: place.name, image: place.image, includes: place.includes || [], id: `place-${place.name.toLowerCase()}` }));
+  const places = (Array.isArray(data.odishaPlaces) ? data.odishaPlaces : []).map((place) => ({ name: place.name, image: place.image, includes: place.includes || [], region: place.region || "Odisha", id: `place-${place.name.toLowerCase()}` }));
   // Each place opens the same details panel as a trip. Not added to "trips", so lists and counts stay the same.
-  (data.odishaPlaces || []).forEach((place) => byId.set(`place-${place.name.toLowerCase()}`, { id: `place-${place.name.toLowerCase()}`, category: "odisha", status: "enquiry", name: place.name, image: place.image, summary: place.overview }));
+  (data.odishaPlaces || []).forEach((place) => byId.set(`place-${place.name.toLowerCase()}`, { id: `place-${place.name.toLowerCase()}`, category: "odisha", status: "enquiry", name: place.name, region: place.region, image: place.image, summary: place.overview }));
 
   const isFiltering = () => Boolean(norm(state.query));
 
@@ -241,11 +241,11 @@
     }
     placesHost.innerHTML = shown.map((place, index) => `<div class="tilt-wrap hz-reveal" style="--d:${(index % 3) * 80}ms">
       <article class="trip-card trip-card--tile tilt-card" data-trip="${esc(place.id)}">
-        <div class="tilt-photo">${place.image ? `<img src="${esc(place.image)}" alt="${esc(place.name)}, Odisha" width="900" height="600" loading="lazy" decoding="async">` : ""}</div>
+        <div class="tilt-photo">${place.image ? `<img src="${esc(place.image)}" alt="${esc(place.name)}, ${esc(place.region)}" width="900" height="600" loading="lazy" decoding="async">` : ""}</div>
         <div class="tilt-shade" aria-hidden="true"></div>
         <div class="tilt-glow" aria-hidden="true"></div>
         <div class="tilt-top">
-          <div class="tilt-title"><h3>${esc(place.name)} <span class="tilt-place">(Odisha)</span></h3>${place.includes.length ? `<p class="tilt-place">${place.includes.map(esc).join(" · ")}</p>` : ""}</div>
+          <div class="tilt-title"><h3>${esc(place.name)} <span class="tilt-place">(${esc(place.region)})</span></h3>${place.includes.length ? `<p class="tilt-place">${place.includes.map(esc).join(" · ")}</p>` : ""}</div>
           <a class="tilt-arrow" href="#trip-${esc(place.id)}" data-trip-open="${esc(place.id)}" aria-label="View details for ${esc(place.name)}">${ICON.arrow}</a>
         </div>
         <a class="tilt-cta" href="#trip-${esc(place.id)}" data-trip-open="${esc(place.id)}">View details<span class="sr-only"> for ${esc(place.name)}</span></a>
