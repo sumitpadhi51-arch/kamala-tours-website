@@ -2,7 +2,7 @@
    The plane waits in its place until js/loader.js adds .is-flying, then makes one round in 3 seconds.
    The keyframes were generated together with plane-flight.webp: do not edit them by hand. */
 .kte-loader{display:none}
-.has-loader .kte-loader{position:fixed;z-index:9999;inset:0;display:grid;place-content:center;overflow:hidden;background:#f6f9ff;transition:opacity .35s ease,visibility 0s .35s;animation:kte-failsafe .35s ease 7s forwards}
+.has-loader .kte-loader{position:fixed;z-index:9999;inset:0;display:grid;place-content:center;overflow:hidden;transition:opacity .35s ease,visibility 0s .35s;animation:kte-failsafe .35s ease 7s forwards}
 .has-loader.loader-done .kte-loader{opacity:0;visibility:hidden}
 @keyframes kte-failsafe{to{opacity:0;visibility:hidden}}
 .kte{position:relative;width:min(340px,76vw);aspect-ratio:480/290;isolation:isolate}
