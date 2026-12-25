@@ -127,17 +127,20 @@
     <!-- END SECTION 02B: TRIP MOMENTS -->
     <!-- ==================================================
          SECTION 03: TRAVELLER REVIEWS
-         What it does: A grid of approved reviews (or a short invitation when there are none)
+         What it does: One slow row of approved reviews (or a short invitation when there are none) and a "Write a review" button
          Styles: css/reviews.css
          Script: js/reviews-data.js (the reviews), js/reviews.js
          ================================================== -->
-    <section class="section-pad" id="reviews" aria-labelledby="reviews-title">
+    <section class="reviews-section" id="reviews" aria-labelledby="reviews-title">
       <div class="container">
-        <div class="section-heading reveal"><div><p class="eyebrow">What travellers say</p><h2 id="reviews-title">Reviews from <em>our travellers.</em></h2></div></div>
+        <div class="section-heading reveal">
+          <div><p class="eyebrow">What travellers say</p><h2 id="reviews-title">Reviews from <em>our travellers.</em></h2></div>
+          <div class="reviews-actions"><a class="button button-dark" href="#write-review">Write a review <span aria-hidden="true">↗</span></a></div>
+        </div>
         <p class="section-lede reviews-note">Every journey creates a story. We value the experiences and feedback shared by our customers because they help us continue improving our travel services.</p>
-        <div class="reviews-grid" id="reviews-grid" role="list" hidden></div>
-        <p class="reviews-empty" id="reviews-grid-empty">Travelled with us? Be the first to share your story.</p>
       </div>
+      <div class="reviews-marquee" id="reviews-marquee" hidden></div>
+      <div class="container"><p class="reviews-empty" id="reviews-empty">Travelled with us? Be the first to share your story.</p></div>
     </section>
     <!-- END SECTION 03: TRAVELLER REVIEWS -->
     <!-- ==================================================

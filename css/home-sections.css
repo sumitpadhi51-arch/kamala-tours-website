@@ -27,7 +27,6 @@ body[data-page="home"] #destinations-title,
 body[data-page="home"] #experiences-title,
 body[data-page="home"] #why-title,
 body[data-page="home"] #services-title,
-body[data-page="home"] #stories-title,
 body[data-page="home"] #final-cta-title { margin:0; font-size:clamp(2rem,3.6vw,3.25rem); line-height:1.1; }
 body[data-page="home"] .section-heading { margin-bottom:clamp(28px,3vw,40px); }
 @media (max-width:650px) {

@@ -27,8 +27,18 @@
       const FLIGHT_MS = 3600; // one flight
       const PAUSE_MS = 900;   // rest before the next take-off
       let start;
+      // Each landing shows the next photo.
+      const figure = document.querySelector(".about-hero-photo");
+      const slides = figure ? [...figure.querySelectorAll("img")] : [];
+      let shown = 0;
       const fly = (time) => {
         start ??= time;
+        const landed = Math.floor((time - start + PAUSE_MS) / (FLIGHT_MS + PAUSE_MS));
+        if (slides.length > 1 && landed % slides.length !== shown) {
+          shown = landed % slides.length;
+          figure.classList.add("has-slides");
+          slides.forEach((img, index) => img.classList.toggle("is-on", index === shown));
+        }
         const elapsed = (time - start) % (FLIGHT_MS + PAUSE_MS);
         const t = Math.min(1, elapsed / FLIGHT_MS);
         place(1 - Math.pow(1 - t, 3));

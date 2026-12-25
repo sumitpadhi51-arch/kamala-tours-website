@@ -27,7 +27,6 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 | Holiday experiences | Four panels (Odisha Tour, Corporate Trip, Honeymoon Package, Eco Retreat Odisha): one open, three narrow, with four dots. The featured-packages block was removed from the homepage only (all three packages stay on `holidays.html`) | `#packages` | `home-sections.css` | `home-sections.js`, `inquiry.js` |
 | Why travel with us | Photo ("Puri Beach, Odisha") and four numbered points joined by a line that draws as each appears | `#why-kamala` | `home-sections.css`, `home-motion.css` | `home-motion.js` |
 | Services | Grid of services | `#services` | `home-sections.css`, `home-motion.css` | `main.js`, `home-motion.js` |
-| Stories from our travellers | One row of approved review cards moving right to left (pause button; swipe on phones), "Write a review" button and "Read all reviews" link. Shows "Be the first to share your story" while no review is approved | `#testimonials`, `#reviews-marquee` | `reviews.css` | `reviews-data.js`, `reviews.js` |
 | Closing call to action | Final invitation. The photo stays still while the page scrolls over it (`chrome.css` block 06) | `.home-final-cta` | `style.css`, `home-sections.css`, `chrome.css` | none |
 
 ## About (`about.html`)
@@ -38,7 +37,7 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 | Who we are | Circle photos, text, two cards (mission, vision), four figures | `#who-we-are` | `about.css` | `about.js`, `about-data.js` |
 | Our story | Company history and a journey route | `#our-story` | `about.css` | `animations.js` |
 | Our values | Four value cards and the "Our commitment" line, between Our story and How it works | `#our-values` | `about.css` (CLIENT CONTENT) | `animations.js` |
-| How it works | Three steps joined by a line that draws itself | `#how-it-works` | `about.css` | `animations.js` |
+| How it works | Three steps joined by a line; each card lifts on hover | `#how-it-works` | `about.css` | none |
 | Closing call to action | Invitation to inquire. Photo stays still on scroll; change it with `--cta-photo` in `chrome.css` block 06 | `.closing-cta` | `style.css`, `chrome.css` | `inquiry.js` |
 
 ## Holidays (`holidays.html`)
@@ -115,7 +114,7 @@ The page is plain HTML. Its styles are in `css/services.css` (every rule starts 
 | Section name | What it does | HTML id/class | CSS file | JS file |
 |---|---|---|---|---|
 | Page banner | Top banner and heading | `.page-hero-testimonials` | `style.css`, `responsive.css` | `animations.js` |
-| Reviews | Grid of approved reviews (3, 2 or 1 columns), the empty message, and a link to the reviews on Justdial | `#reviews`, `#reviews-grid` | `reviews.css` | `reviews-data.js`, `reviews.js` |
+| Reviews | One row of approved review cards moving right to left (pauses on hover or touch, swipe with reduced motion), a "Write a review" button, and a short invitation while there are none | `#reviews`, `#reviews-marquee` | `reviews.css` | `reviews-data.js`, `reviews.js` |
 | Moments from our trips | Photo grid. A click or tap opens a photo large; another click anywhere, or Escape, closes it. The large view uses the photo's `src` and `alt` | `.moments-grid`, `.photo-view` | `reviews.css` | `photo-view.js` |
 | Write a review | Form (name, trip, rating, review, consent). The review is saved by `api/reviews.js` and shows on Home and Testimonials at once. If the api is not set up or cannot be reached, the form offers a WhatsApp message instead | `#write-review`, `#review-form` | `reviews.css` | `reviews.js`, `api/reviews.js` |
 | Closing call to action | Invitation to inquire. Photo stays still on scroll; change it with `--cta-photo` in `chrome.css` block 06 | `.closing-cta` | `style.css`, `chrome.css` | `inquiry.js` |
@@ -158,7 +157,7 @@ The polish code has no files of its own. It sits at the end of the files below, 
 | Why Travel With Us | Tighter spacing on desktop | CSS block 12 |
 | Section texture | `contours.svg` behind Why Travel With Us, `world-map.svg` behind Stories From Our Travellers | CSS block 13 |
 | About ticker | Slower (120s), smaller, lighter; pauses on hover and focus | CSS block 15 |
-| About "How It Works" | Soft panel and texture; connecting line fills as you scroll (`--seg` set by script block 05) | CSS block 17 |
+| About "How It Works" | Soft panel and texture behind the steps | CSS block 17 |
 | Contact office cards | The two phone numbers as tap-to-call links (added by `js/offices.js`) | `css/offices.css` |
 | Reduced motion | Parallax, fades, reveals and the ticker are off; everything shows at once | CSS block 20, script block |
 
