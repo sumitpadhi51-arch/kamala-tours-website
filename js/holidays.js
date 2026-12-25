@@ -341,7 +341,9 @@
   const renderHoneymoon = () => {
     const row = $("#honeymoon-row");
     if (!row) return;
-    const list = ordered(trips.filter((trip) => (trip.tags || []).includes("honeymoon")));
+    // Shown in this order; a trip also needs the "honeymoon" tag in holiday-trips.js.
+    const order = ["maldives", "bali", "thailand", "kashmir", "kerala", "goa", "dubai", "singapore"];
+    const list = trips.filter((trip) => (trip.tags || []).includes("honeymoon")).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
     row.innerHTML = list.map((trip) => `<div class="hz-row-item">${cardHtml(trip, { tile: true })}</div>`).join("");
     const prev = $("#honeymoon-prev");
     const next = $("#honeymoon-next");
