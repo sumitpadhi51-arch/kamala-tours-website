@@ -12,7 +12,7 @@ This website is plain HTML, CSS and JavaScript. There is nothing to build or ins
 |---|---|---|---|---|
 | Header | Logo, menu, dropdowns, "Plan a trip" button, social icons | `.site-header` | `chrome.css` | `navigation.js`, `animations.js` |
 | Footer | Logo, page links, services, contact details, credits | `.site-footer` | `chrome.css` | `navigation.js` (year) |
-| Logo loading screen | The logo on a light cover, on the first page of a visit only. It leaves when the page has loaded (and always by 1.2s). Not shown on later pages, with reduced motion, or without JavaScript | `html.has-loader` | `chrome.css` block 07 | the one-line script in every page head, `animations.js` (end of file) |
+| Logo loading screen | The plane flies one round (3s) around the logo, then the cover fades into the page. First page of a visit only; a tap, click or key skips it; skipped if its pictures take over 1.2s. Not shown with reduced motion or without JavaScript. To switch it off, remove the `has-loader` script line from the page heads | `.kte-loader`, `html.has-loader` | `loader.css`, pictures in `assets/logo/loader/` | the one-line script and the loader markup in every page, `loader.js` |
 | Floating buttons | Back to top, WhatsApp, status message | `.back-to-top`, `.floating-whatsapp`, `#inquiry-status` | `chrome.css`, `style.css` | `animations.js`, `inquiry.js` |
 
 The header and footer are copied into all 7 HTML files. **If you change one, change all 7.**

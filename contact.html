@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Logo loading screen: shown on the first page of a visit only (css/chrome.css block 07, js/animations.js) -->
+  <!-- Logo loading screen: shown on the first page of a visit only (css/loader.css, js/loader.js) -->
   <script>try{if(!sessionStorage.getItem("kte-loaded")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("has-loader")}catch(e){}</script>
   <meta name="theme-color" content="#102050">
   <title>Contact Kamala Tours And Event | Travel Enquiries &amp; Bookings</title>
@@ -22,6 +22,8 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/chrome.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <script src="js/loader.js" defer></script>
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="css/offices.css">
@@ -35,6 +37,7 @@
   <script src="js/animations.js" defer></script>
 </head>
 <body data-page="contact">
+  <div class="kte-loader" id="kte-loader" aria-hidden="true"><div class="kte"><div class="kte-logo"></div><div class="kte-plane"><div class="kte-turn"></div><div class="kte-rest"></div></div></div></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <!-- ==================================================
        SECTION 01: HEADER

@@ -199,16 +199,6 @@ body[data-page="services"] .closing-cta { --cta-photo: url("../assets/images/pla
 body[data-page="holidays"] .closing-cta { --cta-photo: url("../assets/images/places/honeymoon.jpg"); }
 @media (prefers-reduced-motion: reduce) { .closing-cta::before { position: absolute; height: auto; } }
 
-/* 07. LOGO LOADING SCREEN
-   Only on the first page of a visit (the head script of each page adds .has-loader; js/animations.js adds .loader-done).
-   ::before is the light cover, ::after is the logo. Both leave by themselves after 1.2s, so the page is never held back. */
-.has-loader::before, .has-loader::after { content: ""; position: fixed; inset: 0; animation: loader-out .4s ease 1.2s forwards; }
-.has-loader::before { z-index: 9998; background: #f6f9ff; }
-.has-loader::after { z-index: 9999; background: url("../assets/logo/company-logo.png") center / min(52vw, 260px) auto no-repeat; animation: loader-logo .7s ease both, loader-out .4s ease 1.2s forwards; }
-.loader-done::before, .loader-done::after { animation: loader-out .4s ease forwards; }
-@keyframes loader-logo { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
-@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
-
 /* 08. PHONE TAP TARGETS IN THE FOOTER (every page)
    Height only (36px): the text stays the same size. */
 @media (max-width: 760px) {
