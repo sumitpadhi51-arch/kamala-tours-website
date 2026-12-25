@@ -2,11 +2,11 @@
    The plane waits in its place until js/loader.js adds .is-flying, then makes one round in 3 seconds.
    The keyframes were generated together with plane-flight.webp: do not edit them by hand. */
 .kte-loader{display:none}
-.has-loader .kte-loader{position:fixed;z-index:9999;inset:0;display:grid;place-content:center;overflow:hidden;transition:opacity .35s ease,visibility 0s .35s;animation:kte-failsafe .35s ease 7s forwards}
+.has-loader .kte-loader{position:fixed;z-index:9999;inset:0;display:grid;place-content:center;overflow:hidden;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .35s ease,visibility 0s .35s;animation:kte-failsafe .35s ease 7s forwards}
 .has-loader.loader-done .kte-loader{opacity:0;visibility:hidden}
 @keyframes kte-failsafe{to{opacity:0;visibility:hidden}}
 .kte{position:relative;width:min(340px,76vw);aspect-ratio:480/290;isolation:isolate}
-.kte-logo{background:url(../assets/logo/loader/logo-still.webp) center/100% 100% no-repeat;position:absolute;z-index:2;inset:0;display:block;width:100%;height:100%}
+.kte-logo{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 10px #fff);background:url(../assets/logo/loader/logo-still.webp) center/100% 100% no-repeat;position:absolute;z-index:2;inset:0;display:block;width:100%;height:100%}
 .kte-plane{position:absolute;z-index:3;left:55.199%;top:-10.051%;width:44.043%;height:52.134%;transform-origin:42.12% 46.40%;will-change:transform}
 .kte-turn,.kte-rest{position:absolute;display:block}
 .kte-turn{inset:0;background-image:url(../assets/logo/loader/plane-flight.webp);background-size:700% 800%;background-repeat:no-repeat}
