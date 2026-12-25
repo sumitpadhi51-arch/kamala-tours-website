@@ -223,3 +223,7 @@ The pages load WebP copies that sit beside each photo: `name-600w.webp`, `name-9
 - **A new or replaced photo needs a new file name.** A photo with no copies still works: use it without `srcset`.
 - If you change a `src` in the HTML, change or remove its `srcset` too, or the old photo keeps showing.
 - Banner photos are named twice, for wide screens and for 760px and below (`css/style.css`, `css/chrome.css`). The Home hero is also named in the two preload tags in `index.html`.
+
+## Browser caching (`vercel.json`)
+
+Browsers keep files in `assets/images/places`, `stock`, `services` and `assets/fonts` for 30 days without asking again. So **a replaced photo or font needs a new file name**, or visitors keep seeing the old one. HTML, CSS, JavaScript and the logo are not cached this way, so their updates show at once.
