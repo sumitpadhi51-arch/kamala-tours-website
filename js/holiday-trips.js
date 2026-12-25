@@ -413,14 +413,12 @@
     // Quick filters inside the Odisha section. Each one matches the trips listed.
     odishaPlaces: [
       { name: "Konark", image: P + "konark.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag"] },
-      { name: "Chilika", image: P + "chilika.jpg", trips: ["odisha-tour-5-days", "puri-konark-satapada", "odisha-vizag"] },
-      { name: "Bhubaneswar", image: P + "bhubaneswar.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar"] },
+      { name: "Chilika", image: P + "chilika-kalijai.jpg", trips: ["odisha-tour-5-days", "puri-konark-satapada", "odisha-vizag"] },
+      { name: "Bhubaneswar", image: P + "bhubaneswar-lingaraj.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar"] },
       { name: "Puri", image: P + "puri.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar", "jagannath-gangasagar"] },
-      { name: "Koraput", image: P + "koraput.jpg", trips: ["koraput-tour"] },
+      { name: "Koraput", image: P + "koraput-temple.jpg", trips: ["koraput-tour"], includes: ["Talamali", "Kolab"] },
       { name: "Sundarban", image: P + "sundarban.jpg" },
       { name: "Sonapur", image: P + "eco-sonapur-bahuda.jpg" },
-      { name: "Talamali", image: P + "eco-talamali-deomali.jpg" },
-      { name: "Kolab", image: P + "kolab.jpg" },
       { name: "Kusumbandha", image: P + "eco-kusumbandha-palpala.jpg" },
       { name: "Daringbadi", image: P + "daringbadi.jpg" },
       { name: "Hirakud", image: P + "hirakud.jpg" },
