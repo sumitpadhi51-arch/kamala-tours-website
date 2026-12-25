@@ -190,7 +190,9 @@
   const state = { query: "" };
   const expanded = { odisha: false, domestic: false, international: false, "eco-retreat": false };
   const searchText = new Map(trips.map((trip) => [trip.id, norm([trip.name, (trip.route || []).join(" "), (trip.highlights || []).join(" "), (trip.tags || []).join(" ")].join(" "))]));
-  const places = (Array.isArray(data.odishaPlaces) ? data.odishaPlaces : []).map((place) => ({ name: place.name, image: place.image, includes: place.includes || [] }));
+  const places = (Array.isArray(data.odishaPlaces) ? data.odishaPlaces : []).map((place) => ({ name: place.name, image: place.image, includes: place.includes || [], id: `place-${place.name.toLowerCase()}` }));
+  // Each place opens the same details panel as a trip. Not added to "trips", so lists and counts stay the same.
+  (data.odishaPlaces || []).forEach((place) => byId.set(`place-${place.name.toLowerCase()}`, { id: `place-${place.name.toLowerCase()}`, category: "odisha", status: "enquiry", name: place.name, image: place.image, summary: place.overview }));
 
   const isFiltering = () => Boolean(norm(state.query));
 
@@ -238,15 +240,15 @@
       more.querySelector("span").textContent = expanded.odisha ? "Show less" : `View all ${places.length} places`;
     }
     placesHost.innerHTML = shown.map((place, index) => `<div class="tilt-wrap hz-reveal" style="--d:${(index % 3) * 80}ms">
-      <article class="trip-card trip-card--tile tilt-card">
+      <article class="trip-card trip-card--tile tilt-card" data-trip="${esc(place.id)}">
         <div class="tilt-photo">${place.image ? `<img src="${esc(place.image)}" alt="${esc(place.name)}, Odisha" width="900" height="600" loading="lazy" decoding="async">` : ""}</div>
         <div class="tilt-shade" aria-hidden="true"></div>
         <div class="tilt-glow" aria-hidden="true"></div>
         <div class="tilt-top">
           <div class="tilt-title"><h3>${esc(place.name)} <span class="tilt-place">(Odisha)</span></h3>${place.includes.length ? `<p class="tilt-place">${place.includes.map(esc).join(" · ")}</p>` : ""}</div>
-          <a class="tilt-arrow" href="contact.html#inquiry" aria-label="Plan a trip to ${esc(place.name)}">${ICON.arrow}</a>
+          <a class="tilt-arrow" href="#trip-${esc(place.id)}" data-trip-open="${esc(place.id)}" aria-label="View details for ${esc(place.name)}">${ICON.arrow}</a>
         </div>
-        <a class="tilt-cta" href="contact.html#inquiry">Plan This Place<span class="sr-only">: ${esc(place.name)}</span></a>
+        <a class="tilt-cta" href="#trip-${esc(place.id)}" data-trip-open="${esc(place.id)}">View details<span class="sr-only"> for ${esc(place.name)}</span></a>
       </article>
     </div>`).join("");
     observeReveals(placesHost);
