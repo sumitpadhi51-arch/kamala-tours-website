@@ -219,3 +219,16 @@ body[data-page="holidays"] .closing-cta { --cta-photo: url("../assets/images/pla
 
 /* CLIENT CONTENT */
 .footer-brand > p.footer-tagline { color: #fff; font-weight: 700; }
+
+/* Moving wavy ribbon (Home and About) */
+.tour-wave { position:relative; }
+.tw-svg { display:block; width:100%; height:max(84px,8.34vw); overflow:visible; }
+.tour-wave .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.tw-ground { fill:#0b1636; } /* same navy as Home's .packages-section */
+.tw-band { fill:none; stroke:url(#tw-grad); stroke-width:52; }
+.tw-trim { fill:none; stroke:#9bd8ff; stroke-width:3; }
+.tw-text { fill:#fff; font-family:var(--font-display); font-size:22px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; white-space:pre; }
+/* About: the ribbon takes no height and sits on the join of two sections. The join is at half height, always behind the band. */
+body[data-page="about"] .tw-ground { display:none; }
+body[data-page="about"] .tour-wave { z-index:2; margin-block:calc(max(84px, 8.34vw) / -2); pointer-events:none; filter:drop-shadow(0 12px 18px rgba(16,32,80,.22)); }
+body[data-page="about"] .tw-trim-low { stroke-width:1.5; opacity:.55; }

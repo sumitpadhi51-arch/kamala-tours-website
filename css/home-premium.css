@@ -16,7 +16,6 @@
 body[data-page="home"] .button-sun { color:#081838; background:linear-gradient(135deg,#6bcaff,var(--brand-blue)); }
 body[data-page="home"] .button-sun:hover { background:linear-gradient(135deg,#91d8ff,#2389f2); }
 body[data-page="home"] .hero-lead { border-left-color:rgba(0,160,248,.78); }
-body[data-page="home"] .hero-counter { border-color:rgba(255,255,255,.32); }
 body[data-page="home"] .button-accent { background:var(--brand-red); }
 body[data-page="home"] .button-accent:hover { background:#c91820; }
 
@@ -36,8 +35,6 @@ body[data-page="home"] .hero-lead { align-self: end; margin: 0 0 12px; padding: 
 body[data-page="home"] .hero-copy { max-width: 390px; color: rgba(255,255,255,.88); font-size: clamp(1rem,1.15vw,1.13rem); }
 body[data-page="home"] .hero-actions .button { min-height: 52px; }
 body[data-page="home"] .hero-artwork { opacity: .38; }
-body[data-page="home"] .hero-bottom { justify-content: center; padding-right: 0; }
-body[data-page="home"] .hero-counter { padding: 11px 17px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: rgba(8,24,56,.34); backdrop-filter: blur(8px); }
 /* =========================================
    02. SECTION SPACING AND HEADINGS
 ========================================= */
@@ -83,7 +80,6 @@ body[data-page="home"] .hero-title-wrap { animation: hero-title-float 5.4s ease-
   body[data-page="home"] .hero-content { display: flex; }
   body[data-page="home"] .hero-title { font-size: clamp(4.2rem,18vw,6.8rem); }
   body[data-page="home"] .hero-lead { padding: 0; border: 0; }
-  body[data-page="home"] .hero-bottom { padding-right: 0; }
 
 
 }
@@ -93,14 +89,6 @@ body[data-page="home"] .hero-title-wrap { animation: hero-title-float 5.4s ease-
   body[data-page="home"] .hero-title { font-size:clamp(3.8rem,18vw,5.5rem); }
 }
 
-/* =========================================
-   05. LATER ADJUSTMENTS
-========================================= */
-
-@media (max-width:650px) {
-
-  body[data-page="home"] .hero .hero-counter { justify-self:center; }
-}
 
 /* =========================================
    06. REDUCED MOTION

@@ -68,7 +68,6 @@
   const outlineTitle = document.querySelector("#hero-destination-outline");
   const description = document.querySelector("#hero-description");
   const heroActions = document.querySelector(".hero-actions");
-  const counter = document.querySelector("#hero-counter-current");
   const planTrip = document.querySelector("#hero-plan-trip");
   if (!hero || backdropLayers.some((layer) => !layer) || !title) return;
 
@@ -181,7 +180,7 @@
     element.classList.add("is-changing");
   };
 
-  // Shows one hero destination: title, text, photo and counter.
+  // Shows one hero destination: title, text and photo.
   const setDestination = (index) => {
     activeIndex = ((index % destinations.length) + destinations.length) % destinations.length;
     const destination = destinations[activeIndex];
@@ -197,7 +196,6 @@
     if (heroActions) restartAnimation(heroActions);
     showBackdrop(destination);
     preloadImage(destinations[(activeIndex + 1) % destinations.length]);
-    if (counter) counter.textContent = String(activeIndex + 1).padStart(2, "0");
     if (planTrip) planTrip.href = `contact.html?destination=${encodeURIComponent(destination.name)}#inquiry`;
   };
 

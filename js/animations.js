@@ -285,3 +285,37 @@
   if (document.readyState === "complete") finish();
   else window.addEventListener("load", finish, { once: true });
 })();
+
+// Wavy ribbon (Home and About).
+(() => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---- Wavy ribbon under the photos: the words slide along the wave without stopping ----
+  // The words are written in the HTML (so they show without JavaScript). Here the unit is repeated to fill the wave
+  // and the start point moves by exactly one unit, then jumps back, so the loop never shows a seam.
+  const waveText = document.querySelector("#tw-textpath");
+  const wavePath = document.querySelector("#tw-path");
+  if (waveText && wavePath && !reduce) {
+    const unit = waveText.dataset.unit || waveText.textContent;
+    const SPEED = 70; // pixels per second along the wave
+    let unitLength = 0;
+    let started = 0;
+    let visible = true;
+    const measure = () => {
+      waveText.textContent = unit;
+      unitLength = waveText.getComputedTextLength();
+      if (!unitLength) return false;
+      const need = Math.ceil((wavePath.getTotalLength() + unitLength) / unitLength) + 1;
+      waveText.textContent = unit.repeat(need);
+      return true;
+    };
+    const tick = (now) => {
+      if (!started) started = now;
+      if (visible && unitLength) waveText.setAttribute("startOffset", String(-(((now - started) / 1000) * SPEED % unitLength)));
+      window.requestAnimationFrame(tick);
+    };
+    const begin = () => { if (measure()) window.requestAnimationFrame(tick); };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(begin);
+    if ("IntersectionObserver" in window) new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }).observe(waveText.closest(".tour-wave"));
+  }
+})();
