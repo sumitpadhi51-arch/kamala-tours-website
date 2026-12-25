@@ -412,18 +412,18 @@
     showDemoLabel: true,
     // Quick filters inside the Odisha section. Each one matches the trips listed.
     odishaPlaces: [
-      { name: "Konark", image: P + "konark.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag"] },
-      { name: "Chilika", image: P + "chilika-kalijai.jpg", trips: ["odisha-tour-5-days", "puri-konark-satapada", "odisha-vizag"] },
-      { name: "Bhubaneswar", image: P + "bhubaneswar-lingaraj.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar"] },
-      { name: "Puri", image: P + "puri.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar", "jagannath-gangasagar"] },
-      { name: "Koraput", image: P + "koraput-temple.jpg", trips: ["koraput-tour"], includes: ["Talamali", "Kolab"] },
-      { name: "Sundarban", image: P + "sundarban.jpg" },
-      { name: "Sonapur", image: P + "eco-sonapur-bahuda.jpg" },
-      { name: "Kusumbandha", image: P + "eco-kusumbandha-palpala.jpg" },
-      { name: "Daringbadi", image: P + "daringbadi.jpg" },
-      { name: "Hirakud", image: P + "hirakud.jpg" },
-      { name: "Gopalpur", image: P + "gopalpur.jpg" },
-      { name: "Similipal", image: P + "similipal.jpg" }
+      { name: "Konark", image: P + "konark.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag"], overview: "Home of the 13th-century Sun Temple, built in the form of a giant stone chariot, with Chandrabhaga beach a short drive away." },
+      { name: "Chilika", image: P + "chilika-kalijai.jpg", trips: ["odisha-tour-5-days", "puri-konark-satapada", "odisha-vizag"], overview: "A vast brackish-water lake with boat rides, island temples, winter birds and Irrawaddy dolphins near Satapada." },
+      { name: "Bhubaneswar", image: P + "bhubaneswar-lingaraj.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar"], overview: "The temple city of Odisha, known for the Lingaraj and Mukteswar temples and the rock-cut Khandagiri and Udayagiri caves." },
+      { name: "Puri", image: P + "puri.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar", "jagannath-gangasagar"], overview: "A seaside pilgrim town known for the Jagannath Temple, its golden beach and the craft village of Raghurajpur nearby." },
+      { name: "Koraput", image: P + "koraput-temple.jpg", trips: ["koraput-tour"], includes: ["Talamali", "Kolab"], overview: "Green hills, waterfalls and tribal heritage in southern Odisha, with Deomali, Talamali and the Kolab reservoir to explore." },
+      { name: "Sundarban", image: P + "sundarban.jpg", overview: "Mangrove forests, tidal creeks and quiet river shores for travellers who enjoy nature." },
+      { name: "Sonapur", image: P + "eco-sonapur-bahuda.jpg", overview: "A quiet beach where the Bahuda River meets the Bay of Bengal." },
+      { name: "Kusumbandha", image: P + "eco-kusumbandha-palpala.jpg", overview: "Forest and green valleys beside Similipal in Mayurbhanj." },
+      { name: "Daringbadi", image: P + "daringbadi.jpg", overview: "Pine forest, coffee gardens and cool hill weather in the Eastern Ghats." },
+      { name: "Hirakud", image: P + "hirakud.jpg", overview: "Wide reservoir views and sunsets beside one of the longest earthen dams." },
+      { name: "Gopalpur", image: P + "gopalpur.jpg", overview: "A relaxed beach town on the southern coast of Odisha, good for sea air and slow evenings." },
+      { name: "Similipal", image: P + "similipal.jpg", overview: "A large forest reserve in Mayurbhanj with waterfalls, hills and wildlife including tigers and elephants." }
     ],
     trips
   };
