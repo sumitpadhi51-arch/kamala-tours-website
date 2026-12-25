@@ -417,7 +417,7 @@
       { name: "Bhubaneswar", image: P + "bhubaneswar-lingaraj.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar"], overview: "The temple city of Odisha, known for the Lingaraj and Mukteswar temples and the rock-cut Khandagiri and Udayagiri caves." },
       { name: "Puri", image: P + "puri.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar", "jagannath-gangasagar"], overview: "A seaside pilgrim town known for the Jagannath Temple, its golden beach and the craft village of Raghurajpur nearby." },
       { name: "Koraput", image: P + "koraput-temple.jpg", trips: ["koraput-tour"], includes: ["Talamali", "Kolab"], overview: "Green hills, waterfalls and tribal heritage in southern Odisha, with Deomali, Talamali and the Kolab reservoir to explore." },
-      { name: "Sundarban", image: P + "sundarban.jpg", overview: "Mangrove forests, tidal creeks and quiet river shores for travellers who enjoy nature." },
+      { name: "Sundarban", region: "West Bengal", image: P + "sundarban.jpg", overview: "Mangrove forests, tidal creeks and quiet river shores for travellers who enjoy nature." },
       { name: "Sonapur", image: P + "eco-sonapur-bahuda.jpg", overview: "A quiet beach where the Bahuda River meets the Bay of Bengal." },
       { name: "Kusumbandha", image: P + "eco-kusumbandha-palpala.jpg", overview: "Forest and green valleys beside Similipal in Mayurbhanj." },
       { name: "Daringbadi", image: P + "daringbadi.jpg", overview: "Pine forest, coffee gardens and cool hill weather in the Eastern Ghats." },
