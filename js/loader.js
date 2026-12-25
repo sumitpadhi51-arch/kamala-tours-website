@@ -4,7 +4,7 @@
   const root = document.documentElement;
   if (!root.classList.contains("has-loader")) return;
   const ROUND_MS = 3000;  // one full round of the plane (matches css/loader.css)
-  const WAIT_MS = 1200;   // if the plane pictures are slower than this, skip the flight
+  const HOLD_MS = 1500;   // how long it stays after the page has finished loading
   const loader = document.querySelector("#kte-loader");
   try { sessionStorage.setItem("kte-loaded", "1"); } catch (error) { /* private mode: it shows again */ }
 
@@ -17,18 +17,20 @@
   };
   if (!loader) { finish(); return; }
 
-  const giveUp = window.setTimeout(finish, WAIT_MS);
   const load = (selector) => {
     const picture = new Image();
     picture.src = getComputedStyle(loader.querySelector(selector)).backgroundImage.slice(5, -2);
     return picture.decode();
   };
-  Promise.all([".kte-logo", ".kte-rest", ".kte-turn"].map(load)).then(() => {
-    if (finished) return;
-    window.clearTimeout(giveUp);
+  // Leaves when both are done: one full round, and HOLD_MS after the page has loaded.
+  // If the page never finishes, css/loader.css still hides it after 7s.
+  const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+  const round = Promise.all([".kte-logo", ".kte-rest", ".kte-turn"].map(load)).then(() => {
     loader.classList.add("is-flying");
-    window.setTimeout(finish, ROUND_MS);
-  }).catch(finish);
+    return wait(ROUND_MS);
+  }).catch(() => {}); // a missing picture: no flight, the page wait below still applies
+  const loaded = new Promise((resolve) => window.addEventListener("load", resolve, { once: true })).then(() => wait(HOLD_MS));
+  Promise.all([round, loaded]).then(finish);
 
   // A tap, click or key press skips it.
   loader.addEventListener("pointerdown", finish);
