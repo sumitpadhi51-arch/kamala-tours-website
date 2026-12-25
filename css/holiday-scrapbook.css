@@ -1,0 +1,51 @@
+/* Corporate section (#corporate) on holidays.html: Polaroid scrapbook. No background of its own. */
+.scrap { container-type: inline-size; position: relative; max-width: 940px; margin: 0 auto var(--hz-gap, 34px); }
+.scrap::before { content: ""; display: block; padding-top: 59%; }
+.scrap > * { position: absolute; }
+
+.scrap-photo { z-index: 2; width: 31cqw; margin: 0; padding: 1.2cqw 1.2cqw 0; background: #fff; box-shadow: 0 2px 4px rgba(16, 32, 80, .14), 0 18px 34px rgba(16, 32, 80, .2); transition: rotate .35s ease, scale .35s ease, box-shadow .35s ease; }
+.scrap-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.scrap-photo figcaption { height: 6cqw; color: #102050; font: 400 2.3cqw/6cqw "Kaushan Script", cursive; text-align: center; text-transform: none; white-space: nowrap; }
+/* Pushpin */
+.scrap-photo::before { content: ""; position: absolute; top: -1.2cqw; left: calc(50% - 1.4cqw); width: 2.8cqw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffb0a8, #e82020 45%, #8f0f12); box-shadow: .5cqw .9cqw .6cqw rgba(16, 32, 80, .35); }
+.scrap-left { top: 14%; left: 6%; rotate: -7deg; }
+.scrap-mid { z-index: 3; top: 7%; left: 34.5%; rotate: 1deg; }
+.scrap-right { top: 16%; right: 6%; rotate: 6deg; }
+.scrap-photo:is(:hover, :focus) { z-index: 5; rotate: 0deg; scale: 1.08; box-shadow: 0 30px 60px rgba(16, 32, 80, .3); }
+
+.scrap-deco { z-index: 4; height: auto; pointer-events: none; filter: drop-shadow(0 4px 6px rgba(16, 32, 80, .18)); }
+.scrap-route { z-index: 1; top: -2%; left: 1%; width: 30cqw; filter: none; }
+.scrap-sun { z-index: 1; top: -1%; right: 2%; width: 12cqw; rotate: 6deg; filter: none; }
+.scrap-mountains { z-index: 1; bottom: 0; left: 40%; width: 19cqw; filter: none; }
+.scrap-compass { top: 2%; left: 62%; width: 9cqw; }
+.scrap-ticket { bottom: 0; left: 11%; width: 23cqw; rotate: -5deg; }
+.scrap-camera { bottom: 0; right: 25%; width: 12cqw; rotate: 8deg; }
+.scrap-map { bottom: 0; right: 0; width: 13cqw; rotate: -4deg; }
+.scrap-note { top: 1%; left: 33%; color: #0068e0; font: 400 2.8cqw/1.2 "Kaushan Script", cursive; text-transform: none; text-decoration: underline wavy #00a0f8; text-underline-offset: .8cqw; rotate: -7deg; filter: none; }
+.scrap-smiley { top: 43%; left: 1%; width: 6cqw; rotate: -12deg; }
+.scrap-compass, .scrap-camera, .scrap-smiley, .scrap-sun { animation: scrap-float 5s ease-in-out infinite alternate; }
+.scrap-camera { animation-delay: -2s; }
+.scrap-smiley { animation-delay: -3.5s; }
+@keyframes scrap-float { to { translate: 0 -10px; } }
+
+/* Phones: the photos zigzag down, fewer stickers. */
+@media (max-width: 650px) {
+  .scrap::before { padding-top: 200%; }
+  .scrap-photo { width: 58cqw; padding: 2cqw 2cqw 0; }
+  .scrap-photo figcaption { height: 10cqw; font-size: 4.2cqw; line-height: 10cqw; }
+  .scrap-photo::before { top: -2cqw; left: calc(50% - 2.5cqw); width: 5cqw; }
+  .scrap-left { top: 4%; left: 2%; }
+  .scrap-mid { top: 37.5%; left: auto; right: 2%; rotate: 3deg; }
+  .scrap-right { top: 63%; right: auto; left: 4%; rotate: -3deg; }
+  .scrap-route { left: auto; right: 0; width: 42cqw; }
+  .scrap-sun { top: 18%; right: 8%; width: 22cqw; }
+  .scrap-compass { top: 0; left: 46%; width: 14cqw; }
+  .scrap-ticket { bottom: 1%; left: auto; right: 1%; width: 40cqw; }
+  .scrap-camera { top: 42%; right: auto; bottom: auto; left: 9%; width: 20cqw; }
+  .scrap-map { top: 77%; bottom: auto; right: 6%; width: 24cqw; }
+  .scrap-smiley, .scrap-mountains, .scrap-note { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scrap-deco { animation: none !important; }
+  .scrap-photo { transition: none; }
+}

@@ -66,7 +66,7 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 - `css/holidays-backgrounds.css` (loaded last, on `holidays.html` only) draws the scene behind each section. It has a numbered contents list, one block per section.
 - Artwork is in `assets/images/backgrounds/`: Konark wheel and waves (Odisha), mountain ridges (Domestic), dotted world map with arcs from Bhubaneswar (International), stars (Honeymoon), grid tile (Corporate), contour lines (Eco Retreat). All are plain SVG; keep each under 40 KB.
 - The moon glow and section colours are gradients in the CSS, not files.
-- To change a background, edit its SVG or its block in the CSS. To remove one, delete its block (Corporate's navy steps panel is in block 06). To remove them all, delete the `<link>` in `holidays.html`.
+- To change a background, edit its SVG or its block in the CSS. To remove one, delete its block (Corporate's boarding-pass steps are in block 06). To remove them all, delete the `<link>` in `holidays.html`.
 - Small blue text needs a background no darker than `#e6f1fc` behind it.
 
 ### Holidays: Honeymoon reveal and rose petals

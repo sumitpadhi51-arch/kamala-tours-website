@@ -8,7 +8,7 @@
    03. Domestic: mountain ridges
    04. International: dotted world map
    05. Honeymoon: stars and moon glow
-   06. Corporate: fine grid and navy steps panel
+   06. Corporate: fine grid and boarding-pass steps
    07. Eco Retreat: contour lines
    08. Phones (650px and below)
 
@@ -41,10 +41,14 @@
 /* 06. Corporate */
 #corporate { background: linear-gradient(180deg, #eaf4fe 0%, #eef6fe 100%); }
 #corporate::before { content: ""; inset: 0; background: url("../assets/images/backgrounds/grid.svg") center top / 40px 40px repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 130px, #000 230px, transparent 85%); mask-image: linear-gradient(180deg, transparent 0, transparent 130px, #000 230px, transparent 85%); }
-#corporate .hz-steps { padding: clamp(24px, 3vw, 36px); border-radius: 22px; background: #102050; }
-#corporate .hz-steps h3 { color: #fff; }
-#corporate .hz-steps p { color: #d2deea; }
-#corporate .hz-step-n { color: #102050; background: #fff; }
+/* The three steps are boarding passes: navy stub, perforation with side notches, white body. */
+#corporate .hz-steps li { padding: 0 24px 24px; border-radius: 18px; background: #fff; box-shadow: 0 14px 30px rgba(16, 32, 80, .12); }
+#corporate .hz-step-n { display: flex; width: auto; height: 64px; justify-content: flex-start; align-items: center; margin: 0 -24px 20px; padding: 0 24px; border-bottom: 2px dashed rgba(255, 255, 255, .55); border-radius: 18px 18px 0 0; color: #fff; background: #102050; font-size: 1.15rem; letter-spacing: .14em; text-transform: uppercase; }
+#corporate .hz-step-n::before { content: "Step"; margin-right: .6em; }
+#corporate .hz-step-n::after { content: "\2708"; margin-left: auto; color: #00a0f8; font-size: 1.5rem; }
+#corporate .hz-steps li::before, #corporate .hz-steps li::after { content: ""; position: absolute; top: 55px; width: 18px; height: 18px; border-radius: 50%; background: #ecf5fe; }
+#corporate .hz-steps li::before { left: -9px; }
+#corporate .hz-steps li::after { right: -9px; }
 
 /* 07. Eco Retreat: contours behind the tiles */
 #eco-retreat { background: #fbfcfe; }
