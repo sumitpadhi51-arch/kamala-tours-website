@@ -286,3 +286,19 @@ body[data-page="testimonials"] .moments-grid img { display: block; width: 100%; 
 }
 @media (max-width: 560px) { body[data-page="testimonials"] .moments-grid { columns: 2; } }
 @media (prefers-reduced-motion: reduce) { body[data-page="testimonials"] .moments-grid img { transition: none; } body[data-page="testimonials"] .moments-grid figure:hover img { transform: none; } }
+
+/* Trip moments: open a photo large (js/photo-view.js). */
+body[data-page="testimonials"] .photo-open { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+body[data-page="testimonials"] .photo-open:focus-visible { outline: 3px solid var(--blue, #0068e0); outline-offset: -3px; border-radius: inherit; }
+body[data-page="testimonials"] .moments-grid figure:focus-within { outline: 3px solid var(--blue, #0068e0); outline-offset: 2px; }
+body[data-page="testimonials"] .photo-open::after { content: "View photo"; position: absolute; left: 10px; bottom: 10px; padding: 6px 12px; border-radius: 999px; color: #fff; background: rgba(8, 18, 46, .75); font-size: .75rem; font-weight: 700; text-transform: none; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+body[data-page="testimonials"] .photo-open:focus-visible::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { body[data-page="testimonials"] .photo-open:hover::after { opacity: 1; } }
+body[data-page="testimonials"] .photo-view { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(5, 10, 24, .93); cursor: zoom-out; opacity: 0; overflow: hidden; touch-action: pinch-zoom; transition: opacity .2s ease; }
+body[data-page="testimonials"] .photo-view[open] { display: grid; place-items: center; }
+body[data-page="testimonials"] .photo-view::backdrop { background: transparent; }
+body[data-page="testimonials"] .photo-view img { display: block; width: 94vw; height: 92vh; object-fit: contain; scale: .96; transition: scale .2s ease; }
+body[data-page="testimonials"] .photo-view.is-open { opacity: 1; }
+body[data-page="testimonials"] .photo-view.is-open img { scale: 1; }
+@media (prefers-reduced-motion: reduce) { body[data-page="testimonials"] .photo-view, body[data-page="testimonials"] .photo-view img, body[data-page="testimonials"] .photo-open::after { transition: none; } }
+body[data-page="testimonials"] .photo-view p { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
