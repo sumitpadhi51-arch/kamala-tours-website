@@ -211,5 +211,5 @@ Reviews sent with the form are stored in a free Upstash Redis database and shown
 | Colours | `css/style.css` (Global styles holds the logo palette for every page). Some colours are typed directly into individual rules. |
 | Fonts | The Google Fonts link at the top of every HTML file, and `--font-...` in `css/style.css` (Global styles). |
 | Auto-advance speed (Explore destinations) | `AUTO_MS` in the "Gentle auto-advance" part of `js/home-sections.js` (5000 = 5 seconds). It pauses on hover, touch and focus, and is off with reduced motion. |
-| Slide speed (Holiday experiences cards) | `SLIDE_MS` in `js/home-sections.js` (4000 = 4 seconds). |
+| Slide speed (Holiday experiences cards) | `SLIDE_MS` in `js/home-sections.js` (4000 = 4 seconds). On desktop the panels never change size: `css/home-sections.css` shows each as a slice with `clip-path`, and `OPEN` and `GAP` in the script set the open width and spacing. |
 | Slide speed (hero) | `ROTATION_MS` in `js/main.js`. |

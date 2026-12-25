@@ -32,10 +32,36 @@
     let onScreen = false;
     let ownScrollUntil = 0;
 
+    // Desktop positions (see css/home-sections.css). Widths are read only when the row is resized.
+    const GAP = 14;
+    const OPEN = 2.6; // the open panel is this many narrow panels wide
+    let narrow = 0;
+    const place = () => {
+      let left = 0;
+      cards.forEach((card, i) => {
+        const cut = i === active ? 0 : (narrow * (OPEN - 1)) / 2;
+        card.style.setProperty("--x", `${left - cut}px`);
+        card.style.setProperty("--cut", `${cut}px`);
+        left += narrow * (i === active ? OPEN : 1) + GAP;
+      });
+    };
+    // Sizes change without animating.
+    const measure = () => {
+      narrow = Math.max(0, (row.clientWidth - GAP * (cards.length - 1)) / (OPEN + cards.length - 1));
+      row.classList.add("no-anim");
+      row.style.setProperty("--open", `${narrow * OPEN}px`);
+      row.style.setProperty("--narrow", `${Math.max(0, narrow - 36)}px`);
+      place();
+      cards.forEach((card) => card.style.setProperty("--drop", `${card.querySelector(".experience-panel-more").offsetHeight}px`));
+      void row.offsetWidth;
+      requestAnimationFrame(() => row.classList.remove("no-anim"));
+    };
+
     const open = (index) => {
       active = index;
       cards.forEach((card, i) => card.classList.toggle("is-open", i === index));
       dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === index)));
+      place();
     };
 
     // Opens a card. On a swipe row only the row scrolls, never the page.
@@ -62,7 +88,14 @@
     };
 
     cards.forEach((card, index) => {
-      ["pointerenter", "focusin"].forEach((type) => card.addEventListener(type, () => open(index)));
+      // A short wait for the mouse, so crossing the row does not make the panels jump.
+      let wait;
+      card.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") wait = window.setTimeout(() => open(index), 100);
+        else if (!swipes()) open(index);
+      });
+      card.addEventListener("pointerleave", () => window.clearTimeout(wait));
+      card.addEventListener("focusin", () => open(index));
     });
     dots.forEach((dot, index) => dot.addEventListener("click", () => { show(index); schedule(); }));
 
@@ -72,12 +105,24 @@
     row.addEventListener("focusout", () => window.setTimeout(schedule, 0));
     row.addEventListener("touchstart", () => { touching = true; ownScrollUntil = 0; schedule(); }, { passive: true });
     ["touchend", "touchcancel"].forEach((type) => row.addEventListener(type, () => { touching = false; schedule(); }, { passive: true }));
-    // A visitor's own swipe or wheel scroll picks the current card.
-    row.addEventListener("scroll", () => {
-      if (!swipes() || Date.now() < ownScrollUntil) return;
+    // A visitor's own swipe or wheel scroll picks the current card, once, when it stops.
+    let settleTimer;
+    const ownSwipe = () => swipes() && Date.now() >= ownScrollUntil;
+    const settle = () => {
+      window.clearTimeout(settleTimer);
+      if (!ownSwipe()) return;
       open(nearest());
       schedule();
+    };
+    row.addEventListener("scroll", () => {
+      if (!ownSwipe()) return;
+      window.clearTimeout(timer);
+      if (!("onscrollend" in window)) {
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(settle, 120);
+      }
     }, { passive: true });
+    row.addEventListener("scrollend", settle);
 
     document.addEventListener("visibilitychange", schedule);
     [swipeQuery, motionQuery].forEach((query) => query.addEventListener("change", schedule));
@@ -91,6 +136,9 @@
     }
 
     open(0);
+    measure();
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(row);
+    document.fonts?.ready.then(measure);
     schedule();
   };
 
