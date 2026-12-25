@@ -116,6 +116,7 @@ The page is plain HTML. Its styles are in `css/services.css` (every rule starts 
 |---|---|---|---|---|
 | Page banner | Top banner and heading | `.page-hero-testimonials` | `style.css`, `responsive.css` | `animations.js` |
 | Reviews | Grid of approved reviews (3, 2 or 1 columns), the empty message, and a link to the reviews on Justdial | `#reviews`, `#reviews-grid` | `reviews.css` | `reviews-data.js`, `reviews.js` |
+| Moments from our trips | Photo grid. A click or tap opens a photo large; another click anywhere, or Escape, closes it. The large view uses the photo's `src` and `alt` | `.moments-grid`, `.photo-view` | `reviews.css` | `photo-view.js` |
 | Write a review | Form (name, trip, rating, review, consent). The review is saved by `api/reviews.js` and shows on Home and Testimonials at once. If the api is not set up or cannot be reached, the form offers a WhatsApp message instead | `#write-review`, `#review-form` | `reviews.css` | `reviews.js`, `api/reviews.js` |
 | Closing call to action | Invitation to inquire. Photo stays still on scroll; change it with `--cta-photo` in `chrome.css` block 06 | `.closing-cta` | `style.css`, `chrome.css` | `inquiry.js` |
 
