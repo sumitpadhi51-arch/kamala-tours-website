@@ -56,7 +56,7 @@ The whole page is built from one data file, `js/holiday-trips.js` (`window.HOLID
 | Corporate | Four options, three steps, WhatsApp button | `#corporate` | `holidays.css` | `inquiry.js` |
 | Eco Retreat tiles | Eight 3D picture tiles in the Eco Retreat section, `#eco-retreat` (the same tile design is used in Honeymoon). Only `.tilt-card` rotates (max 8°, mouse only); `.tilt-wrap` holds the grid position, reveal and perspective | `#eco-tiles`, `.tilt-wrap`, `.tilt-card` | `holidays.css` (section 11B) | `holidays.js` (`renderEcoTiles`, section 08 tilt) |
 | Closing call to action | Invitation to inquire. Photo stays still on scroll; change it with `--cta-photo` in `chrome.css` block 06 | `.closing-cta` | `style.css`, `chrome.css` | `inquiry.js` |
-| Trip details panel | `<dialog>` with overview, day-by-day, inclusions, WhatsApp and form buttons. Opens from a card or from `holidays.html#trip-<id>` | `#trip-dialog` | `holidays.css` | `holidays.js` |
+| Trip details panel | `<dialog>` with overview, itineraries, notes, WhatsApp and form buttons. Opens from a card or from `holidays.html#trip-<id>` | `#trip-dialog` | `holidays.css` | `holidays.js` |
 
 - **Banner film**: `js/holiday-flight.js` and `css/holiday-flight.css` (section 08) draw the flight film across the whole banner. It loops through Kashmir, Dubai and Singapore with no pause button; visitors who turn on "reduce motion" see a still arrival photo.
 - **View details panel**: content comes from `detailsHtml` in `js/holidays.js`; its look is in `css/holiday-details.css` and the photo tilt in `js/holiday-details.js`.

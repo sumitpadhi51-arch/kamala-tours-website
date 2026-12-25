@@ -157,7 +157,6 @@
 
     const body = [];
     if (trip.summary) body.push(`<section class="trip-block"><h3>Overview</h3><p>${esc(trip.summary)}</p></section>`);
-    if (Array.isArray(trip.highlights) && trip.highlights.length) body.push(`<section class="trip-block"><h3>Highlights</h3>${listHtml(trip.highlights, "trip-hl")}</section>`);
 
     if (hasPlan) {
       const days = trip.itinerary.map((day, index) => {
@@ -171,19 +170,11 @@
           </div>
         </li>`;
       }).join("");
-      body.push(`<section class="trip-block"><h3>Day by day</h3><ol class="trip-days">${days}</ol></section>`);
+      body.push(`<section class="trip-block"><h3>Itineraries</h3><ol class="trip-days">${days}</ol></section>`);
     } else {
       body.push('<section class="trip-block trip-plan-note"><h3>Plan on request</h3><p>Tell us your dates and we\'ll prepare a plan for you.</p></section>');
     }
 
-    const hasInc = Array.isArray(trip.inclusions) && trip.inclusions.length;
-    const hasExc = Array.isArray(trip.exclusions) && trip.exclusions.length;
-    if (hasInc || hasExc) {
-      body.push(`<section class="trip-block trip-incexc${hasInc && hasExc ? "" : " trip-incexc--one"}">
-        ${hasInc ? `<div><h3>Inclusions</h3>${listHtml(trip.inclusions, "trip-inc")}</div>` : ""}
-        ${hasExc ? `<div><h3>Exclusions</h3>${listHtml(trip.exclusions, "trip-exc")}</div>` : ""}
-      </section>`);
-    }
     if (Array.isArray(trip.notes) && trip.notes.length) body.push(`<section class="trip-block"><h3>Good to know</h3>${listHtml(trip.notes, "trip-notes")}</section>`);
 
     parts.push(`<div class="trip-detail-body">${body.join("")}</div>`);
@@ -199,7 +190,7 @@
   const state = { query: "" };
   const expanded = { odisha: false, domestic: false, international: false, "eco-retreat": false };
   const searchText = new Map(trips.map((trip) => [trip.id, norm([trip.name, (trip.route || []).join(" "), (trip.highlights || []).join(" "), (trip.tags || []).join(" ")].join(" "))]));
-  const places = (Array.isArray(data.odishaPlaces) ? data.odishaPlaces : []).map((place) => ({ name: place.name, image: place.image }));
+  const places = (Array.isArray(data.odishaPlaces) ? data.odishaPlaces : []).map((place) => ({ name: place.name, image: place.image, includes: place.includes || [] }));
 
   const isFiltering = () => Boolean(norm(state.query));
 
@@ -252,7 +243,7 @@
         <div class="tilt-shade" aria-hidden="true"></div>
         <div class="tilt-glow" aria-hidden="true"></div>
         <div class="tilt-top">
-          <div class="tilt-title"><h3>${esc(place.name)}</h3><p class="tilt-place">Odisha</p></div>
+          <div class="tilt-title"><h3>${esc(place.name)} <span class="tilt-place">(Odisha)</span></h3>${place.includes.length ? `<p class="tilt-place">${place.includes.map(esc).join(" · ")}</p>` : ""}</div>
           <a class="tilt-arrow" href="contact.html#inquiry" aria-label="Plan a trip to ${esc(place.name)}">${ICON.arrow}</a>
         </div>
         <a class="tilt-cta" href="contact.html#inquiry">Plan This Place<span class="sr-only">: ${esc(place.name)}</span></a>
