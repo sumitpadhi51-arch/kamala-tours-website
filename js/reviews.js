@@ -1,4 +1,4 @@
-// reviews.js: traveller reviews on Home (a slow row) and Testimonials (a grid), and the "Write a review" form.
+// reviews.js: traveller reviews on Testimonials (a slow row) and the "Write a review" form.
 // Reviews come from js/reviews-data.js (approved ones with text) and from api/reviews.js (reviews visitors send with the form).
 // With the api working, a review sent with the form shows on the page straight away. Without it (not set up yet, or offline), the form opens WhatsApp instead.
 // Review text is always inserted with textContent, never innerHTML.
@@ -9,8 +9,7 @@
   const all = window.REVIEWS_DATA || [];
   const isShown = (review) => review && review.approved === true && String(review.text || "").trim();
   const visible = all.filter(isShown);
-  let rebuildHome = () => {};
-  let renderGrid = () => {};
+  let rebuildRow = () => {};
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const phone = window.matchMedia("(max-width: 760px)");
 
@@ -61,9 +60,9 @@
     if (text && more) more.hidden = text.scrollHeight <= text.clientHeight + 1;
   });
 
-  // ---- Home: the row of cards ----
+  // ---- The row of cards ----
   const marquee = document.querySelector("#reviews-marquee");
-  const emptyHome = document.querySelector("#reviews-empty");
+  const emptyRow = document.querySelector("#reviews-empty");
   if (marquee) {
     {
       const track = el("div", "reviews-track");
@@ -71,8 +70,8 @@
       let hold = 0;
 
       const build = () => {
-        if (!visible.length) { marquee.hidden = true; if (emptyHome) emptyHome.hidden = false; return; }
-        if (emptyHome) emptyHome.hidden = true;
+        if (!visible.length) { marquee.hidden = true; if (emptyRow) emptyRow.hidden = false; return; }
+        if (emptyRow) emptyRow.hidden = true;
         marquee.hidden = false;
         track.innerHTML = "";
         track.style.removeProperty("--duration");
@@ -83,7 +82,7 @@
           track.append(item);
         });
         if (!track.isConnected) marquee.append(track);
-        const edge = document.querySelector("#testimonials .container")?.getBoundingClientRect().left || 0;
+        const edge = document.querySelector(".reviews-section .container")?.getBoundingClientRect().left || 0;
         marquee.style.setProperty("--edge", `${Math.round(edge)}px`);
         const swipe = reduceMotion.matches;
         markLongCards(track);
@@ -119,7 +118,7 @@
       marquee.addEventListener("pointercancel", release);
       marquee.addEventListener("click", (event) => { if (event.target.closest(".review-more")) setPaused(true); });
 
-      rebuildHome = build;
+      rebuildRow = build;
       build();
       let resizeTimer = 0;
       window.addEventListener("resize", () => { window.clearTimeout(resizeTimer); resizeTimer = window.setTimeout(build, 200); });
@@ -128,33 +127,9 @@
     }
   }
 
-  // ---- Testimonials: the card grid ----
-  const grid = document.querySelector("#reviews-grid");
-  const emptyPage = document.querySelector("#reviews-grid-empty");
-  if (grid) {
-    // The first draw fades the cards in with the rest of the page; later draws (new reviews arriving) show them at once.
-    renderGrid = (first) => {
-      if (!visible.length) { grid.hidden = true; if (emptyPage) emptyPage.hidden = false; return; }
-      if (emptyPage) emptyPage.hidden = true;
-      grid.hidden = false;
-      grid.replaceChildren(...visible.map((review, index) => {
-        const card = buildCard(review);
-        if (first) {
-          card.classList.add("reveal");
-          card.style.setProperty("--reveal-delay", `${(index % 3) * 100}ms`);
-        }
-        return card;
-      }));
-      markLongCards(grid);
-    };
-    renderGrid(true);
-    window.addEventListener("resize", () => markLongCards(grid));
-  }
-
   // ---- Reviews other visitors have sent: added in front of the approved ones ----
-  const refresh = () => { rebuildHome(); renderGrid(false); };
   let apiReady = false;
-  if (marquee || grid) {
+  if (marquee) {
     fetch("/api/reviews", { headers: { Accept: "application/json" } })
       .then((response) => {
         apiReady = response.ok;
@@ -165,7 +140,7 @@
         const sent = (Array.isArray(list) ? list : []).filter(isShown);
         if (!sent.length) return;
         visible.unshift(...sent);
-        refresh();
+        rebuildRow();
       })
       .catch(() => {});
   }
@@ -280,11 +255,11 @@
       }))
       .then((data) => {
         visible.unshift(data.review);
-        refresh();
+        rebuildRow();
         form.reset();
         updateCounter();
         status.replaceChildren(el("span", "", "Thank you! Your review is now on this website."));
-        if (grid) grid.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+        if (marquee) marquee.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
       })
       .catch((error) => {
         status.replaceChildren();

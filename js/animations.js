@@ -123,7 +123,6 @@
 //   01. Reveals: start earlier, show at once what is already on screen
 //   02. Photos: navy placeholder while loading, then a fade-in; Discover photos load early
 //   04. Gentle parallax (desktop only)
-//   05. About: connecting line in "How It Works" draws as you scroll
 //
 // Everything here is switched off for visitors who ask for reduced motion (blocks 01, 02 and 04 to 05).
 
@@ -239,38 +238,6 @@
     window.addEventListener("resize", sync, { passive: true });
     wide.addEventListener("change", sync);
     sync();
-  }
-
-  // ---- 05. About: "How It Works" line draws as you scroll ----
-  const steps = $(".about-steps");
-  if (steps && !reduce) {
-    const stepItems = $$("li", steps);
-    let waiting = false;
-    const draw = () => {
-      waiting = false;
-      const screen = window.innerHeight;
-      const stacked = stepItems.length > 1 && stepItems[1].offsetTop - stepItems[0].offsetTop > 20;
-      if (stacked) {
-        // Phones: one line down the side; each piece fills as the reading line passes its step.
-        const reading = screen * 0.62;
-        stepItems.forEach((item, index) => {
-          const next = stepItems[index + 1];
-          if (!next) return;
-          const here = item.getBoundingClientRect().top + 28;
-          const there = next.getBoundingClientRect().top + 28;
-          item.style.setProperty("--seg", clamp((reading - here) / (there - here)).toFixed(3));
-        });
-      } else {
-        // Wide screens: the two pieces of line fill one after the other.
-        const box = steps.getBoundingClientRect();
-        const progress = clamp((screen * 0.82 - box.top) / (screen * 0.38));
-        stepItems.forEach((item, index) => item.style.setProperty("--seg", clamp(progress * 2 - index).toFixed(3)));
-      }
-    };
-    const ask = () => { if (!waiting) { waiting = true; window.requestAnimationFrame(draw); } };
-    window.addEventListener("scroll", ask, { passive: true });
-    window.addEventListener("resize", ask, { passive: true });
-    draw();
   }
 
 })();

@@ -278,7 +278,6 @@
     { id: "sikkim", category: "domestic", status: "enquiry", name: "Sikkim", ...demo(22500), image: P + "sikkim.jpg", tags: ["mountains"], route: ["Sikkim"], summary: "Mountain scenery, monasteries and high-altitude lakes." },
     { id: "ooty-mysore", category: "domestic", status: "enquiry", name: "Ooty & Mysore", ...demo(17500), image: P + "ooty.jpg", tags: ["mountains", "family"], route: ["Mysore", "Ooty"], summary: "Mysore's palace city paired with the Nilgiri hills." },
     { id: "visakhapatnam", category: "domestic", status: "enquiry", name: "Visakhapatnam", ...demo(12000), image: P + "visakhapatnam-rk-beach.jpg", tags: ["beach", "family"], route: ["Visakhapatnam"], summary: "Beaches and hill viewpoints on the Andhra coast." },
-    { id: "sundarban", category: "domestic", status: "enquiry", name: "Sundarban", ...demo(11500), image: P + "sundarban.jpg", tags: ["nature", "wildlife"], route: ["Sundarban"], summary: "Boat journeys through mangrove waterways." },
 
     /* ---------- INTERNATIONAL ---------- */
     {
@@ -314,7 +313,7 @@
       exclusions: INTL_EXCLUDES, notes: []
     },
     {
-      id: "thailand", category: "international", status: "itinerary", name: "Thailand – Bangkok & Pattaya", nights: 4, days: 5, ...demo(42000),
+      id: "thailand", category: "international", status: "itinerary", name: "Bangkok - Thailand & Pattaya", nights: 4, days: 5, ...demo(42000),
       image: P + "bangkok.jpg", tags: ["city", "beach", "family", "honeymoon"],
       route: ["Pattaya", "Coral Island", "Bangkok"],
       summary: "Pattaya, Coral Island and Bangkok's temples and Safari World.",
@@ -413,9 +412,9 @@
     // Quick filters inside the Odisha section. Each one matches the trips listed.
     odishaPlaces: [
       { name: "Konark", image: P + "konark.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag"], overview: "Home of the 13th-century Sun Temple, built in the form of a giant stone chariot, with Chandrabhaga beach a short drive away." },
-      { name: "Chilika", image: P + "chilika-kalijai.jpg", trips: ["odisha-tour-5-days", "puri-konark-satapada", "odisha-vizag"], overview: "A vast brackish-water lake with boat rides, island temples, winter birds and Irrawaddy dolphins near Satapada." },
+      { name: "Chilika", image: P + "chilika-kalijai-temple.jpg", trips: ["odisha-tour-5-days", "puri-konark-satapada", "odisha-vizag"], overview: "A vast brackish-water lake with boat rides, island temples, winter birds and Irrawaddy dolphins near Satapada." },
       { name: "Bhubaneswar", image: P + "bhubaneswar-lingaraj.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar"], overview: "The temple city of Odisha, known for the Lingaraj and Mukteswar temples and the rock-cut Khandagiri and Udayagiri caves." },
-      { name: "Puri", image: P + "puri.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar", "jagannath-gangasagar"], overview: "A seaside pilgrim town known for the Jagannath Temple, its golden beach and the craft village of Raghurajpur nearby." },
+      { name: "Puri", image: P + "puri-collage.jpg", trips: ["golden-triangle", "odisha-tour-3-days", "odisha-tour-5-days", "puri-konark-satapada", "buddhist-tour", "odisha-vizag", "puri-bhubaneswar", "jagannath-gangasagar"], overview: "A seaside pilgrim town known for the Jagannath Temple, its golden beach and the craft village of Raghurajpur nearby." },
       { name: "Koraput", image: P + "koraput-temple.jpg", trips: ["koraput-tour"], includes: ["Talamali", "Kolab"], overview: "Green hills, waterfalls and tribal heritage in southern Odisha, with Deomali, Talamali and the Kolab reservoir to explore." },
       { name: "Sundarban", region: "West Bengal", image: P + "sundarban.jpg", overview: "Mangrove forests, tidal creeks and quiet river shores for travellers who enjoy nature." },
       { name: "Sonapur", image: P + "eco-sonapur-bahuda.jpg", overview: "A quiet beach where the Bahuda River meets the Bay of Bengal." },

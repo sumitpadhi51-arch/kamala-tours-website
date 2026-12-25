@@ -47,10 +47,10 @@ body[data-page="about"] .site-header:not(.is-solid) .nav-cta:hover { background:
 .about-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .about-hero-visual { position: relative; min-width: 0; }
 .about-hero-photo { margin: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.3); border-radius: 28px; aspect-ratio: 4 / 3.1; box-shadow: 0 30px 70px rgba(2, 10, 34, .45); }
-.about-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
-.about-chip { position: absolute; padding: 12px 18px; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; color: var(--navy); background: rgba(255,255,255,.94); box-shadow: 0 14px 34px rgba(2,10,34,.32); font-size: .8rem; font-weight: 700; white-space: nowrap; }
-.about-chip-one { top: 22px; left: -26px; }
-.about-chip-two { right: -14px; bottom: 26px; }
+.about-hero-photo { position: relative; }
+.about-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease; }
+.about-hero-photo img:first-child, .about-hero-photo.has-slides img.is-on { opacity: 1; }
+.about-hero-photo.has-slides img:not(.is-on) { opacity: 0; }
 .about-flight { position: absolute; z-index: 1; top: calc(var(--header-h) - 8px); left: 22%; width: 28%; height: 90px; overflow: visible; pointer-events: none; }
 .about-flight path#flight-path { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1 9; }
 .about-flight #flight-plane { fill: #9bd8ff; }
@@ -118,9 +118,7 @@ body[data-page="about"] .site-header:not(.is-solid) .nav-cta:hover { background:
 .about-steps-head h2 { max-width: 20ch; margin-inline: auto; text-wrap: balance; }
 .about-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 32px; margin: 0; padding: 0; list-style: none; }
 .about-steps li { position: relative; text-align: center; }
-.about-steps li:not(:last-child)::after { position: absolute; top: 27px; left: calc(50% + 36px); width: calc(100% - 40px); height: 2px; background: var(--blue); content: ""; opacity: .45; transform-origin: left; transition: transform .35s ease var(--line-delay, 0ms); }
-.about-steps li:nth-child(1) { --line-delay: 350ms; }
-.about-steps li:nth-child(2) { --line-delay: 750ms; }
+.about-steps li:not(:last-child)::after { position: absolute; top: 27px; left: calc(50% + 36px); width: calc(100% - 40px); height: 2px; background: var(--blue); content: ""; opacity: .45; }
 .about-step-number { display: grid; width: 56px; height: 56px; margin: 0 auto 18px; place-items: center; border-radius: 50%; color: #fff; background: var(--navy); font-weight: 700; transition: scale .3s ease, background .3s ease; }
 .about-steps h3 { margin-bottom: 8px; font-size: 1.2rem; transition: color .3s ease; }
 .about-steps p { max-width: 34ch; margin: 0 auto; color: var(--muted); text-wrap: balance; }
@@ -138,7 +136,6 @@ body[data-page="about"] .closing-inner { align-items: center; }
 ========================================= */
 .reveal { transition: opacity .7s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms), transform .7s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms); }
 .motion-ready .reveal:not(.is-visible) { transform: translateY(24px); }
-.about-steps li.reveal { transition-duration: .5s, .5s; }
 /* Cards slide in from the right (they fade up on narrow screens). */
 .motion-ready .about-cards .reveal:not(.is-visible) { transform: translateX(24px); }
 /* The circles pop in one by one, so their box does not move. */
@@ -147,15 +144,12 @@ body[data-page="about"] .closing-inner { align-items: center; }
 .about-circle-top { --pop-delay: 120ms; }
 .about-circle-low { --pop-delay: 240ms; }
 .motion-ready .about-circles:not(.is-visible) figure { opacity: 0; scale: .85; }
-/* Steps: the line between circles draws after the circle before it has appeared. */
-.motion-ready .about-steps li:not(.is-visible)::after { transform: scaleX(0); }
 
-/* Banner entrance: eyebrow, heading lines, paragraph, buttons, then photo and labels. */
+/* Banner entrance: eyebrow, heading lines, paragraph, buttons, then photo. */
 .motion-ready .about-hero .page-hero-content > * { animation: none; }
 .motion-ready .about-hero .about-seq { animation: about-up .7s cubic-bezier(.2, .7, .2, 1) both calc(.05s + var(--i) * .1s); }
 .rise { display: inline-block; }
 .motion-ready .about-hero-photo { animation: about-photo-in .8s cubic-bezier(.2, .7, .2, 1) both .25s; }
-.motion-ready .about-chip { animation: about-fade .6s ease both .9s; }
 @keyframes about-up { from { opacity: 0; translate: 0 24px; } }
 @keyframes about-photo-in { from { opacity: 0; scale: .96; } }
 @keyframes about-fade { from { opacity: 0; } }
@@ -165,8 +159,6 @@ body[data-page="about"] .closing-inner { align-items: center; }
   .about-hero::before { animation: about-drift 16s ease-in-out infinite alternate; }
   .about-hero::after { animation: about-drift 20s ease-in-out infinite alternate-reverse; }
   .about-hero-photo img { animation: about-zoom 14s ease-in-out infinite alternate; }
-  .motion-ready .about-chip { animation: about-fade .6s ease both .9s, about-float 6s ease-in-out 1.5s infinite; }
-  .motion-ready .about-chip-two { animation-delay: .9s, 4.5s; }
   .about-ticker-row { animation: about-scroll 60s linear infinite; }
   .about-ticker:hover .about-ticker-row { animation-play-state: paused; }
   .about-circles::before { animation: about-turn 40s linear infinite; }
@@ -208,8 +200,6 @@ body[data-page="about"] .closing-inner { align-items: center; }
   .about-hero .page-hero-content { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .about-hero-visual { width: 100%; max-width: none; }
   .about-hero-photo { aspect-ratio: 16 / 9; }
-  .about-chip-one { top: 14px; left: 14px; }
-  .about-chip-two { right: 14px; bottom: 14px; }
   .about-who-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .about-circles { max-width: 520px; margin-inline: auto; }
 }
@@ -218,7 +208,6 @@ body[data-page="about"] .closing-inner { align-items: center; }
 }
 @media (max-width: 650px) {
 
-  .about-chip { padding: 8px 12px; font-size: .75rem; }
   .about-flight { left: 40%; width: 52%; }
   .motion-ready .about-cards .reveal:not(.is-visible) { transform: translateY(24px); }
   .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
@@ -226,8 +215,7 @@ body[data-page="about"] .closing-inner { align-items: center; }
   .about-route strong { font-size: 1.4rem; }
   .about-steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .about-steps li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; text-align: left; }
-  .about-steps li:not(:last-child)::after { top: 56px; left: 27px; width: 2px; height: calc(100% - 28px); transform-origin: top; }
-  .motion-ready .about-steps li:not(.is-visible)::after { transform: scaleY(0); }
+  .about-steps li:not(:last-child)::after { top: 56px; left: 27px; width: 2px; height: calc(100% - 28px); }
   .about-step-number { grid-row: span 2; margin: 0; }
   .about-steps p { max-width: none; margin: 0; }
 }
@@ -363,15 +351,12 @@ body[data-page="about"] .about-ticker:hover .about-ticker-row, body[data-page="a
 
 /* =========================================
    17. ABOUT: HOW IT WORKS
-   A soft panel and texture, and a connecting line that fills as you scroll (the polish script at the end of js/animations.js sets --seg).
+   A soft panel and texture behind the steps.
 ========================================= */
 body[data-page="about"] .about-steps-section { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, var(--cream), #f1f5fb); }
 body[data-page="about"] .about-steps-section::before { position: absolute; z-index: -1; inset: 0; content: ""; pointer-events: none; opacity: .6; background: url("../assets/images/backgrounds/contours.svg") 50% 50% / min(860px, 120%) auto no-repeat; }
 body[data-page="about"] .about-steps { padding: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 40px); border: 1px solid rgba(16, 32, 80, .08); border-radius: 24px; background: rgba(255, 255, 255, .72); box-shadow: 0 22px 54px rgba(16, 32, 80, .07); }
-html.motion-ready body[data-page="about"] .about-steps li:not(:last-child)::after { opacity: .7; transform: scaleX(var(--seg, 1)); transition: none; }
-@media (max-width: 650px) {
-  html.motion-ready body[data-page="about"] .about-steps li:not(:last-child)::after { transform: scaleY(var(--seg, 1)); }
-}
+body[data-page="about"] .about-steps li:not(:last-child)::after { opacity: .7; }
 
 
 /* 20c. Reduced motion (About): the destination strip stands still */
@@ -381,8 +366,70 @@ html.motion-ready body[data-page="about"] .about-steps li:not(:last-child)::afte
 
 /* CLIENT CONTENT */
 #our-values { background: #e8f2fd; }
-#our-values .values-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-#our-values .about-card { display: block; }
-#our-values .values-commitment { margin: 28px 0 0; padding: 20px 24px; border-left: 4px solid var(--blue); border-radius: 12px; background: #fff; color: var(--navy); font-size: 1.05rem; }
+#our-values .values-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; counter-reset: value; list-style: none; }
+#our-values .values-grid li { counter-increment: value; }
+#our-values .about-card { display: block; position: relative; isolation: isolate; overflow: hidden; padding: 28px 24px; border-radius: 22px; box-shadow: 0 18px 40px rgba(16, 32, 80, .08); }
+#our-values .about-card::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(120deg, var(--navy), var(--blue)); content: ""; scale: 0 1; transform-origin: left; transition: scale .45s ease; }
+#our-values .about-card::after { position: absolute; top: 14px; right: 20px; color: rgba(0, 104, 224, .14); font: 800 3.2rem/1 var(--font-display); content: "0" counter(value); transition: color .3s ease; }
+#our-values .value-icon { display: grid; width: 60px; height: 60px; margin-bottom: 20px; place-items: center; border-radius: 18px; background: linear-gradient(135deg, var(--navy), var(--blue)); transition: background .3s ease, rotate .3s ease; }
+#our-values .about-card svg { width: 32px; height: 32px; stroke: #fff; stroke-width: 1.8; }
+#our-values h3 { margin-bottom: 8px; font-size: 1.1rem; }
+#our-values :is(h3, p) { transition: color .3s ease; }
+#our-values .values-commitment { margin: 28px 0 0; padding: 28px 32px; border-radius: 22px; color: #fff; text-align: center; font-size: 1.1rem; background: linear-gradient(125deg, var(--navy-deep), var(--navy) 55%, #0057bd); box-shadow: 0 24px 48px rgba(16, 32, 80, .2); }
+#our-values .values-commitment strong { display: block; margin-bottom: 6px; color: #9bd8ff; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+@media (hover: hover) and (pointer: fine) {
+  #our-values .about-card:hover::before { scale: 1 1; }
+  #our-values .about-card:hover::after { color: rgba(255, 255, 255, .22); }
+  #our-values .about-card:hover :is(h3, p) { color: #fff; }
+  #our-values .about-card:hover .value-icon { background: rgba(255, 255, 255, .18); rotate: -6deg; }
+}
 @media (max-width: 1023px) { #our-values .values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 650px) { #our-values .values-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* =========================================
+   MISSION AND VISION: hover animation
+========================================= */
+/* Blue fills the card from left to right; the icon and text turn white. */
+#who-we-are .about-cards .about-card { position: relative; isolation: isolate; overflow: hidden; }
+#who-we-are .about-cards .about-card::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(120deg, var(--navy), var(--blue)); content: ""; scale: 0 1; transform-origin: left; transition: scale .45s ease; }
+#who-we-are .about-cards :is(svg, h3, p) { transition: stroke .3s ease, color .3s ease, scale .3s ease; }
+.icon-arrow, .icon-vision circle { transform-box: fill-box; transform-origin: center; }
+@media (hover: hover) and (pointer: fine) {
+  #who-we-are .about-cards .about-card:hover::before { scale: 1 1; }
+  #who-we-are .about-cards .about-card:hover svg { stroke: #fff; }
+  #who-we-are .about-cards .about-card:hover :is(h3, p) { color: #fff; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .about-card:hover .icon-arrow { animation: about-arrow .7s cubic-bezier(.2, .7, .2, 1); }
+  .about-card:hover .icon-vision circle { animation: about-look 1.2s ease-in-out; }
+}
+@keyframes about-arrow { from { translate: 9px -9px; opacity: 0; } 70% { translate: -1px 1px; opacity: 1; } }
+@keyframes about-look { 30% { translate: -4px 0; } 65% { translate: 4px 0; } 85% { scale: 1.3; } }
+
+/* =========================================
+   A CLEAR STARTING POINT: one card per step, with an icon and a large number
+========================================= */
+body[data-page="about"] .about-steps { counter-reset: step; align-items: stretch; padding: 0; border: 0; background: none; box-shadow: none; }
+body[data-page="about"] .about-steps li { counter-increment: step; padding: 32px 24px 28px; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 18px 40px rgba(16, 32, 80, .08); transition: translate .35s ease, border-color .35s ease, box-shadow .35s ease; }
+body[data-page="about"] .about-steps li::before { position: absolute; top: 10px; right: 20px; color: rgba(0, 104, 224, .14); font: 800 3.6rem/1 var(--font-display); content: "0" counter(step); transition: color .35s ease, translate .35s ease; }
+body[data-page="about"] .about-step-number { position: relative; z-index: 1; background: linear-gradient(135deg, var(--navy), var(--blue)); box-shadow: 0 0 0 7px rgba(0, 104, 224, .1); }
+.about-step-number svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+body[data-page="about"] .about-steps li:not(:last-child)::after { z-index: 2; top: 59px; left: calc(50% + 42px); width: calc(100% - 52px); }
+@media (hover: hover) and (pointer: fine) {
+  body[data-page="about"] .about-steps li:hover { border-color: var(--blue); box-shadow: 0 26px 52px rgba(16, 32, 80, .14); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body[data-page="about"] .about-steps li:hover { translate: 0 -8px; }
+  body[data-page="about"] .about-steps li:hover::before { color: rgba(0, 104, 224, .3); translate: 0 6px; }
+  body[data-page="about"] .about-step-number svg { transition: scale .35s ease; }
+  body[data-page="about"] .about-steps li:hover .about-step-number svg { scale: 1.12; }
+}
+@media (max-width: 650px) {
+  body[data-page="about"] .about-steps { gap: 14px; }
+  body[data-page="about"] .about-steps li { padding: 22px 18px; }
+  body[data-page="about"] .about-steps li::before { font-size: 2.4rem; }
+  body[data-page="about"] .about-steps li:not(:last-child)::after { display: none; }
+}
+
+/* Tighter, equal space above and below every section on this page */
+body[data-page="about"] { --section-y: clamp(40px, 4.4vw, 60px); }
