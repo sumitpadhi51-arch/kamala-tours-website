@@ -23,11 +23,15 @@
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/chrome.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/offices.css">
   <script src="js/config.js" defer></script>
   <script src="js/destinations.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/inquiry.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer crossorigin=""></script>
+  <script src="js/offices.js" defer></script>
   <script src="js/animations.js" defer></script>
 </head>
 <body data-page="contact">
@@ -118,21 +122,24 @@
     </section>
     <!-- END SECTION 03: INQUIRY FORM (#inquiry) -->
     <!-- ==================================================
-         SECTION 04: OFFICES
-         What it does: Office addresses and map links
-         Styles: css/style.css, css/responsive.css
-         Script: none
+         SECTION 04: MEET US
+         What it does: Map of the offices and two office cards; choosing an office points the map at it
+         Styles: css/offices.css
+         Script: js/offices.js, js/config.js (office names, addresses and pin positions), Leaflet map library
          ================================================== -->
-    <section class="section-pad section-tint office-section">
+    <section class="section-pad about-offices-section" id="meet-us" aria-labelledby="meet-title">
       <div class="container">
-        <div class="section-heading reveal"><div><p class="eyebrow">Find us</p><h2>Our office <em>locations</em></h2></div><p class="section-lede">Open a map search for directions to one of our listed offices.</p></div>
-        <div class="office-grid">
-          <article class="office-card reveal" data-reveal-delay="0"><span class="office-number">01 / Bhubaneswar</span><h3>Bhubaneswar</h3><address>Jharedpada,<br>Bhubaneswar – 751006</address><a class="text-link" data-map="bhubaneswar" href="https://www.google.com/maps/search/?api=1&amp;query=Jharedpada%2C%20Bhubaneswar%20751006" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a></article>
-          <article class="office-card reveal" data-reveal-delay="90"><span class="office-number">02 / Cuttack</span><h3>Cuttack</h3><address>Near Maa Charchika Temple,<br>Banki, Cuttack</address><a class="text-link" data-map="cuttack" href="https://www.google.com/maps/search/?api=1&amp;query=Maa%20Charchika%20Temple%2C%20Banki%2C%20Cuttack" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a></article>
+        <div class="section-heading reveal"><div><p class="eyebrow">Meet us</p><h2 id="meet-title">Two offices. <em>One team to talk to.</em></h2></div></div>
+        <!-- The map shows all offices at once. js/offices.js builds it from js/config.js and flies to an office when it is chosen. -->
+        <div class="about-map reveal" data-reveal-delay="100">
+          <div id="office-map" role="region" aria-label="Map of the Kamala Tours And Event offices"><p class="about-map-fallback">The map could not load. Use "Get directions" on any office below.</p></div>
+          <button type="button" class="about-map-all" id="map-all" aria-pressed="true">All offices</button>
         </div>
+        <ul class="about-offices" id="about-offices"></ul>
+        <noscript><p>Jharedpada, Bhubaneswar – 751006. Near Maa Charchika Temple, Banki, Cuttack.</p></noscript>
       </div>
     </section>
-    <!-- END SECTION 04: OFFICES -->
+    <!-- END SECTION 04: MEET US -->
   </main>
   <!-- ==================================================
        SECTION 05: FOOTER

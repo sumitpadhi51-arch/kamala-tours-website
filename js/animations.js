@@ -124,7 +124,6 @@
 //   02. Photos: navy placeholder while loading, then a fade-in; Discover photos load early
 //   04. Gentle parallax (desktop only)
 //   05. About: connecting line in "How It Works" draws as you scroll
-//   06. About: tap-to-call numbers on the office cards
 //
 // Everything here is switched off for visitors who ask for reduced motion (blocks 01, 02 and 04 to 05).
 
@@ -274,25 +273,6 @@
     draw();
   }
 
-  // ---- 06. About: office cards show the two phone numbers as tap-to-call links ----
-  // The cards are built by js/about.js, so wait for them. The numbers are the ones already shown in the footer.
-  const officeList = $("#about-offices");
-  if (officeList) {
-    const addPhones = () => {
-      $$(".office-tile", officeList).forEach((tile) => {
-        if (tile.querySelector(".p-office-phones")) return;
-        const phones = document.createElement("p");
-        phones.className = "p-office-phones";
-        phones.innerHTML = '<a href="tel:+919090135915">+91 90901 35915</a><a href="tel:+919090132915">+91 90901 32915</a>';
-        // A tap on a number should dial, not move the map.
-        phones.addEventListener("click", (event) => event.stopPropagation());
-        const address = $("address", tile);
-        if (address) address.after(phones);
-      });
-    };
-    if (officeList.children.length) addPhones();
-    else new MutationObserver((records, observer) => { if (officeList.children.length) { observer.disconnect(); addPhones(); } }).observe(officeList, { childList: true });
-  }
 })();
 
 // Logo loading screen: ends it when the page has loaded (never before 0.7s, so the logo can be seen) and remembers it for this visit.

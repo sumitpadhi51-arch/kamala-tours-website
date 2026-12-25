@@ -55,14 +55,12 @@
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/chrome.css">
   <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="css/about.css">
   <script src="js/config.js" defer></script>
   <script src="js/about-data.js" defer></script>
   <script src="js/destinations.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/inquiry.js" defer></script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer crossorigin=""></script>
   <script src="js/about.js" defer></script>
   <script src="js/animations.js" defer></script>
 </head>
@@ -228,25 +226,6 @@
       </div>
     </section>
     <!-- END SECTION 04: HOW IT WORKS -->
-    <!-- ==================================================
-         SECTION 05: MEET US
-         What it does: Map of the offices and two office cards; choosing an office points the map at it
-         Styles: css/about.css
-         Script: js/about.js, js/config.js (office names, addresses and pin positions), Leaflet map library
-         ================================================== -->
-    <section class="section-pad about-offices-section" id="meet-us" aria-labelledby="meet-title">
-      <div class="container">
-        <div class="about-head reveal"><p class="eyebrow">Meet us</p><h2 id="meet-title">Two offices. <em>One team to talk to.</em></h2></div>
-        <!-- The map shows all offices at once. js/about.js builds it from js/config.js and flies to an office when it is chosen. -->
-        <div class="about-map reveal" data-reveal-delay="100">
-          <div id="office-map" role="region" aria-label="Map of the Kamala Tours And Event offices"><p class="about-map-fallback">The map could not load. Use "Get directions" on any office below.</p></div>
-          <button type="button" class="about-map-all" id="map-all" aria-pressed="true">All offices</button>
-        </div>
-        <ul class="about-offices" id="about-offices"></ul>
-        <noscript><p><a href="contact.html">See our office addresses on the contact page.</a></p></noscript>
-      </div>
-    </section>
-    <!-- END SECTION 05: MEET US -->
     <!-- ==================================================
          SECTION 06: CLOSING CALL TO ACTION
          What it does: Invitation to send an inquiry

@@ -39,7 +39,6 @@ The header and footer are copied into all 7 HTML files. **If you change one, cha
 | Our story | Company history and a journey route | `#our-story` | `about.css` | `animations.js` |
 | Our values | Four value cards and the "Our commitment" line, between Our story and How it works | `#our-values` | `about.css` (CLIENT CONTENT) | `animations.js` |
 | How it works | Three steps joined by a line that draws itself | `#how-it-works` | `about.css` | `animations.js` |
-| Meet us | Light section: a map with both offices pinned and two equal office cards; choosing an office (or "Show on map") flies the map to it, "All offices" zooms back out | `#meet-us`, `#office-map` | `about.css` | `about.js`, `config.js` |
 | Closing call to action | Invitation to inquire. Photo stays still on scroll; change it with `--cta-photo` in `chrome.css` block 06 | `.closing-cta` | `style.css`, `chrome.css` | `inquiry.js` |
 
 ## Holidays (`holidays.html`)
@@ -126,7 +125,7 @@ The page is plain HTML. Its styles are in `css/services.css` (every rule starts 
 |---|---|---|---|---|
 | Page banner | Top banner and heading | `.page-hero-contact` | `style.css`, `responsive.css` | `animations.js` |
 | Inquiry form | Contact details (with GSTIN) and the form. The optional Return date cannot be before the start date and is added to the WhatsApp message only when filled in | `#inquiry`, `#booking-inquiry-form` | `style.css` | `inquiry.js` |
-| Offices | Addresses and map links | `.office-section` | `style.css` | none |
+| Meet us | Light section: a map with both offices pinned and two equal office cards; choosing an office (or "Show on map") flies the map to it, "All offices" zooms back out | `#meet-us`, `#office-map` | `offices.css` | `offices.js`, `config.js` |
 
 ## Photo credits (`photo-credits.html`)
 
@@ -159,7 +158,7 @@ The polish code has no files of its own. It sits at the end of the files below, 
 | Section texture | `contours.svg` behind Why Travel With Us, `world-map.svg` behind Stories From Our Travellers | CSS block 13 |
 | About ticker | Slower (120s), smaller, lighter; pauses on hover and focus | CSS block 15 |
 | About "How It Works" | Soft panel and texture; connecting line fills as you scroll (`--seg` set by script block 05) | CSS block 17 |
-| About office cards | The two phone numbers as tap-to-call links (added by script block 06) | CSS block 18 |
+| Contact office cards | The two phone numbers as tap-to-call links (added by `js/offices.js`) | `css/offices.css` |
 | Reduced motion | Parallax, fades, reveals and the ticker are off; everything shows at once | CSS block 20, script block |
 
 Other facts: the About hero photo is now `puri-beach-sunrise.jpg` (Konark is already on Home and Holidays). The About figures already counted up in `js/about.js`, so nothing was added. The site address in the head of both pages (`og:url`, `og:image`, canonical and the JSON-LD block) is `https://www.kamalatoursandevents.in`.
@@ -192,7 +191,7 @@ Reviews sent with the form are stored in a free Upstash Redis database and shown
 | Email | Same places as phone numbers. Change both the visible address and the `mailto:` link. |
 | WhatsApp number (where messages go) | `js/config.js`, `whatsappNumber` (country code, no `+` or spaces). Also update the number shown in the footers and on `contact.html`. |
 | Social links | `js/config.js` (`facebook`, `instagram`). Also the `href` of the social icons in the Header section of all 7 HTML files. |
-| Office addresses | `offices` in `js/config.js` (used by the About page), the Footer section of all 7 HTML files, and the Offices section of `contact.html` (including the map links). |
+| Office addresses | `offices` in `js/config.js` (used by the Meet us section of the Contact page), the Footer section of all 7 HTML files. |
 
 `js/config.js` also lists the email and phone numbers, but the website does not read those values. Editing them there changes nothing you can see.
 
@@ -203,7 +202,7 @@ Reviews sent with the form are stored in a free Upstash Redis database and shown
 | Packages | `js/destinations.js` (`featuredPackages` for Home). The Holidays page uses `js/holiday-trips.js`. |
 | Eco Retreats | `js/holiday-trips.js` (Holidays page). The Home page no longer has an Eco Retreat section. |
 | About page figures | `js/about-data.js`. Experience is counted from 2009. Add only real numbers. |
-| Office map | `offices` in `js/config.js`: city, address, `mapQuery` (used by "Get directions") and `lat` / `lng` (where the pin sits on the About map). Bhubaneswar and Cuttack are area-level for now: replace them with exact coordinates (right-click the spot in Google Maps and copy the numbers). The map is Leaflet with OpenStreetMap tiles, built in `js/about.js`. |
+| Office map | `offices` in `js/config.js`: city, address, `mapQuery` (used by "Get directions") and `lat` / `lng` (where the pin sits on the Contact page map). Bhubaneswar and Cuttack are area-level for now: replace them with exact coordinates (right-click the spot in Google Maps and copy the numbers). The map is Leaflet with OpenStreetMap tiles, built in `js/about.js`. |
 | Services (Home) | `js/destinations.js` (`services`). The services page has its own text in `services.html`. The service names also appear in the Header dropdown and Footer of all 7 HTML files. |
 | Hero images (Home) | `js/destinations.js` (`heroDestinations`). The first one is also preloaded at the top of `index.html` and set in `css/style.css` (Home hero). |
 | Banner images (other pages) | `css/style.css`, Inner page banners (`.page-hero-holidays` and so on). The About banner is in `css/about.css`. |

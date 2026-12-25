@@ -7,8 +7,7 @@
      03. PAGE BANNER AND MOVING STRIP
      04. WHO WE ARE AND FIGURES
      05. HOW IT WORKS
-     06. MEET US (OFFICE MAP)
-     07. CLOSING BANNER
+       07. CLOSING BANNER
      08. SCROLL REVEALS
      09. HOVER AND FOCUS (mouse screens only)
      10. SCREEN SIZES
@@ -20,7 +19,7 @@
    Every section uses .container, so all content shares the same left and right edges.
 ========================================= */
 .section-pad, .about-steps-section { padding-block: var(--section-y); }
-.about-who h2, .about-head h2, .about-offices-section h2, body[data-page="about"] .closing-cta h2 { margin: 0; font-size: var(--h2-size); line-height: 1.1; }
+.about-who h2, .about-head h2, body[data-page="about"] .closing-cta h2 { margin: 0; font-size: var(--h2-size); line-height: 1.1; }
 .about-hero .eyebrow, .about-who .eyebrow, .about-head .eyebrow, body[data-page="about"] .closing-cta .eyebrow { margin-bottom: 16px; font-size: .75rem; }
 .about-head { margin-bottom: clamp(28px, 3vw, 40px); }
 .about-who h2 { margin-bottom: 20px; }
@@ -127,48 +126,6 @@ body[data-page="about"] .site-header:not(.is-solid) .nav-cta:hover { background:
 .about-steps p { max-width: 34ch; margin: 0 auto; color: var(--muted); text-wrap: balance; }
 
 /* =========================================
-   06. MEET US (OFFICE MAP)
-========================================= */
-.about-offices-section { background: var(--paper); }
-.about-offices-section h2 { color: var(--navy); }
-.about-offices-section .eyebrow { color: var(--blue); }
-.about-map { position: relative; isolation: isolate; margin-bottom: 20px; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; aspect-ratio: 8 / 3; background: #e8eef5; }
-.about-map #office-map { width: 100%; height: 100%; font-family: var(--font-body); }
-.about-map-fallback { margin: 0; padding: 24px; color: var(--muted); }
-.about-map-all { position: absolute; z-index: 800; top: 14px; left: 14px; min-height: 44px; padding: 0 18px; border: 1px solid var(--navy); border-radius: 999px; color: var(--navy); background: #fff; box-shadow: 0 8px 20px rgba(16, 32, 80, .16); font: 700 .8rem var(--font-body); cursor: pointer; transition: color .3s ease, background .3s ease; }
-.about-map-all[aria-pressed="true"] { color: #fff; background: var(--navy); }
-.about-map-all:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.office-pin svg { display: block; width: 100%; height: 100%; transform-origin: 50% 96%; transition: scale .3s ease; fill: var(--blue); stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 6px 8px rgba(16, 32, 80, .35)); }
-.office-pin svg circle { fill: #fff; stroke: none; }
-.office-pin.is-selected svg { scale: 1.2; fill: var(--brand-red); }
-.office-pin:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; border-radius: 12px; }
-.leaflet-tooltip.office-label { padding: 6px 12px; border: 0; border-radius: 999px; color: var(--navy); background: #fff; box-shadow: 0 8px 20px rgba(16, 32, 80, .2); font: 700 .78rem var(--font-body); }
-.leaflet-tooltip-top.office-label::before { border-top-color: #fff; }
-.leaflet-tooltip-left.office-label::before { border-left-color: #fff; }
-.leaflet-tooltip-right.office-label::before { border-right-color: #fff; }
-.about-map .leaflet-tile-pane { filter: saturate(.85) contrast(.97); }
-.about-map .leaflet-control-zoom a { width: 36px; height: 36px; color: var(--navy); line-height: 36px; }
-.about-map .leaflet-container { background: #e8eef5; }
-.about-offices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
-.office-slot { display: flex; }
-.office-tile { position: relative; display: flex; flex: 1; flex-direction: column; overflow: hidden; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: #fff; cursor: pointer; transition: translate .3s ease, border-color .3s ease, background .3s ease, box-shadow .3s ease; }
-.office-tile::after { position: absolute; top: 0; right: 0; left: 0; height: 3px; background: var(--blue); content: ""; scale: 0 1; transform-origin: left; transition: scale .3s ease; }
-.office-tile h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--navy); }
-.office-tile h3 svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linejoin: round; transition: translate .3s ease; }
-.office-tile address { margin: 0 0 20px; color: var(--muted); font-style: normal; }
-.office-tile.is-selected { border-color: var(--blue); background: #eaf3fe; }
-.office-tile.is-selected h3 svg { fill: var(--brand-red); stroke: var(--navy); }
-.office-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: auto; }
-.office-show { min-height: 44px; padding: 0 18px; border: 1px solid var(--navy); border-radius: 999px; color: var(--navy); background: transparent; font: 700 .8rem var(--font-body); cursor: pointer; transition: color .3s ease, background .3s ease; }
-.office-show[aria-pressed="true"] { color: #fff; background: var(--navy); }
-.office-actions a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--blue); font-size: .84rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-.office-actions a span { transition: translate .3s ease; }
-.office-tile:focus-within { border-color: var(--blue); }
-.office-tile:focus-within::after { scale: 1 1; }
-.about-offices-section :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.about-offices-section .office-show:focus-visible { color: #fff; background: var(--navy); }
-
-/* =========================================
    07. CLOSING BANNER
 ========================================= */
 body[data-page="about"] .closing-cta { padding-block: var(--section-y); }
@@ -240,15 +197,7 @@ body[data-page="about"] .closing-inner { align-items: center; }
   .about-stats li:hover > span { color: #fff; }
   .about-steps li:hover .about-step-number { scale: 1.1; background: var(--blue); }
   .about-steps li:hover h3 { color: var(--blue); }
-  .office-tile:hover { translate: 0 -4px; box-shadow: 0 16px 32px rgba(16, 32, 80, .12); }
-  .office-tile:hover::after { scale: 1 1; }
-  .office-tile:hover h3 svg { translate: 0 -3px; }
-  .office-show:hover { color: #fff; background: var(--navy); }
-  .office-actions a:hover span { translate: 3px -3px; }
 }
-.office-tile:focus-within { translate: 0 -4px; box-shadow: 0 16px 32px rgba(16, 32, 80, .12); }
-.office-tile:focus-within h3 svg { translate: 0 -3px; }
-.office-actions a:focus-visible span { translate: 3px -3px; }
 .about-card:focus-within { border-color: var(--blue); }
 .about-steps li:focus-within .about-step-number { scale: 1.1; background: var(--blue); }
 
@@ -263,7 +212,6 @@ body[data-page="about"] .closing-inner { align-items: center; }
   .about-chip-two { right: 14px; bottom: 14px; }
   .about-who-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .about-circles { max-width: 520px; margin-inline: auto; }
-  .about-offices { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
 @media (max-width: 760px) {
   body[data-page="about"] .closing-actions { gap: 12px; margin-top: 24px; justify-content: flex-start; }
@@ -275,9 +223,7 @@ body[data-page="about"] .closing-inner { align-items: center; }
   .motion-ready .about-cards .reveal:not(.is-visible) { transform: translateY(24px); }
   .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
   .about-stats li + li { border-left: 0; }
-  .about-map { aspect-ratio: 4 / 3; }
   .about-route strong { font-size: 1.4rem; }
-  .about-map-all { top: 10px; left: 10px; }
   .about-steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .about-steps li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; text-align: left; }
   .about-steps li:not(:last-child)::after { top: 56px; left: 27px; width: 2px; height: calc(100% - 28px); transform-origin: top; }
@@ -299,7 +245,7 @@ body[data-page="about"] .closing-inner { align-items: center; }
 }
 body[data-page="about"] .button:active { scale: .98; }
 @media (prefers-reduced-motion: reduce) {
-  .about-circles img, .about-ticker-row span, .office-pin svg, .about-map-all { transition: none; }
+  .about-circles img, .about-ticker-row span { transition: none; }
 }
 
 /* #############################################
@@ -427,11 +373,6 @@ html.motion-ready body[data-page="about"] .about-steps li:not(:last-child)::afte
   html.motion-ready body[data-page="about"] .about-steps li:not(:last-child)::after { transform: scaleY(var(--seg, 1)); }
 }
 
-/* =========================================
-   18. ABOUT: OFFICE CARDS (tap-to-call numbers)
-========================================= */
-.p-office-phones { display: flex; flex-wrap: wrap; gap: 0 20px; margin: -12px 0 14px; }
-.p-office-phones a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 
 /* 20c. Reduced motion (About): the destination strip stands still */
 @media (prefers-reduced-motion: reduce) {
