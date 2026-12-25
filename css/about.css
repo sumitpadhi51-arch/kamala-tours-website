@@ -93,7 +93,7 @@ body[data-page="about"] .site-header:not(.is-solid) .nav-cta:hover { background:
    04B. OUR STORY
 ========================================= */
 .about-story { max-width: 62ch; margin-inline: auto; color: var(--muted); text-align: center; }
-#our-story { background: linear-gradient(180deg, rgba(250,252,254,.95), rgba(250,252,254,.86)), url("../assets/images/places/konark.jpg") center / cover; }
+#our-story { background: linear-gradient(180deg, rgba(250,252,254,.95), rgba(250,252,254,.86)), url("../assets/images/places/konark-960w.webp") center / cover; }
 /* Journey route: a dotted line through three pins; a plane flies along it as you scroll. */
 .about-route { position: relative; max-width: 880px; margin: 44px auto 0; }
 .about-route ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }

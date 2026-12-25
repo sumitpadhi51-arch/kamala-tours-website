@@ -275,15 +275,16 @@
 
 })();
 
-// Logo loading screen: ends it when the page has loaded (never before 0.7s, so the logo can be seen) and remembers it for this visit.
-// The CSS ends it by itself after 1.2s, so a slow page or a failed script never leaves it on screen.
+// Closing banner: asks for its photo when the visitor is about one screen away.
 (() => {
-  const root = document.documentElement;
-  if (!root.classList.contains("has-loader")) return;
-  try { sessionStorage.setItem("kte-loaded", "1"); } catch (error) { /* private mode: it just shows again */ }
-  const finish = () => window.setTimeout(() => root.classList.add("loader-done"), Math.max(0, 700 - performance.now()));
-  if (document.readyState === "complete") finish();
-  else window.addEventListener("load", finish, { once: true });
+  const banners = document.querySelectorAll(".closing-cta");
+  if (!("IntersectionObserver" in window)) { banners.forEach((banner) => banner.classList.add("is-near")); return; }
+  const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("is-near");
+    observer.unobserve(entry.target);
+  }), { rootMargin: "100% 0px" });
+  banners.forEach((banner) => observer.observe(banner));
 })();
 
 // Wavy ribbon (Home and About).

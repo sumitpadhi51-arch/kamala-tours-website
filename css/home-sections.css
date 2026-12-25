@@ -181,21 +181,30 @@ body[data-page="home"] .packages-section #experiences-title { color:#fff; }
 body[data-page="home"] .packages-section h2 em { color:#9bd8ff; }
 body[data-page="home"] .packages-section .eyebrow { color:#9bd8ff; }
 body[data-page="home"] .packages-section .section-lede { margin:0; color:#c3d0e6; }
-body[data-page="home"] .holiday-experience-grid { display:flex; height:400px; gap:14px; }
-body[data-page="home"] .experience-panel { position:relative; flex:1 1 0; min-width:0; overflow:hidden; border-radius:16px; transition:flex-grow .9s cubic-bezier(.65,0,.35,1), box-shadow .3s ease, opacity .7s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms); }
-body[data-page="home"] .experience-panel.is-open { flex-grow:2.6; }
-body[data-page="home"] .experience-panel:focus-within { outline:3px solid #9bd8ff; outline-offset:3px; }
+body[data-page="home"] .holiday-experience-grid { position:relative; display:flex; height:400px; gap:14px; }
+body[data-page="home"] .experience-panel { position:relative; min-width:0; overflow:hidden; border-radius:16px; }
+body[data-page="home"] .experience-panel:focus-within { outline:3px solid #9bd8ff; outline-offset:-3px; }
 body[data-page="home"] .experience-panel > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .3s ease; }
 body[data-page="home"] .experience-panel::after { position:absolute; inset:0; background:linear-gradient(180deg,rgba(7,16,34,.05) 20%,rgba(7,16,34,.7) 60%,rgba(7,16,34,.94)); content:""; }
 body[data-page="home"] .experience-panel-copy { position:absolute; z-index:1; right:18px; bottom:18px; left:18px; text-shadow:0 1px 10px rgba(3,12,20,.7); }
 body[data-page="home"] .experience-tag { display:block; color:#9bd8ff; font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
-body[data-page="home"] .experience-panel-more { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:0fr; visibility:hidden; opacity:0; transition:grid-template-rows .9s cubic-bezier(.65,0,.35,1), opacity .35s ease, visibility 0s .9s; }
-body[data-page="home"] .experience-panel.is-open .experience-panel-more { grid-template-rows:1fr; visibility:visible; opacity:1; transition:grid-template-rows .9s cubic-bezier(.65,0,.35,1), opacity .5s ease .35s, visibility 0s; }
-body[data-page="home"] .experience-panel-more p { min-height:0; width:min(36ch,100%); margin:8px 0 0; overflow:hidden; color:#eef2f8; font-size:.9375rem; line-height:1.5; }
+body[data-page="home"] .experience-panel-more p { width:min(36ch,100%); margin:8px 0 0; color:#eef2f8; font-size:.9375rem; line-height:1.5; }
 body[data-page="home"] .experience-panel-row { display:flex; align-items:last baseline; justify-content:space-between; gap:12px; margin-top:6px; }
 body[data-page="home"] .experience-panel h3 { margin:0; color:#fff; font:500 clamp(1.15rem,1.55vw,1.4rem)/1.15 var(--font-serif); overflow-wrap:break-word; }
-body[data-page="home"] .experience-link { flex:none; width:auto; max-width:0; min-height:44px; padding:0; overflow:hidden; border:0; color:#9bd8ff; background:transparent; font-size:.875rem; white-space:nowrap; visibility:hidden; opacity:0; transition:max-width .9s cubic-bezier(.65,0,.35,1), opacity .3s ease, visibility 0s .9s; }
-body[data-page="home"] .experience-panel.is-open .experience-link { max-width:12rem; visibility:visible; opacity:1; transition:max-width .9s cubic-bezier(.65,0,.35,1), opacity .5s ease .35s, visibility 0s; }
+body[data-page="home"] .experience-link { flex:none; width:auto; min-height:44px; padding:0; border:0; color:#9bd8ff; background:transparent; font-size:.875rem; white-space:nowrap; }
+/* Desktop: every panel is the open width and never changes size. clip-path shows the narrow slice and translate moves it
+   (js/home-sections.js sets --x, --cut and --drop), so a slide needs no layout. */
+@media (min-width:981px) {
+  body[data-page="home"] .holiday-experience-grid { display:block; overflow-x:clip; }
+  body[data-page="home"] .experience-panel { --ease:.65s cubic-bezier(.22,.61,.36,1); position:absolute; top:0; bottom:0; left:0; width:var(--open); translate:var(--x) 0; clip-path:inset(0 var(--cut) round 16px); transition:translate var(--ease), clip-path var(--ease), opacity .7s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms); }
+  body[data-page="home"] .experience-panel-copy { translate:var(--cut) 0; transition:translate var(--ease); }
+  body[data-page="home"] .experience-tag, body[data-page="home"] .experience-panel h3 { width:var(--narrow); }
+  body[data-page="home"] .experience-tag { translate:0 var(--drop); transition:translate var(--ease); }
+  body[data-page="home"] .experience-panel.is-open .experience-tag { translate:0 0; }
+  body[data-page="home"] .experience-panel-more, body[data-page="home"] .experience-link { visibility:hidden; opacity:0; transition:opacity .2s ease, visibility 0s .2s; }
+  body[data-page="home"] .experience-panel.is-open :is(.experience-panel-more, .experience-link) { visibility:visible; opacity:1; transition:opacity .3s ease .4s, visibility 0s; }
+  body[data-page="home"] .holiday-experience-grid.no-anim * { transition:none; }
+}
 body[data-page="home"] .experience-link:hover { color:#fff; }
 body[data-page="home"] .experience-link span { transition:translate .3s ease; }
 body[data-page="home"] .experience-link:focus-visible { outline:3px solid #9bd8ff; outline-offset:3px; }
@@ -212,8 +221,6 @@ body[data-page="home"] .slide-dot[aria-current="true"]::before { background:#9bd
 body[data-page="home"] .slide-controls button:focus-visible { outline:3px solid #9bd8ff; outline-offset:-4px; }
 @media (max-width:980px) {
   body[data-page="home"] .holiday-experience-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:320px; height:auto; }
-  body[data-page="home"] .experience-panel-more { grid-template-rows:1fr; visibility:visible; opacity:1; }
-  body[data-page="home"] .experience-link { max-width:none; visibility:visible; opacity:1; }
 }
 @media (min-width:761px) and (max-width:980px) {
   body[data-page="home"] .slide-controls { display:none; }
@@ -222,12 +229,12 @@ body[data-page="home"] .slide-controls button:focus-visible { outline:3px solid 
   body[data-page="home"] .packages-section .section-heading { grid-template-columns:minmax(0,1fr); gap:12px; }
   /* Swipe row: the next card stays partly in view. */
   body[data-page="home"] .holiday-experience-grid { display:flex; height:auto; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
-  body[data-page="home"] .experience-panel, body[data-page="home"] .experience-panel.is-open { flex:0 0 78%; height:360px; scroll-snap-align:start; }
+  body[data-page="home"] .experience-panel { flex:0 0 78%; height:360px; scroll-snap-align:start; }
   /* Off-screen cards in a row must not wait for a scroll reveal. */
   html.motion-ready body[data-page="home"] .experience-panel.reveal:not(.is-visible) { opacity:1; transform:none; }
 }
 @media (prefers-reduced-motion:reduce) {
-  body[data-page="home"] .experience-panel, body[data-page="home"] .experience-panel-more, body[data-page="home"] .experience-link, body[data-page="home"] .experience-panel > img { transition:none; }
+  body[data-page="home"] .holiday-experience-grid .experience-panel, body[data-page="home"] .holiday-experience-grid .experience-panel * { transition:none !important; }
 }
 
 /* =========================================

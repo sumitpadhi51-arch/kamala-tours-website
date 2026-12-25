@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Logo loading screen: shown on the first page of a visit only (css/chrome.css block 07, js/animations.js) -->
-  <script>try{if(!sessionStorage.getItem("kte-loaded")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("has-loader")}catch(e){}</script>
+  <!-- Logo loading screen: shown on every page load (css/loader.css, js/loader.js) -->
+  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("has-loader")}catch(e){}</script>
   <meta name="theme-color" content="#102050">
   <title>About Kamala Tours And Event | Your Travel Partner Since 2009</title>
   <meta name="description" content="Learn about Kamala Tours And Event, our travel experience, mission and commitment to personalised travel planning.">
@@ -48,12 +48,13 @@
 }
   </script>
   <link rel="icon" type="image/png" href="assets/logo/company-logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Kaushan+Script&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/chrome.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <script src="js/loader.js" defer></script>
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/about.css">
   <script src="js/config.js" defer></script>
@@ -65,6 +66,7 @@
   <script src="js/animations.js" defer></script>
 </head>
 <body data-page="about">
+  <div class="kte-loader" id="kte-loader" aria-hidden="true"><div class="kte"><div class="kte-logo"></div><div class="kte-plane"><div class="kte-turn"></div><div class="kte-rest"></div></div></div></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <!-- ==================================================
        SECTION 01: HEADER
@@ -125,7 +127,7 @@
           </div>
         </div>
         <div class="about-hero-visual">
-          <figure class="about-hero-photo"><img src="assets/images/places/puri-beach-sunrise.jpg" alt="The sun rising over the sea at Puri beach, Odisha, with waves rolling onto the sand" width="960" height="617" fetchpriority="high"></figure>
+          <figure class="about-hero-photo"><img src="assets/images/places/puri-beach-sunrise.jpg" srcset="assets/images/places/puri-beach-sunrise-600w.webp 600w, assets/images/places/puri-beach-sunrise-900w.webp 900w, assets/images/places/puri-beach-sunrise-960w.webp 960w" sizes="(max-width: 760px) 92vw, 600px" alt="The sun rising over the sea at Puri beach, Odisha, with waves rolling onto the sand" width="960" height="617" fetchpriority="high"></figure>
           <span class="about-chip about-chip-one">India &amp; international trips</span>
           <span class="about-chip about-chip-two">Flights, hotels &amp; visas</span>
         </div>
@@ -143,8 +145,8 @@
       <div class="container">
         <div class="about-who-grid">
           <div class="about-circles reveal">
-            <figure class="about-circle-large"><img src="assets/images/places/puri-temple.jpg" alt="The Jagannath Temple in Puri, Odisha, with its flag flying" width="736" height="1104" loading="lazy" decoding="async"></figure>
-            <figure class="about-circle-top"><img src="assets/images/places/chilika.jpg" alt="A boat crossing Chilika Lake, Odisha" width="960" height="720" loading="lazy" decoding="async"></figure>
+            <figure class="about-circle-large"><img src="assets/images/places/puri-temple.jpg" srcset="assets/images/places/puri-temple-600w.webp 600w, assets/images/places/puri-temple-736w.webp 736w" sizes="(max-width: 760px) 92vw, 600px" alt="The Jagannath Temple in Puri, Odisha, with its flag flying" width="736" height="1104" loading="lazy" decoding="async"></figure>
+            <figure class="about-circle-top"><img src="assets/images/places/chilika.jpg" srcset="assets/images/places/chilika-600w.webp 600w, assets/images/places/chilika-900w.webp 900w, assets/images/places/chilika-960w.webp 960w" sizes="(max-width: 760px) 92vw, 600px" alt="A boat crossing Chilika Lake, Odisha" width="960" height="720" loading="lazy" decoding="async"></figure>
             <figure class="about-circle-low"><img src="assets/images/places/koraput-temple.jpg" alt="The white Jagannath Temple in Koraput, Odisha" width="568" height="511" loading="lazy" decoding="async"></figure>
           </div>
           <div class="about-who reveal">

@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Logo loading screen: shown on the first page of a visit only (css/chrome.css block 07, js/animations.js) -->
-  <script>try{if(!sessionStorage.getItem("kte-loaded")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("has-loader")}catch(e){}</script>
+  <!-- Logo loading screen: shown on every page load (css/loader.css, js/loader.js) -->
+  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("has-loader")}catch(e){}</script>
   <meta name="theme-color" content="#102050">
   <title>Photo credits | Kamala Tours And Event</title>
   <meta name="description" content="Credits for the photographs used on the Kamala Tours And Event website.">
   <link rel="canonical" href="https://www.kamalatoursandevents.in/photo-credits.html">
   <link rel="icon" type="image/png" href="assets/logo/company-logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Kaushan+Script&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/chrome.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <script src="js/loader.js" defer></script>
   <link rel="stylesheet" href="css/animations.css">
   <script src="js/config.js" defer></script>
   <script src="js/destinations.js" defer></script>
@@ -25,6 +26,7 @@
   <script src="js/animations.js" defer></script>
 </head>
 <body data-page="credits" data-header="solid">
+  <div class="kte-loader" id="kte-loader" aria-hidden="true"><div class="kte"><div class="kte-logo"></div><div class="kte-plane"><div class="kte-turn"></div><div class="kte-rest"></div></div></div></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <!-- ==================================================
        SECTION 01: HEADER

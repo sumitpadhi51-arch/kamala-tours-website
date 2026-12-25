@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Logo loading screen: shown on the first page of a visit only (css/chrome.css block 07, js/animations.js) -->
-  <script>try{if(!sessionStorage.getItem("kte-loaded")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("has-loader")}catch(e){}</script>
+  <!-- Logo loading screen: shown on every page load (css/loader.css, js/loader.js) -->
+  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("has-loader")}catch(e){}</script>
   <meta name="theme-color" content="#102050">
   <title>Flight, Train, Hotel &amp; Cruise Booking | Kamala Tours</title>
   <meta name="description" content="Get flight, train, hotel, cruise, passport and visa assistance from Kamala Tours And Event.">
@@ -16,12 +16,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.kamalatoursandevents.in/services.html">
   <link rel="icon" type="image/png" href="assets/logo/company-logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Kaushan+Script&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/chrome.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <script src="js/loader.js" defer></script>
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/services.css">
   <script src="js/config.js" defer></script>
@@ -33,6 +34,7 @@
   <script src="js/animations.js" defer></script>
 </head>
 <body data-page="services">
+  <div class="kte-loader" id="kte-loader" aria-hidden="true"><div class="kte"><div class="kte-logo"></div><div class="kte-plane"><div class="kte-turn"></div><div class="kte-rest"></div></div></div></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <!-- ==================================================
        SECTION 01: HEADER
@@ -87,7 +89,7 @@
          Styles: css/services.css
          Script: none
          ================================================== -->
-    <nav class="svc-bar" id="service-bar" aria-label="Jump to a service"><div class="container svc-bar-track"><a href="#service-flight-booking"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7 18-3-8-8-3 18-7ZM11 13l5-5"></path></svg><span>Flight</span></a><a href="#service-train-booking"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3"></rect><path d="M8 7h8m-8 4h8M5 15h14M8 21l2-3m6 3-2-3"></path></svg><span>Train</span></a><a href="#service-hotel-booking"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h16v15M4 14h16M8 9h2m4 0h2M8 12h2m4 0h2M2 20h20"></path></svg><span>Hotel</span></a><a href="#service-cruise-booking"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18l-2 5H5l-2-5Zm4 0V5h10v9M7 8h10M12 5V2"></path><path d="M3 21c2 1 3 1 5 0s3-1 5 0 3 1 5 0 2-1 3-1"></path></svg><span>Cruise</span></a><a href="#service-passport-assistance"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><circle cx="12" cy="11" r="3.5"></circle><path d="M8.7 11h6.6M12 7.5c1.1 1 1.1 6 0 7M8 17h8"></path></svg><span>Passport</span></a><a href="#service-visa-assistance"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h7"></path></svg><span>Visa</span></a></div></nav>
+    <nav class="svc-bar" id="service-bar" aria-label="Jump to a service"><div class="container svc-bar-track"><a href="#service-flight-booking"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"></path></svg><span>Flight</span></a><a href="#service-train-booking"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3"></rect><path d="M8 7h8m-8 4h8M5 15h14M8 21l2-3m6 3-2-3"></path></svg><span>Train</span></a><a href="#service-hotel-booking"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h16v15M4 14h16M8 9h2m4 0h2M8 12h2m4 0h2M2 20h20"></path></svg><span>Hotel</span></a><a href="#service-cruise-booking"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18l-2 5H5l-2-5Zm4 0V5h10v9M7 8h10M12 5V2"></path><path d="M3 21c2 1 3 1 5 0s3-1 5 0 3 1 5 0 2-1 3-1"></path></svg><span>Cruise</span></a><a href="#service-passport-assistance"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><circle cx="12" cy="11" r="3.5"></circle><path d="M8.7 11h6.6M12 7.5c1.1 1 1.1 6 0 7M8 17h8"></path></svg><span>Passport</span></a><a href="#service-visa-assistance"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h7"></path></svg><span>Visa</span></a></div></nav>
     <!-- END SECTION 03: QUICK SERVICE BAR -->
     <!-- ==================================================
          SECTION 04: BOOKINGS (#bookings)
@@ -100,7 +102,7 @@
         <div class="section-heading reveal"><div><p class="eyebrow">Bookings</p><h2>Plan the <em>journey</em></h2></div><p class="section-lede">Choose a service and tell us the basics. We will reply with the details you need.</p></div>
         <div class="svc-grid">
         <article class="svc-card reveal" id="service-flight-booking" style="--reveal-delay:0ms">
-          <div class="svc-media"><img src="assets/images/stock/1488085061387-422e29b40080-900.jpg" alt="Airplane wing above the clouds at sunset" loading="lazy" decoding="async" width="900" height="560"><span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7 18-3-8-8-3 18-7ZM11 13l5-5"></path></svg></span></div>
+          <div class="svc-media"><img src="assets/images/stock/1488085061387-422e29b40080-900.jpg" srcset="assets/images/stock/1488085061387-422e29b40080-900-600w.webp 600w, assets/images/stock/1488085061387-422e29b40080-900-900w.webp 900w" sizes="(max-width: 760px) 92vw, 600px" alt="Airplane wing above the clouds at sunset" loading="lazy" decoding="async" width="900" height="560"><span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"></path></svg></span></div>
           <div class="svc-body">
             <h3>Flight Booking</h3>
             <p class="svc-lede">Tell us where you want to fly and when, and we'll help you with the options.</p>
@@ -111,7 +113,7 @@
           </div>
         </article>
         <article class="svc-card reveal" id="service-train-booking" style="--reveal-delay:90ms">
-          <div class="svc-media"><img src="assets/images/services/train-vande-bharat.jpg" alt="A Vande Bharat Express train at a railway platform in India" loading="lazy" decoding="async" width="900" height="560"><span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3"></rect><path d="M8 7h8m-8 4h8M5 15h14M8 21l2-3m6 3-2-3"></path></svg></span></div>
+          <div class="svc-media"><img src="assets/images/services/train-vande-bharat.jpg" srcset="assets/images/services/train-vande-bharat-600w.webp 600w, assets/images/services/train-vande-bharat-900w.webp 900w, assets/images/services/train-vande-bharat-960w.webp 960w" sizes="(max-width: 760px) 92vw, 600px" alt="A Vande Bharat Express train at a railway platform in India" loading="lazy" decoding="async" width="900" height="560"><span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3"></rect><path d="M8 7h8m-8 4h8M5 15h14M8 21l2-3m6 3-2-3"></path></svg></span></div>
           <div class="svc-body">
             <h3>Train Booking</h3>
             <p class="svc-lede">Planning a train journey? Send us your route and travel date.</p>
@@ -122,7 +124,7 @@
           </div>
         </article>
         <article class="svc-card reveal" id="service-hotel-booking" style="--reveal-delay:0ms">
-          <div class="svc-media"><img src="assets/images/stock/1566073771259-6a8506099945-900.jpg" alt="Resort hotel pool with sun loungers" loading="lazy" decoding="async" width="900" height="560"><span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h16v15M4 14h16M8 9h2m4 0h2M8 12h2m4 0h2M2 20h20"></path></svg></span></div>
+          <div class="svc-media"><img src="assets/images/stock/1566073771259-6a8506099945-900.jpg" srcset="assets/images/stock/1566073771259-6a8506099945-900-600w.webp 600w, assets/images/stock/1566073771259-6a8506099945-900-900w.webp 900w" sizes="(max-width: 760px) 92vw, 600px" alt="Resort hotel pool with sun loungers" loading="lazy" decoding="async" width="900" height="560"><span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h16v15M4 14h16M8 9h2m4 0h2M8 12h2m4 0h2M2 20h20"></path></svg></span></div>
           <div class="svc-body">
             <h3>Hotel Booking</h3>
             <p class="svc-lede">Tell us where you want to stay and for how long.</p>
@@ -133,7 +135,7 @@
           </div>
         </article>
         <article class="svc-card reveal" id="service-cruise-booking" style="--reveal-delay:90ms">
-          <div class="svc-media"><img src="assets/images/stock/1599640842225-85d111c60e6b-900.jpg" alt="A cruise ship sailing past a tropical coast" loading="lazy" decoding="async" width="900" height="560"><span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18l-2 5H5l-2-5Zm4 0V5h10v9M7 8h10M12 5V2"></path><path d="M3 21c2 1 3 1 5 0s3-1 5 0 3 1 5 0 2-1 3-1"></path></svg></span></div>
+          <div class="svc-media"><img src="assets/images/stock/1599640842225-85d111c60e6b-900.jpg" srcset="assets/images/stock/1599640842225-85d111c60e6b-900-600w.webp 600w, assets/images/stock/1599640842225-85d111c60e6b-900-900w.webp 900w" sizes="(max-width: 760px) 92vw, 600px" alt="A cruise ship sailing past a tropical coast" loading="lazy" decoding="async" width="900" height="560"><span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18l-2 5H5l-2-5Zm4 0V5h10v9M7 8h10M12 5V2"></path><path d="M3 21c2 1 3 1 5 0s3-1 5 0 3 1 5 0 2-1 3-1"></path></svg></span></div>
           <div class="svc-body">
             <h3>Cruise Booking</h3>
             <p class="svc-lede">Share where you'd like to sail and when.</p>
@@ -158,7 +160,7 @@
         <div class="section-heading reveal"><div><p class="eyebrow">Documents</p><h2>Passport and <em>visa help</em></h2></div><p class="section-lede">Start with a few details. We will guide you from there.</p></div>
         <div class="doc-grid">
         <article class="doc-panel reveal" id="service-passport-assistance" style="--reveal-delay:0ms">
-          <div class="doc-media"><img src="assets/images/services/passport-india.jpg" alt="An Indian passport cover on a wooden table" loading="lazy" decoding="async" width="900" height="560"></div>
+          <div class="doc-media"><img src="assets/images/services/passport-india.jpg" srcset="assets/images/services/passport-india-600w.webp 600w, assets/images/services/passport-india-900w.webp 900w, assets/images/services/passport-india-960w.webp 960w" sizes="(max-width: 760px) 92vw, 600px" alt="An Indian passport cover on a wooden table" loading="lazy" decoding="async" width="900" height="560"></div>
           <div class="doc-body">
             <span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><circle cx="12" cy="11" r="3.5"></circle><path d="M8.7 11h6.6M12 7.5c1.1 1 1.1 6 0 7M8 17h8"></path></svg></span>
             <h3>Passport Assistance</h3>
@@ -171,7 +173,7 @@
           </div>
         </article>
         <article class="doc-panel reveal" id="service-visa-assistance" style="--reveal-delay:90ms">
-          <div class="doc-media"><img src="assets/images/stock/1450101499163-c8848c66ca85-900.jpg" alt="Travel documents and a map laid out for trip planning" loading="lazy" decoding="async" width="900" height="560"></div>
+          <div class="doc-media"><img src="assets/images/stock/1450101499163-c8848c66ca85-900.jpg" srcset="assets/images/stock/1450101499163-c8848c66ca85-900-600w.webp 600w, assets/images/stock/1450101499163-c8848c66ca85-900-900w.webp 900w" sizes="(max-width: 760px) 92vw, 600px" alt="Travel documents and a map laid out for trip planning" loading="lazy" decoding="async" width="900" height="560"></div>
           <div class="doc-body">
             <span class="svc-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h7"></path></svg></span>
             <h3>Visa Assistance</h3>
