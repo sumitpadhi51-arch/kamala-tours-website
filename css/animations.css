@@ -26,7 +26,7 @@
 .motion-ready .reveal-clip:not(.is-visible) img { clip-path: inset(0 0 100% 0); transform: translate3d(0, calc(var(--parallax-y, 0px) + 26px), 0) scale(1.14); }
 
 main { isolation: isolate; }
-.motion-ready main { animation: page-enter .75s cubic-bezier(.2, .7, .2, 1) backwards; }
+.motion-ready main { animation: page-enter .2s ease-out backwards; }
 .motion-ready .page-hero .page-hero-content > * { animation: hero-fade-up .9s cubic-bezier(.2, .7, .2, 1) both; }
 .motion-ready .page-hero .page-hero-content > *:nth-child(1) { animation-delay: .05s; }
 .motion-ready .page-hero .page-hero-content > *:nth-child(2) { animation-delay: .14s; }
@@ -49,7 +49,7 @@ main { isolation: isolate; }
 /* =========================================
    03. KEYFRAMES
 ========================================= */
-@keyframes page-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes page-enter { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hero-title-in {
   0% { clip-path: inset(-20% 100% -20% 0); opacity: .25; transform: translateY(.09em) scale(.98); }
   100% { clip-path: inset(-20% -15% -20% -5%); opacity: 1; transform: translateY(0) scale(1); }
