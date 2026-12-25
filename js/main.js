@@ -144,16 +144,25 @@
   let remaining = ROTATION_MS;
   let startedAt = 0;
   let hiddenPaused = false;
-  const preloaded = new Set();
+  const preloaded = new Map();
   // The same file the CSS and the preload tags name, so the first photo downloads once.
   const photoOf = (destination) => destination.image.replace(/\.jpg$/, window.matchMedia("(max-width: 760px)").matches ? "-phone.webp" : "-1600w.webp");
 
+  // Resolves when the photo has arrived (or failed, so the slideshow never sticks on a broken file).
   const preloadImage = (destination) => {
-    if (!destination || preloaded.has(photoOf(destination))) return;
-    preloaded.add(photoOf(destination));
-    const image = new Image();
-    image.src = photoOf(destination);
+    const src = photoOf(destination);
+    if (!preloaded.has(src)) {
+      preloaded.set(src, new Promise((resolve) => {
+        const image = new Image();
+        image.onload = image.onerror = resolve;
+        image.src = src;
+      }));
+    }
+    return preloaded.get(src);
   };
+  const pageLoaded = document.readyState === "complete" ? Promise.resolve()
+    : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+  let preloadTimer = null;
 
   const showBackdrop = (destination) => {
     const nextBackdropIndex = activeBackdropIndex < 0 ? 0 : 1 - activeBackdropIndex;
@@ -197,11 +206,11 @@
     }
     if (heroActions) restartAnimation(heroActions);
     showBackdrop(destination);
-    preloadImage(destinations[(activeIndex + 1) % destinations.length]);
     if (planTrip) planTrip.href = `contact.html?destination=${encodeURIComponent(destination.name)}#inquiry`;
   };
 
   const clearRotationTimer = () => {
+    window.clearTimeout(preloadTimer);
     if (rotationTimer) {
       window.clearTimeout(rotationTimer);
       rotationTimer = null;
@@ -214,10 +223,18 @@
     if (reduceMotion || hiddenPaused) return;
     remaining = duration;
     startedAt = Date.now();
-    rotationTimer = window.setTimeout(() => {
-      setDestination(activeIndex + 1);
-      runRotationTimer(ROTATION_MS);
+    const next = destinations[(activeIndex + 1) % destinations.length];
+    // The next photo is fetched about 2 seconds before its turn, and never before the page has loaded.
+    preloadTimer = window.setTimeout(() => pageLoaded.then(() => preloadImage(next)), Math.max(0, duration - 2000));
+    const timer = window.setTimeout(() => {
+      // Keep the current slide until the next photo is here.
+      pageLoaded.then(() => preloadImage(next)).then(() => {
+        if (rotationTimer !== timer) return;
+        setDestination(activeIndex + 1);
+        runRotationTimer(ROTATION_MS);
+      });
     }, duration);
+    rotationTimer = timer;
   };
 
   const resetRotation = () => {
@@ -253,7 +270,6 @@
     }
   });
 
-  preloadImage(destinations[0]);
   setDestination(0);
   if (document.fonts?.ready) document.fonts.ready.then(fitHeroTitle);
   window.requestAnimationFrame(() => {

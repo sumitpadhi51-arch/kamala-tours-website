@@ -286,6 +286,18 @@
   else window.addEventListener("load", finish, { once: true });
 })();
 
+// Closing banner: asks for its photo when the visitor is about one screen away.
+(() => {
+  const banners = document.querySelectorAll(".closing-cta");
+  if (!("IntersectionObserver" in window)) { banners.forEach((banner) => banner.classList.add("is-near")); return; }
+  const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("is-near");
+    observer.unobserve(entry.target);
+  }), { rootMargin: "100% 0px" });
+  banners.forEach((banner) => observer.observe(banner));
+})();
+
 // Wavy ribbon (Home and About).
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

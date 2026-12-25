@@ -136,6 +136,7 @@
     film.frames += 1;
     film.elapsed += dt;
     film.t = Math.min(LENGTH, film.t + dt * film.speed);
+    if (film.t > 3) loadPhoto(nextKey()); // the next trip's photo arrives during this film
     render(film.t);
     if (film.t >= LENGTH) { recordFps(); stopWork(); sync(); }
   };
@@ -608,7 +609,6 @@
     // The map and this trip's photo are needed now; the next trip's photo is fetched in the background.
     loadLand();
     loadPhoto(key);
-    loadPhoto(nextKey());
 
     // Content for this trip.
     el.title.textContent = `Flight preview: ${START.name} to ${FILM[key].to.name}`;
