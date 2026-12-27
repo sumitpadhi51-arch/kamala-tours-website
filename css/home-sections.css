@@ -240,7 +240,7 @@ body[data-page="home"] .slide-controls button:focus-visible { outline:3px solid 
    DISCOVER: TABLET AND PHONE
 ========================================= */
 @media (max-width:1023px) {
-  body[data-page="home"] .discover-mosaic { grid-template-rows:minmax(0,.62fr) minmax(0,1fr); height:clamp(480px,66vw,560px); }
+  body[data-page="home"] .discover-mosaic { margin-top:14px; grid-template-rows:minmax(0,.62fr) minmax(0,1fr); height:clamp(480px,66vw,560px); }
   body[data-page="home"] .discover-card { grid-template-columns:minmax(0,1fr); padding-bottom:clamp(24px,3.4vw,36px); }
   body[data-page="home"] .discover-figures { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:24px clamp(24px,3.4vw,48px) 0; padding:22px 0 0; border-left:0; border-top:1px solid var(--line); }
   body[data-page="home"] .discover-figures li, body[data-page="home"] .discover-figures li + li { padding:0; border-top:0; }

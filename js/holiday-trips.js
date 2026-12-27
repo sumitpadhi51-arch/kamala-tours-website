@@ -190,7 +190,7 @@
     },
     {
       id: "kullu-manali", category: "domestic", status: "itinerary", name: "Shimla, Kullu & Manali", nights: 6, days: 7, ...demo(19500),
-      image: P + "kullu-manali.jpg", tags: ["mountains", "family"],
+      image: P + "card-shimla-kullu-manali.jpg", tags: ["mountains", "family"],
       route: ["Delhi", "Shimla", "Manali", "Kullu", "Manikaran"],
       summary: "A Himachal circuit from Delhi through Shimla, Manali, Kullu and Manikaran.",
       highlights: ["Kufri and Jakhu Temple", "Shimla Mall Road", "Solang Valley", "Hadimba Temple", "Manikaran"],
@@ -209,7 +209,7 @@
     },
     {
       id: "rajasthan", category: "domestic", status: "itinerary", name: "Rajasthan", nights: 5, days: 6, ...demo(22000),
-      image: U("photo-1477587458883-47145ed94245"), tags: ["heritage", "family"],
+      image: P + "card-rajasthan.jpg", tags: ["heritage", "family"],
       route: ["Jaipur", "Jodhpur", "Udaipur"],
       summary: "Palaces, forts and bazaars from Jaipur to Jodhpur and Udaipur.",
       highlights: ["City Palace and Jantar Mantar", "Amber Fort", "Hawa Mahal", "Sahelion-ki-Bari", "Lake Pichola boat ride"],
@@ -225,7 +225,7 @@
     },
     {
       id: "meghalaya", category: "domestic", status: "itinerary", name: "Meghalaya", nights: 5, days: 6, ...demo(23500),
-      image: P + "meghalaya.jpg", tags: ["nature", "adventure"],
+      image: P + "card-meghalaya.jpg", tags: ["nature", "adventure"],
       route: ["Guwahati", "Shillong", "Cherrapunjee", "Mawlynnong"],
       summary: "Waterfalls, caves, living root bridges and Shillong's hill views.",
       highlights: ["Umiam Lake", "Nohkalikai Falls", "Mawsmai Cave", "Double Decker Living Root Bridge", "Mawlynnong village"],
@@ -273,11 +273,11 @@
       inclusions: CAR_INCLUDES, exclusions: CAR_EXCLUDES, notes: []
     },
     { id: "goa", category: "domestic", status: "enquiry", name: "Goa", ...demo(14000), image: P + "goa-boats.jpg", tags: ["beach", "honeymoon"], route: ["Goa"], summary: "A coastal break with time for beaches, markets and quiet evenings." },
-    { id: "andaman", category: "domestic", status: "enquiry", name: "Andaman", ...demo(29000), image: P + "andaman.jpg", tags: ["beach"], route: ["Andaman Islands"], summary: "Clear water, forested islands and long beaches." },
+    { id: "andaman", category: "domestic", status: "enquiry", name: "Andaman", ...demo(29000), image: P + "card-andaman.jpg", tags: ["beach"], route: ["Andaman Islands"], summary: "Clear water, forested islands and long beaches." },
     { id: "lakshadweep", category: "domestic", status: "enquiry", name: "Lakshadweep", ...demo(34000), image: P + "lakshadweep.jpg", tags: ["beach"], route: ["Lakshadweep"], summary: "Quiet coral islands surrounded by clear lagoons." },
-    { id: "sikkim", category: "domestic", status: "enquiry", name: "Sikkim", ...demo(22500), image: P + "sikkim.jpg", tags: ["mountains"], route: ["Sikkim"], summary: "Mountain scenery, monasteries and high-altitude lakes." },
-    { id: "ooty-mysore", category: "domestic", status: "enquiry", name: "Ooty & Mysore", ...demo(17500), image: P + "ooty.jpg", tags: ["mountains", "family"], route: ["Mysore", "Ooty"], summary: "Mysore's palace city paired with the Nilgiri hills." },
-    { id: "visakhapatnam", category: "domestic", status: "enquiry", name: "Visakhapatnam", ...demo(12000), image: P + "visakhapatnam-rk-beach.jpg", tags: ["beach", "family"], route: ["Visakhapatnam"], summary: "Beaches and hill viewpoints on the Andhra coast." },
+    { id: "sikkim", category: "domestic", status: "enquiry", name: "Sikkim", ...demo(22500), image: P + "card-sikkim.jpg", tags: ["mountains"], route: ["Sikkim"], summary: "Mountain scenery, monasteries and high-altitude lakes." },
+    { id: "ooty-mysore", category: "domestic", status: "enquiry", name: "Ooty & Mysore", ...demo(17500), image: P + "card-ooty-mysore.jpg", tags: ["mountains", "family"], route: ["Mysore", "Ooty"], summary: "Mysore's palace city paired with the Nilgiri hills." },
+    { id: "visakhapatnam", category: "domestic", status: "enquiry", name: "Visakhapatnam", ...demo(12000), image: P + "card-visakhapatnam.jpg", tags: ["beach", "family"], route: ["Visakhapatnam"], summary: "Beaches and hill viewpoints on the Andhra coast." },
 
     /* ---------- INTERNATIONAL ---------- */
     {
@@ -314,7 +314,7 @@
     },
     {
       id: "thailand", category: "international", status: "itinerary", name: "Bangkok - Thailand & Pattaya", nights: 4, days: 5, ...demo(42000),
-      image: P + "bangkok.jpg", tags: ["city", "beach", "family", "honeymoon"],
+      image: P + "card-bangkok-thailand-pattaya.jpg", tags: ["city", "beach", "family", "honeymoon"],
       route: ["Pattaya", "Coral Island", "Bangkok"],
       summary: "Pattaya, Coral Island and Bangkok's temples and Safari World.",
       highlights: ["Alcazar Show", "Coral Island boat trip", "Nong Nooch garden", "Bangkok temple tour", "Safari World and Marine Park"],
@@ -330,7 +330,7 @@
     },
     {
       id: "mauritius", category: "international", status: "itinerary", name: "Mauritius", nights: 4, days: 5, ...demo(72000),
-      image: P + "mauritius.jpg", tags: ["beach"],
+      image: P + "card-mauritius.jpg", tags: ["beach"],
       route: ["Ile aux Cerfs", "Port Louis", "Grand Basin", "Chamarel"],
       summary: "A lagoon day at Ile aux Cerfs with tours of the north and south of the island.",
       highlights: ["Speedboat to Ile aux Cerfs", "Port Louis and Caudan Waterfront", "Trou aux Cerfs crater", "Grand Basin", "Chamarel coloured earth"],
@@ -344,15 +344,15 @@
       inclusions: ["Meet and assist at the airport", "Return airport transfers in an AC vehicle", "4 nights' accommodation with breakfast and dinner", "Full-day tour of Port Louis, Caudan Waterfront, Red Roof Church and Grand Bay", "Full-day Ile aux Cerfs tour with speedboat transfer", "All additional taxes"],
       exclusions: INTL_EXCLUDES, notes: []
     },
-    { id: "maldives", category: "international", status: "enquiry", name: "Maldives", ...demo(85000), image: U("photo-1514282401047-d79a71a590e8"), tags: ["beach", "honeymoon"], route: ["Maldives"], summary: "Island stays, clear lagoons and slow days by the ocean." },
+    { id: "maldives", category: "international", status: "enquiry", name: "Maldives", ...demo(85000), image: P + "card-maldives.jpg", tags: ["beach", "honeymoon"], route: ["Maldives"], summary: "Island stays, clear lagoons and slow days by the ocean." },
     { id: "bali", category: "international", status: "enquiry", name: "Bali", ...demo(55000), image: U("photo-1537996194471-e657df975ab4"), tags: ["beach", "honeymoon"], route: ["Bali"], summary: "Temples, rice terraces and beaches on one island." },
-    { id: "phuket", category: "international", status: "enquiry", name: "Phuket", ...demo(46000), image: P + "phuket.jpg", tags: ["beach"], route: ["Phuket"], summary: "Beaches and island trips on Thailand's Andaman coast." },
-    { id: "vietnam", category: "international", status: "enquiry", name: "Vietnam", ...demo(58000), image: U("photo-1528127269322-539801943592"), tags: ["nature", "city"], route: ["Vietnam"], summary: "Bays, old towns and lively cities." },
-    { id: "japan", category: "international", status: "enquiry", name: "Japan", ...demo(145000), image: U("photo-1493976040374-85c8e12f0c0e"), tags: ["city", "heritage"], route: ["Japan"], summary: "Historic streets, temples and modern cities." },
-    { id: "switzerland", category: "international", status: "enquiry", name: "Switzerland", ...demo(165000), image: P + "switzerland.jpg", tags: ["mountains"], route: ["Switzerland"], summary: "Alpine views, lakeside towns and scenic trains." },
-    { id: "italy", category: "international", status: "enquiry", name: "Italy", ...demo(150000), image: U("photo-1523906834658-6e24ef2386f9"), tags: ["city", "heritage"], route: ["Italy"], summary: "Art, canals and historic cities." },
-    { id: "spain", category: "international", status: "enquiry", name: "Spain", ...demo(148000), image: P + "spain.jpg", tags: ["city", "heritage"], route: ["Spain"], summary: "Architecture, coast and city evenings." },
-    { id: "europe", category: "international", status: "enquiry", name: "Europe", ...demo(185000), image: P + "europe.jpg", tags: ["city"], route: ["Multi-country"], summary: "A multi-stop journey built around the countries you choose." },
+    { id: "phuket", category: "international", status: "enquiry", name: "Phuket", ...demo(46000), image: P + "card-phuket.jpg", tags: ["beach"], route: ["Phuket"], summary: "Beaches and island trips on Thailand's Andaman coast." },
+    { id: "vietnam", category: "international", status: "enquiry", name: "Vietnam", ...demo(58000), image: P + "card-vietnam.jpg", tags: ["nature", "city"], route: ["Vietnam"], summary: "Bays, old towns and lively cities." },
+    { id: "japan", category: "international", status: "enquiry", name: "Japan", ...demo(145000), image: P + "card-japan.jpg", tags: ["city", "heritage"], route: ["Japan"], summary: "Historic streets, temples and modern cities." },
+    { id: "switzerland", category: "international", status: "enquiry", name: "Switzerland", ...demo(165000), image: P + "card-switzerland.jpg", tags: ["mountains"], route: ["Switzerland"], summary: "Alpine views, lakeside towns and scenic trains." },
+    { id: "italy", category: "international", status: "enquiry", name: "Italy", ...demo(150000), image: P + "card-italy.jpg", tags: ["city", "heritage"], route: ["Italy"], summary: "Art, canals and historic cities." },
+    { id: "spain", category: "international", status: "enquiry", name: "Spain", ...demo(148000), image: P + "card-spain.jpg", tags: ["city", "heritage"], route: ["Spain"], summary: "Architecture, coast and city evenings." },
+    { id: "europe", category: "international", status: "enquiry", name: "Europe", ...demo(185000), image: P + "card-europe.jpg", tags: ["city"], route: ["Multi-country"], summary: "A multi-stop journey built around the countries you choose." },
 
     /* ---------- ECO RETREATS (demo rate is per night) ----------
        places: what to visit from each retreat, with the distance listed by Odisha Tourism (bookodisha.com).

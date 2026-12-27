@@ -251,6 +251,8 @@ html.hz-motion .hz-reveal.is-in { animation: hz-rise .7s cubic-bezier(.2, .7, .2
 .trip-card[data-trip="place-chilika"] .tilt-photo img { object-position: 68% 50%; }
 /* Goa photo is tall: show the palms and boats. */
 .trip-card[data-trip="goa"] .tilt-photo img { object-position: 50% 80%; }
+.trip-card[data-trip="mauritius"] .tilt-photo img { object-position: 50% 100%; }
+.trip-card[data-trip="meghalaya"] .tilt-photo img { object-position: 50% 0; }
 .tilt-photo .trip-ph { inset: 0; }
 .tilt-shade { background: linear-gradient(180deg, rgba(8, 18, 46, .7) 0%, rgba(8, 18, 46, 0) 38%, rgba(8, 18, 46, 0) 55%, rgba(8, 18, 46, .72) 100%); transform: translateZ(21px); }
 .tilt-glow { background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 55%); opacity: 0; transform: translateZ(22px); transition: opacity .3s ease; }

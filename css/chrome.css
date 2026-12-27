@@ -214,6 +214,8 @@ body[data-page="holidays"] .closing-cta { --cta-photo: url("../assets/images/pla
   .footer-column { gap: 0; }
   .footer-column a { display: flex; align-items: center; min-height: 36px; }
   .footer-column.footer-contact p { padding-block: 4px; }
+  .footer-credit a { display: inline-flex; align-items: center; min-height: 44px; }
+  body[data-page="credits"] main li > a, body[data-page="contact"] .contact-section a:not(.button) { display: inline-block; padding-block: 8px; }
 }
 
 /* CLIENT CONTENT */
