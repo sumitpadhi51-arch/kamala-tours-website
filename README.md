@@ -43,13 +43,10 @@ kamala-tours-website/
 │   ├── inquiry.js
 │   └── animations.js
 └── assets/
-    ├── logo/company-logo.jpeg
-    └── icons/icons.svg
+    └── logo/company-logo.jpeg
 ```
 
 The `assets/images/` subfolders are available for locally hosted images. The Unsplash photography is stored locally in `assets/images/stock/`, named `<photo-id>-<width>.jpg`, and referenced from `js/destinations.js`, `js/holiday-trips.js`, `js/holiday-flight.js`, the HTML pages and CSS.
-
-The icon sprite in `assets/icons/icons.svg` is included as a reusable asset; the current page controls render their icons inline.
 
 ## Editing the site
 
