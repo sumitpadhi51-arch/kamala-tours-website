@@ -330,7 +330,7 @@
   // The first three keep their enquiry link; Eco Retreat Odisha links to its section on the Holidays page.
   const experiences = [
     { name: "Odisha Tour", tag: "Culture & coast", image: packageCategory("Odisha packages")?.image, description: "Explore Konark, Chilika, Bhubaneswar, Puri and Koraput." },
-    { name: "Corporate Trip", tag: "Travel together", image: packageCategory("Corporate tours")?.image, description: "Discuss group travel plans, dates and arrangements for your team." },
+    { name: "Corporate Trip", tag: "Travel together", image: "assets/images/places/team-at-big-buddha.jpg", description: "Discuss group travel plans, dates and arrangements for your team." },
     { name: "Honeymoon Package", tag: "A journey for two", image: packageCategory("Honeymoon tours")?.image, description: "Share the destination and travel dates you have in mind." },
     { name: "Eco Retreat Odisha", tag: "Nature-led stays", image: "assets/images/places/eco-konark-beach.jpg", description: "Find nature-focused stays across Odisha.", href: "holidays.html#eco-retreat", linkText: "View retreats", label: "View Eco Retreat Odisha stays" }
   ];
