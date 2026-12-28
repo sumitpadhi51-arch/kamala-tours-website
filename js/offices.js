@@ -46,9 +46,12 @@
       mapEl.innerHTML = "";
       map = window.L.map(mapEl, { zoomControl: false, scrollWheelZoom: false, dragging: !window.L.Browser.mobile, zoomSnap: 0.5, attributionControl: true });
       window.L.control.zoom({ position: "bottomright" }).addTo(map);
-      window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      // OpenStreetMap refuses requests with no referrer, which is all a page opened from disk can send.
+      // shortcut: Esri serves that local view only; check its terms before using it on the live site.
+      const fromDisk = window.location.protocol === "file:";
+      window.L.tileLayer(fromDisk ? "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}" : "https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 18,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        attribution: fromDisk ? 'Tiles &copy; <a href="https://www.esri.com">Esri</a>' : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map);
       // Labels sit on different sides so the two Odisha pins never hide each other's name when zoomed out.
       const byLng = offices.map((office, index) => [office.lng, index]).sort((a, b) => a[0] - b[0]).map((pair) => pair[1]);

@@ -179,7 +179,7 @@ Reviews sent with the form are stored in a free Upstash Redis database and shown
 - **Photos**: every photo is a local file. The Unsplash photos are in `assets/images/stock/` (named `<photo-id>-<width>.jpg`); `js/destinations.js` (`imageUrl`) and `js/holiday-trips.js` (`U`) build these names from the photo id. Credits stay on `photo-credits.html`.
 - **Logo**: `assets/logo/company-logo.png` is the 480px web copy (25 KB), also used as the tab icon. The full-size original is in `kamala-photo-originals`.
 - **Search files**: `robots.txt` and `sitemap.xml` are in the root. Add a line to `sitemap.xml` when a new page is added.
-- **Still outside the site**: the About map (Leaflet from unpkg and OpenStreetMap tiles).
+- **Still outside the site**: the About map (Leaflet from unpkg and OpenStreetMap tiles; Esri tiles when a page is opened straight from disk, because OpenStreetMap blocks that).
 - **Preview**: `python -m http.server 8000` in this folder, then open `http://localhost:8000`. The reviews api does not exist there, so the review form shows its WhatsApp fallback.
 
 ## Where do I change...?

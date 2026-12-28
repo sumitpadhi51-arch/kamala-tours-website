@@ -110,7 +110,7 @@ body[data-page="about"] .site-header:not(.is-solid) .nav-cta:hover { background:
 
 /* =========================================
    05. HOW IT WORKS
-   The line between circles is drawn by each step (the last step has none), so it stops at circle 3.
+   Three numbered step cards.
 ========================================= */
 .about-steps-section { background: var(--cream); }
 .about-steps-head { text-align: center; }
@@ -119,7 +119,6 @@ body[data-page="about"] .site-header:not(.is-solid) .nav-cta:hover { background:
 .about-steps-head h2 { max-width: 20ch; margin-inline: auto; text-wrap: balance; }
 .about-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 32px; margin: 0; padding: 0; list-style: none; }
 .about-steps li { position: relative; text-align: center; }
-.about-steps li:not(:last-child)::after { position: absolute; top: 27px; left: calc(50% + 36px); width: calc(100% - 40px); height: 2px; background: var(--blue); content: ""; opacity: .45; }
 .about-step-number { display: grid; width: 56px; height: 56px; margin: 0 auto 18px; place-items: center; border-radius: 50%; color: #fff; background: var(--navy); font-weight: 700; transition: scale .3s ease, background .3s ease; }
 .about-steps h3 { margin-bottom: 8px; font-size: 1.2rem; transition: color .3s ease; }
 .about-steps p { max-width: 34ch; margin: 0 auto; color: var(--muted); text-wrap: balance; }
@@ -216,7 +215,6 @@ body[data-page="about"] .closing-inner { align-items: center; }
   .about-route strong { font-size: 1.4rem; }
   .about-steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .about-steps li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; text-align: left; }
-  .about-steps li:not(:last-child)::after { top: 56px; left: 27px; width: 2px; height: calc(100% - 28px); }
   .about-step-number { grid-row: span 2; margin: 0; }
   .about-steps p { max-width: none; margin: 0; }
 }
@@ -357,7 +355,6 @@ body[data-page="about"] .about-ticker:hover .about-ticker-row, body[data-page="a
 body[data-page="about"] .about-steps-section { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, var(--cream), #f1f5fb); }
 body[data-page="about"] .about-steps-section::before { position: absolute; z-index: -1; inset: 0; content: ""; pointer-events: none; opacity: .6; background: url("../assets/images/backgrounds/contours.svg") 50% 50% / min(860px, 120%) auto no-repeat; }
 body[data-page="about"] .about-steps { padding: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 40px); border: 1px solid rgba(16, 32, 80, .08); border-radius: 24px; background: rgba(255, 255, 255, .72); box-shadow: 0 22px 54px rgba(16, 32, 80, .07); }
-body[data-page="about"] .about-steps li:not(:last-child)::after { opacity: .7; }
 
 
 /* 20c. Reduced motion (About): the destination strip stands still */
@@ -415,7 +412,6 @@ body[data-page="about"] .about-steps li { counter-increment: step; padding: 32px
 body[data-page="about"] .about-steps li::before { position: absolute; top: 10px; right: 20px; color: rgba(0, 104, 224, .14); font: 800 3.6rem/1 var(--font-display); content: "0" counter(step); transition: color .35s ease, translate .35s ease; }
 body[data-page="about"] .about-step-number { position: relative; z-index: 1; background: linear-gradient(135deg, var(--navy), var(--blue)); box-shadow: 0 0 0 7px rgba(0, 104, 224, .1); }
 .about-step-number svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-body[data-page="about"] .about-steps li:not(:last-child)::after { z-index: 2; top: 59px; left: calc(50% + 42px); width: calc(100% - 52px); }
 @media (hover: hover) and (pointer: fine) {
   body[data-page="about"] .about-steps li:hover { border-color: var(--blue); box-shadow: 0 26px 52px rgba(16, 32, 80, .14); }
 }
@@ -429,7 +425,6 @@ body[data-page="about"] .about-steps li:not(:last-child)::after { z-index: 2; to
   body[data-page="about"] .about-steps { gap: 14px; }
   body[data-page="about"] .about-steps li { padding: 22px 18px; }
   body[data-page="about"] .about-steps li::before { font-size: 2.4rem; }
-  body[data-page="about"] .about-steps li:not(:last-child)::after { display: none; }
 }
 
 /* Tighter, equal space above and below every section on this page */
