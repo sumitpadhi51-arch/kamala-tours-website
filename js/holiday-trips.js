@@ -259,7 +259,7 @@
     },
     {
       id: "gujarat", category: "domestic", status: "itinerary", name: "Gujarat", nights: 4, days: 5, ...demo(18500),
-      image: P + "gujarat.jpg", tags: ["pilgrimage", "heritage", "family"],
+      image: P + "card-gujarat.jpg", tags: ["pilgrimage", "heritage", "family"],
       route: ["Ahmedabad", "Rajkot", "Somnath", "Porbandar", "Dwarka"],
       summary: "A temple route through Dakor, Somnath, Porbandar and Dwarka.",
       highlights: ["Dakor temple", "Somnath Jyotirlinga", "Gandhi's birthplace, Porbandar", "Dwarkadhish Temple", "Bet Dwarka and Nageshwar"],
