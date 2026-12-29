@@ -21,14 +21,17 @@
     return node;
   };
 
+  const MOODS = [["\u{1F622}", "Terrible"], ["\u{1F61E}", "Bad"], ["\u{1F610}", "Okay"], ["\u{1F642}", "Good"], ["\u{1F604}", "Awesome"]];
+
   const buildCard = (review) => {
     const card = el("article", "review-card");
     card.append(el("span", "review-quote", "\u201C"));
     const rating = Number(review.rating);
     if (rating >= 1 && rating <= 5) {
-      const stars = el("p", "review-stars", "\u2605".repeat(rating) + "\u2606".repeat(5 - rating));
-      stars.setAttribute("aria-label", `${rating} out of 5 stars`);
-      card.append(stars);
+      const [face, word] = MOODS[rating - 1];
+      const mood = el("p", "review-mood", `${face} ${word}`);
+      mood.setAttribute("aria-label", `Rated ${word}`);
+      card.append(mood);
     }
     const text = el("p", "review-text", String(review.text).trim());
     card.append(text);
@@ -179,7 +182,7 @@
   const checks = {
     name: () => { const value = fields.name.value.trim(); return value.length >= 2 && value.length <= 60 ? "" : "Please enter your name (2 to 60 characters)."; },
     trip: () => (fields.trip.value.trim().length <= 80 ? "" : "Please keep this to 80 characters or fewer."),
-    rating: () => (ratingInputs.some((input) => input.checked) ? "" : "Please choose a rating from 1 to 5."),
+    rating: () => (ratingInputs.some((input) => input.checked) ? "" : "Please choose how your trip was."),
     review: () => { const value = fields.review.value.trim(); return value.length >= 20 && value.length <= 600 ? "" : "Please write between 20 and 600 characters."; },
     consent: () => (fields.consent.checked ? "" : "Please tick the box to confirm.")
   };

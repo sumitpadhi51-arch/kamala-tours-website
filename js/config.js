@@ -10,7 +10,7 @@ window.SITE_CONFIG = Object.freeze({
   officePhone: "+919090132915",
   whatsappNumber: "919090132915",
   facebook: "https://www.facebook.com/share/1AKLLpjUUV/",
-  instagram: "https://www.instagram.com/reel/DfkZgfGykps/?evlk=c2Q5NTRpN3hsM3Fr",
+  instagram: "https://www.instagram.com/kamalatoursandevents",
   youtube: "https://www.youtube.com/@kamalatravel",
   // lat and lng place the pins on the About page map. Bhubaneswar and Cuttack are area-level (the
   // Jharpada and Banki areas): replace them with the exact shop coordinates (right-click the spot in Google Maps).
