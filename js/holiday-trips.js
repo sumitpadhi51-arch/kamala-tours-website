@@ -395,7 +395,7 @@
     }),
     ecoRetreat({
       id: "eco-daringbadi", name: "Daringbadi Eco Retreat", route: ["Daringbadi"], district: "Kandhamal", tags: ["nature", "mountains"],
-      image: P + "daringbadi-hills.jpg", photoNote: "Daringbadi hills",
+      image: P + "card-daringbadi.jpg", photoNote: "Daringbadi hills",
       summary: "Pine forest, coffee gardens and cool hill weather in the Eastern Ghats.",
       places: [["Hill View Park & Nature Park", "450 m"], ["Coffee & Spice Garden", "3 km"], ["Pine Forest", "3 km"], ["Midubanda Waterfall", "17 km"], ["Lovers Point (Ludubanda)", "18 km"], ["Mandasaru Gorge", "29 km"]]
     }),
