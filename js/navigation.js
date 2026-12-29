@@ -102,11 +102,22 @@
     closeDropdowns();
   }));
 
+  // ---- Email links ----
+  // Many computers have no mail app, so a mailto link does nothing there: open Gmail instead. Phones keep mailto.
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
+      link.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${link.getAttribute("href").slice(7)}`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    });
+  }
+
   // ---- Social links and current year ----
   const config = window.SITE_CONFIG;
   if (config) {
     document.querySelectorAll('[data-social="facebook"]').forEach((link) => { link.href = config.facebook; });
     document.querySelectorAll('[data-social="instagram"]').forEach((link) => { link.href = config.instagram; });
+    document.querySelectorAll('[data-social="youtube"]').forEach((link) => { link.href = config.youtube; });
     document.querySelectorAll("[data-current-year]").forEach((node) => { node.textContent = String(new Date().getFullYear()); });
   }
 })();

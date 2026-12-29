@@ -1,5 +1,5 @@
 // config.js: site settings. Used by all pages.
-// Scripts read companyName, whatsappNumber, facebook, instagram and offices (About page).
+// Scripts read companyName, whatsappNumber, facebook, instagram, youtube and offices (About page).
 // Email and phone numbers shown on the site, and the other addresses, are typed into the HTML.
 
 // ---- Site settings ----
@@ -10,7 +10,8 @@ window.SITE_CONFIG = Object.freeze({
   officePhone: "+919090132915",
   whatsappNumber: "919090132915",
   facebook: "https://www.facebook.com/share/1AKLLpjUUV/",
-  instagram: "https://www.instagram.com/kamalatoursandevent/",
+  instagram: "https://www.instagram.com/reel/DfkZgfGykps/?evlk=c2Q5NTRpN3hsM3Fr",
+  youtube: "https://www.youtube.com/@kamalatravel",
   // lat and lng place the pins on the About page map. Bhubaneswar and Cuttack are area-level (the
   // Jharpada and Banki areas): replace them with the exact shop coordinates (right-click the spot in Google Maps).
   offices: [
