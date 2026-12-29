@@ -67,7 +67,8 @@ body[data-page="holidays"] .page-hero-content > .hz-search-hint { min-height: 1.
 .hz-results { padding-top: 12px; }
 .hz-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 34px; }
 .hz-head h2 { margin: 0; }
-.hz-lede { max-width: 400px; margin: 0; color: var(--muted); }
+.hz-lede { max-width: 400px; margin: 0; color: var(--muted); font-weight: 700; }
+body[data-page="holidays"] .hz-honey-copy p:not(.eyebrow) { font-weight: 700; }
 #odisha { padding-top: clamp(28px, 3vw, 44px); }
 
 /* =========================================
@@ -378,6 +379,7 @@ body[data-page="holidays"] main #honeymoon-row { margin-bottom: -28px; }
 /* Every intro paragraph starts on the same line down the page, however short it is. */
 @media (min-width: 768px) {
   body[data-page="holidays"] main .hz-section .hz-head .hz-lede { flex: 0 0 400px; max-width: 400px; }
+  body[data-page="holidays"] main #corporate .hz-head .hz-lede { max-width: 620px; }
 }
 
 /* CLIENT CONTENT */

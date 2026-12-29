@@ -52,7 +52,8 @@
 
 /* Spacing: the heading and intro share a top line, and --hz-gap is the space between what is visible.
    The small percentages cancel the parts of the collage that sit just outside its box. */
-#corporate .hz-head { align-items: flex-start; }
+#corporate .hz-head { display: block; }
+#corporate .hz-lede { max-width: 620px; margin-top: 14px; color: var(--navy); font-weight: 700; }
 #corporate .hz-lede > :first-child { margin-top: 0; }
 #corporate .hz-lede > :last-child { margin-bottom: 0; }
 #corporate .scrap { left: calc(min(940px, 100%) * -.004); margin-top: calc(var(--hz-gap) + min(940px, 100%) * .012); margin-bottom: calc(var(--hz-gap) + min(940px, 100%) * .01); }
