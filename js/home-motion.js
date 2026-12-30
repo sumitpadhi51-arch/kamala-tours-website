@@ -62,7 +62,7 @@
   let ticking = false;
 
   // ---- Why travel with us (desktop): sticky photo that follows the point being read ----
-  // The photo changes with the active point, drifts in slowly with the scroll, and the line fills as you read down.
+  // The photo changes with the active point, and the line fills as you read down.
   const whyLayout = document.querySelector(".why-layout");
   const whyPhoto = document.querySelector(".why-photo");
   const whySlides = all(".why-slide");
@@ -92,7 +92,7 @@
     if (!whyLayout || !whyPhoto || !whySlides.length) return;
     if (!stickyMode.matches) {
       // One column: the photo is not pinned, so it stays on its first picture.
-      if (whyActive !== -1) { setWhyActive(0); whyActive = -1; whyPhoto.style.removeProperty("--why-zoom"); points.forEach((point) => { point.classList.remove("is-active"); point.style.removeProperty("--fill"); }); }
+      if (whyActive !== -1) { setWhyActive(0); whyActive = -1; points.forEach((point) => { point.classList.remove("is-active"); point.style.removeProperty("--fill"); }); }
       return;
     }
     const box = whyLayout.getBoundingClientRect();
@@ -100,8 +100,6 @@
     if (!whyPreloaded) { whyPreloaded = true; whySlides.forEach((slide) => { slide.loading = "eager"; }); }
     const photoH = whyPhoto.offsetHeight;
     const pin = parseFloat(getComputedStyle(whyPhoto).top) || 0;
-    const progress = clamp01((pin - box.top) / Math.max(1, box.height - photoH));
-    whyPhoto.style.setProperty("--why-zoom", (1 + 0.08 * progress).toFixed(4));
     // The reading line sits in the middle of the pinned photo.
     const line = pin + photoH * 0.5;
     const centres = points.map((point) => point.getBoundingClientRect().top + 22);

@@ -51,7 +51,11 @@ body[data-page="home"] .d-kerala { grid-column:2; grid-row:2; }
 body[data-page="home"] .d-since { grid-column:3; grid-row:1; }
 body[data-page="home"] .d-dubai { grid-column:3; grid-row:2; }
 body[data-page="home"] .d-tile img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .3s ease; }
-body[data-page="home"] .d-konark img { object-position:62% center; }
+body[data-page="home"] .d-konark img { object-position:90% top; }
+@media (min-width:1024px) {
+  /* Account for the overlapping story card, including its rounded lower corners. */
+  body[data-page="home"] .d-konark img { top:calc(var(--ov) - 20px); height:calc(100% - var(--ov) + 20px); transform-origin:90% top; }
+}
 body[data-page="home"] .d-dubai img { object-position:46% 30%; }
 /* The houseboat sits low in this photo: lift it above the card that overlaps the tile. */
 body[data-page="home"] .d-kerala img { inset:auto 0 auto 0; top:-52%; height:152%; object-position:60% 50%; }
@@ -278,7 +282,9 @@ body[data-page="home"] .slide-controls button:focus-visible { outline:3px solid 
 body[data-page="home"] .choose-section { background:linear-gradient(135deg,#fbfcfe 0%,#f1f5f9 70%,#e6f0f8 100%); }
 body[data-page="home"] .why-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch; gap:clamp(40px,6vw,80px); }
 body[data-page="home"] .why-photo { position:relative; min-height:420px; border-radius:20px; }
-body[data-page="home"] .why-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
+body[data-page="home"] .why-photo .why-slide {
+  position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover;
+}
 body[data-page="home"] .why-photo-label { position:absolute; bottom:16px; left:16px; padding:10px 16px; border-radius:12px; color:#fff; background:rgba(8,24,56,.84); font:700 1rem/1.2 var(--font-body); backdrop-filter:blur(6px); }
 body[data-page="home"] .why-content { display:flex; flex-direction:column; justify-content:center; min-width:0; }
 body[data-page="home"] .why-content .section-heading { margin-bottom:20px; }
@@ -310,9 +316,9 @@ body[data-page="home"] .why-value:focus-within .why-value-number { scale:1.08; b
   body[data-page="home"] .why-value:not(:last-child)::after { height:calc(100% - 44px + var(--why-gap)); }
 }
 
-/* Sticky photo, enhanced: the photo changes with the point being read, drifts in slowly as you scroll,
+/* Sticky photo, enhanced: the photo changes with the point being read,
    the line fills with the scroll, and points that are not being read are dimmed. js/home-motion.js sets the classes and variables. */
-body[data-page="home"] .why-slides { position:absolute; inset:0; transform:scale(var(--why-zoom,1)); transform-origin:50% 50%; will-change:transform; }
+body[data-page="home"] .why-slides { position:absolute; inset:0; isolation:isolate; }
 body[data-page="home"] .why-photo.reveal-clip .why-slide { opacity:0; transition:opacity .9s ease, clip-path .7s cubic-bezier(.2,.7,.2,1); }
 body[data-page="home"] .why-photo.reveal-clip .why-slide.is-active { opacity:1; }
 body[data-page="home"] .why-photo-count { display:none; position:absolute; z-index:1; top:16px; left:16px; padding:7px 12px; border-radius:999px; color:#fff; background:rgba(8,24,56,.72); font:700 .8125rem/1 var(--font-body); letter-spacing:.08em; backdrop-filter:blur(6px); }
